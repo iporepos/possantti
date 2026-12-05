@@ -10,3 +10,6 @@ status.txt
 CLAUDE.md
 /instructions
 prompts/
+/inbox
+
+ignored/

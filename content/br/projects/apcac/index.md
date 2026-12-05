@@ -1,10 +1,10 @@
 ---
 author: "Iporã Possantti"
-title: "Conservação da água no bioma Cerrado"
+title: "Conservação hídrica no bioma Cerrado"
 date: 2026-05-01
 featured_image: "https://photos.possantti.net/cerrado/luiz-flamarion.jpg"
 gallery_src: "https://images.possantti.net/story/A030/gallery_apcac_v2_pt.jpeg"
-gallery_title: "Conservação da água no bioma Cerrado"
+gallery_title: "Conservação hídrica no bioma Cerrado"
 gallery_caption: "Mapeamento de hotspots de infiltração no maior bioma savânico do Brasil."
 gallery_order: 1
 project_motivation: "Onde concentrar os esforços de conservação de água no maior bioma savânico do Brasil?"
@@ -12,7 +12,7 @@ project_title: "Áreas prioritárias para ações de conservação de água no B
 project_client: "MMA - Ministério do Meio Ambiente e Mudança do Clima"
 project_intermediate: "Instituto Cerrados"
 project_role: "Hidrólogo Consultor"
-project_abstract: "Avaliação hidrológica multiescalar do bioma Cerrado para identificação de áreas prioritárias para a conservação da água, da dinâmica de infiltração nas encostas à recarga de aquíferos regionais, traduzindo os resultados em um framework de planejamento territorial para orientar políticas públicas."
+project_abstract: "Avaliação hidrológica multiescalar do bioma Cerrado para identificação de áreas prioritárias para a conservação hídrica, da dinâmica de infiltração nas encostas à recarga de aquíferos regionais, traduzindo os resultados em um framework de planejamento territorial para orientar políticas públicas."
 project_domain: "Hidrologia"
 project_category: "Suporte ao Desenvolvimento"
 project_tools: ["QGIS", "Python", "Inkscape", "Blender", "LaTeX"]

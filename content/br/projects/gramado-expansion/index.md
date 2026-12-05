@@ -1,24 +1,24 @@
 ---
 author: "Iporã Possantti"
-title: "Plano de expansão de Gramado"
-date: 2024-01-01
+title: "Planejamento ambiental da nova centralidade urbana de Gramado"
+date: 2024-06-28
 featured_image: "https://photos.possantti.net/covers/gramado-1.JPG"
 gallery_src: "https://photos.possantti.net/covers/gramado-1.JPG"
-gallery_title: "Plano de expansão de Gramado"
-gallery_caption: "Definindo uma zona de amortecimento hidrologicamente fundamentada para expansão urbana num planalto sensível."
+gallery_title: "Planejamento ambiental da nova centralidade urbana de Gramado"
+gallery_caption: "Desenhando uma zona de amortecimento a partir das bacias, e medindo o quanto a expansão convencional custaria em natureza."
 gallery_show: false
-project_motivation: "Como definir limites ambientais para expansão urbana num planalto com áreas úmidas sensíveis e uma unidade de conservação?"
-project_title: "Avaliação ambiental para o plano de expansão urbana de Gramado" 
+project_motivation: "Onde deve terminar a zona de amortecimento de um parque, e o que uma cidade perderia em natureza se simplesmente ocupasse tudo o que a lei permite?"
+project_title: "Nova Centralidade (PUR) de Gramado: análise das restrições e aptidões ambientais e urbanas" 
 project_client: "Prefeitura Municipal de Gramado"
-project_intermediate: "NTU/UFRGS"
+project_intermediate: "NTU/UFRGS | Fundação Luiz Englert"
 project_role: "Analista Ambiental"
-project_abstract: "Caracterização ambiental para a expansão urbana planejada de Gramado em direção ao norte, conduzida através do NTU na UFRGS. Forneci avaliação de uso do solo, análise topográfica, mapeamento de drenagem usando MDE de alta resolução (~1 m), e uma proposta hidrologicamente fundamentada para a zona de amortecimento de uma unidade de conservação, argumentando que limites de bacia hidrográfica, não distâncias arbitrárias, deveriam definir a área de proteção."
+project_abstract: "Avaliação ambiental para a expansão urbana planejada de Gramado ao norte, a Nova Centralidade (PUR), um planalto de 916 ha vizinho ao Parque dos Pinheiros. Duas frentes de trabalho se destacaram. Primeiro, uma zona de amortecimento para o parque desenhada a partir de bacias de drenagem, e não de uma distância fixa, revisada junto à equipe técnica da Prefeitura numa zona de 1.795 ha que conecta o lago do parque ao vale do Rio Caí. Segundo, uma comparação entre o uso do solo atual e um cenário convencional de ocupação máxima legal, que perde cerca de 244 ha de Área Equivalente de Biodiversidade e 317 mm/ano de infiltração e, assim, define a linha de base que qualquer desenho de perda líquida zero teria de compensar."
 project_domain: "Planejamento Ambiental"
 project_category: "Consultoria"
-project_tools: ["QGIS", "Python", "plans", "MapBiomas", "OpenStreetMap"]
-project_team: ["Benamy Turkienicz (coordenador NTU, UFRGS)"]
+project_tools: ["QGIS", "Python", "plans", "InVEST", "MapBiomas", "OpenStreetMap", "Google Earth Engine"]
+project_team: ["Benamy Turkienicz (coordenador NTU, UFRGS)", "Vitória Spohr (NTU, UFRGS)", "Victória Klein (NTU, UFRGS)", "Miguel del Río (NTU, UFRGS)"]
 categories: ["projects"]
-tags: ["urban planning", "expansion", "hydrology", "buffer zone", "wetlands", "drainage"] 
+tags: ["urban planning", "expansion", "buffer zone", "ecosystem services", "no net loss", "hydrology", "wetlands"] 
 ---
 
 {{< project_header >}}
@@ -29,34 +29,67 @@ tags: ["urban planning", "expansion", "hydrology", "buffer zone", "wetlands", "d
 
 ## Contexto
 
-Gramado, um importante polo turístico na Serra Gaúcha vizinho a Canela, planejava uma expansão urbana significativa para o norte: a zona tradicional estava se aproximando da saturação, e o município via o planalto norte como a próxima fronteira para resorts e infraestrutura turística.
+Gramado, um importante polo turístico na Serra Gaúcha, planejava expandir-se para o norte: a zona urbana tradicional estava próxima da saturação, e o município via o planalto norte, a Nova Centralidade (PUR), como a próxima fronteira para resorts e infraestrutura turística. A área soma 916 ha de terras majoritariamente rurais e florestadas, com apenas 0,3% em uso urbano.
 
-A área de expansão fica num planalto próximo a uma unidade de conservação (Parque dos Pinheiros) e a um lago de valor cênico e recreativo que já apresentava degradação na qualidade da água. A questão era como definir limites de proteção que pudessem coexistir com o desenvolvimento. Fui contratado através do NTU na UFRGS para a caracterização ambiental, seguindo uma abordagem semelhante à do trabalho em Canela.
+O PUR fica junto ao Parque dos Pinheiros, uma unidade de conservação de 116 ha cujo lago tem valor cênico e recreativo e já mostra sinais de degradação vindos da cidade a montante. Duas perguntas guiaram o trabalho: até onde deve ir a proteção do parque, e quanto a expansão custaria em serviços ecossistêmicos se seguisse o caminho convencional? Fui contratado através do NTU na UFRGS, no mesmo arranjo contratual do plano diretor de Canela, e entreguei quatro relatórios técnicos entre abril e junho de 2024.
+
+{{< img src="https://images.possantti.net/story/P056/gramado_3d_terrain.png" width=100 caption="Vista 3D do terreno gerado a partir de curvas de nível em escala 1:1.000, com o lago do Parque dos Pinheiros ao centro. Os platôs do PUR formam o divisor de águas em torno da bacia do lago." credit="Iporã Possantti">}}
 
 ---
 
-## Abordagem
+## Uma zona de amortecimento desenhada pelas bacias
 
-O município forneceu um MDE de alta resolução (~1 m) incomumente detalhado a partir de um levantamento local, que usei para mapear a **rede de drenagem** e identificar potencial de **saturação e formação de áreas úmidas**, crítico num planalto plano, onde o acúmulo de água não é óbvio apenas por inspeção visual.
+A zona de amortecimento precisava proteger o lago além do parque, por isso a desenhei a partir da bacia do lago, e não só de uma distância ao limite do parque. O amortecimento usual é um anel, e a primeira proposta manteve um: 300 m, compatível com a escala dos lotes urbanos do entorno, para proteger as espécies do parque das atividades vizinhas. O anel, porém, ignora de onde vem a poluição do lago, já que o escoamento difuso e o esgoto de qualquer ponto da bacia chegam à água. Por isso, somei ao anel a **bacia de drenagem do lago**, delimitada manualmente a partir das curvas de nível em escala 1:1.000.
 
-A peça central foi propor uma **zona de amortecimento hidrologicamente fundamentada** que segue **limites de bacia hidrográfica** em vez de uma distância arbitrária a partir do limite do parque, protegendo toda a área de drenagem que alimenta o lago independentemente do perímetro administrativo, já que o que afeta a bacia afeta o lago. Como o lago já apresentava contaminação por esgoto apesar do entorno verde, proteger apenas a margem não resolveria o problema.
+{{< img src="https://images.possantti.net/story/P056/gramado_za_v1.jpg" width=100 caption="Primeira proposta: (a) o PUR e o Parque dos Pinheiros; (b) um anel simples de 300 m em torno do parque; (c) o anel somado à bacia de drenagem do lago. A bacia tornou a zona cerca de quatro vezes maior, alcançando o centro da cidade." credit="Iporã Possantti">}}
 
-Essa zona de amortecimento capturou partes tanto das zonas urbanas existentes quanto das propostas, de modo que as restrições se aplicavam através de limites administrativos. Isso a torna um arcabouço mais sólido do que um simples anel de distância, e apoiava o interesse da cidade em combinar expansão com estratégias de compensação e proteção.
+Incluir a bacia tornou a zona cerca de quatro vezes maior, 779 ha sem contar o próprio parque, e trouxe para dentro dela bairros consolidados da cidade, porque a qualidade da água do lago se decide tanto nas ruas a montante quanto na sua margem. Dentro do PUR, a sobreposição foi de 101 ha, em sua maioria floresta drenando diretamente para o lago.
 
-Também realizei a **avaliação de uso do solo** padrão (MapBiomas + OpenStreetMap, como em Canela) e **análise topográfica**, entregues como GeoPackages e rasters TIFF para os produtos de planejamento mais amplos da equipe do NTU.
+Numa oficina com a equipe técnica da Prefeitura em abril de 2024, concluímos que isso ainda não bastava. A bacia protegia o lago, mas não o corredor florestal que segue do parque a jusante até o vale do Rio Caí, a principal ligação ecológica com os remanescentes florestais maiores da região. A zona revisada segue toda a bacia do Arroio Celulose até a confluência com o Arroio Caracol, e depois a bacia incremental do Caracol até o Rio Caí, dentro do limite municipal. Ela também foi dividida em três subzonas com diretrizes distintas: área rural, área urbana consolidada (com foco em esgoto e drenagem, para recuperar o lago) e área urbana não consolidada, como o PUR (que também precisa manter o fluxo de fauna junto ao limite do parque).
 
-{{< img src="/images/default.jpg" width=100 caption="Proposta de zona de amortecimento baseada em bacia hidrográfica, derivada da rede de drenagem de alta resolução do planalto." credit="">}}
+{{< img src="https://images.possantti.net/story/P056/gramado_za_v2.jpg" width=100 caption="Zona de amortecimento revisada (1.795 ha): (a) sobreposição com o PUR (250 ha); (b) as bacias de drenagem que a definem, do lago ao Rio Caí; (c) a divisão interna em subzonas rural, urbana consolidada e urbana não consolidada." credit="Iporã Possantti">}}
+
+A zona final soma 1.795 ha e se sobrepõe a 250 ha do PUR. Por seguir unidades hidrológicas, e não administrativas, as restrições se aplicam de forma coerente tanto nas zonas urbanas antigas quanto nas novas.
+
+---
+
+## O preço do cenário convencional
+
+A segunda frente colocou números no que a expansão poderia custar em serviços ecossistêmicos. Seguindo a lógica de perda líquida zero da economia ecológica, comparei dois cenários de uso do solo no PUR:
+
+- **Referência:** uso do solo observado em 2022, um mosaico de mata nativa com araucária, silvicultura e campo.
+- **Cenário convencional:** urbanização de toda a área legalmente disponível. As Áreas de Preservação Permanente de cursos d'água e áreas úmidas, e a mata nativa mapeada em alta resolução, foram mantidas, mas até metade dos fragmentos de mata em estágio médio fora dessas áreas poderia ser suprimida legalmente. É o pior caso que a lei permite e, por isso, define a linha de base que qualquer desenho sustentável teria de compensar.
+
+Avaliei dois serviços ecossistêmicos. Para a biodiversidade, usei a **Área Equivalente de Biodiversidade (EBA)**, métrica derivada dos mapas de qualidade de habitat do InVEST que desenvolvi em coautoria (Fontoura et al., 2024), em que um hectare de qualidade média vale meio hectare de qualidade máxima. Para a regulação hídrica, usei a **infiltração anual** simulada com o modelo PLANS: com a chuva local de 1.682 mm/ano, as áreas urbanas existentes infiltram cerca de 230 mm/ano, contra cerca de 940 mm/ano sob floresta.
+
+{{< img src="https://images.possantti.net/story/P056/gramado_scenarios.jpg" width=100 caption="Serviços ecossistêmicos nos cenários de referência (i) e convencional (ii): (a) uso do solo; (b) Área Equivalente de Biodiversidade; (c) infiltração anual. A linha iii mapeia a diferença: o vermelho marca onde o cenário convencional perde valor em relação ao atual." credit="Iporã Possantti">}}
+
+| Indicador | Referência | Convencional | Variação |
+|---|---|---|---|
+| Mata nativa (ha) | 517,1 | 302,9 | −214,2 |
+| Área Equivalente de Biodiversidade (ha) | 583,3 | 339,0 | −244,3 |
+| Infiltração média anual (mm/ano) | 781,8 | 465,0 | −316,8 |
+
+Os dois serviços perdem valor em lugares diferentes, e é nos talhões de silvicultura que eles divergem. As perdas de biodiversidade se concentram onde mata e campo são suprimidos e onde as novas bordas urbanas expõem os fragmentos remanescentes; trocar silvicultura por edificações custa relativamente pouco. As perdas de infiltração recaem sobretudo sobre a silvicultura, cuja serrapilheira permite infiltrar quase tanto quanto a mata nativa.
+
+Esse trade-off aponta uma saída ganha-ganha: converter silvicultura de volta em mata nativa, especialmente dentro da zona de amortecimento, compensaria a perda de biodiversidade e manteria a infiltração do planalto. O déficit hidrológico restante pode ser tratado com controle do escoamento no lote e medidas compensatórias ao longo da rede de drenagem urbana.
 
 ---
 
 ## Resultados
 
-Os produtos foram relatórios técnicos elaborados como consultor independente para a equipe do NTU: camadas intermediárias para o plano de expansão mais amplo, projetadas, como em Canela, para incorporação direta em seus produtos oficiais de planejamento.
+Os quatro relatórios técnicos também abordaram o mapeamento em alta resolução de cursos d'água, áreas úmidas e vegetação nativa; indicadores de serviços ecossistêmicos (NDVI, qualidade de habitat, balanço hídrico, perda de solo e nutrientes, visibilidade da paisagem); a mudança de uso do solo desde 1985; e uma proposta final de três corredores verdes, com doze gargalos de fauna classificados por criticidade. Todas as camadas foram entregues num GeoPackage com projeto QGIS estilizado, prontas para a equipe do NTU incorporar aos produtos oficiais de planejamento. Os mapas servem ao planejamento estratégico e tático e não substituem levantamentos de campo nem laudos de cobertura vegetal no licenciamento ambiental.
 
-**Recursos:**
+**Relatórios:**
 
-- Relatório de avaliação ambiental, Expansão de Gramado *(link do relatório pendente)*
+- <a href="https://documents.possantti.net/P056/P056_grm24_report1_v1_assinado.pdf" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Possantti (2024a)](https://documents.possantti.net/P056/P056_grm24_report1_v1_assinado.pdf): *Nova Centralidade (PUR) de Gramado: resultados e documentação técnica, Parte I.* Relatório técnico P056/2024, NTU/UFRGS, abril de 2024.
+- <a href="https://documents.possantti.net/P056/P056_grm24_report2_v2_assinado.pdf" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Possantti (2024b)](https://documents.possantti.net/P056/P056_grm24_report2_v2_assinado.pdf): *Nova Centralidade (PUR) de Gramado: resultados e documentação técnica, Parte II.* Relatório técnico P056/2024, NTU/UFRGS, abril de 2024.
+- <a href="https://documents.possantti.net/P056/P056_grm24_report3_v2_assinado.pdf" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Possantti (2024c)](https://documents.possantti.net/P056/P056_grm24_report3_v2_assinado.pdf): *Nova Centralidade (PUR) de Gramado: resultados e documentação técnica, Parte III.* Relatório técnico P056/2024, NTU/UFRGS, junho de 2024.
+- <a href="https://documents.possantti.net/P056/P056_grm24_report4_v1_assinado.pdf" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Possantti (2024d)](https://documents.possantti.net/P056/P056_grm24_report4_v1_assinado.pdf): *Nova Centralidade (PUR) de Gramado: resultados e documentação técnica, Parte IV.* Relatório técnico P056/2024, NTU/UFRGS, junho de 2024.
 
-*Contratado através da Fundação Luiz Englert (UFRGS)*
+**Referências do método:**
+
+- [Fontoura, de Freitas, Silva & Possantti (2024)](https://doi.org/10.1016/j.jenvman.2024.120540): *Equivalent biodiversity area: A novel metric for No Net Loss success in Brazil's changing biomes.* Journal of Environmental Management.
+- [Possantti et al. (2023)](https://doi.org/10.1016/j.jhydrol.2022.129003): *A comprehensive strategy for modeling watershed restoration priority areas under epistemic uncertainty: A case study in the Atlantic Forest, Brazil.* Journal of Hydrology.
 
 {{< project_footer >}}

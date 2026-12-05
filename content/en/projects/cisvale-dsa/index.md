@@ -1,24 +1,24 @@
 ---
 author: "Iporã Possantti"
-title: "Environmental diagnostic in Rio Pardo valley"
-date: 2025-01-01
+title: "Socio-environmental diagnostic of the Rio Pardo valley"
+date: 2025-03-27
 featured_image: "https://photos.possantti.net/covers/santa-cruz-1.png"
 gallery_src: "https://photos.possantti.net/covers/santa-cruz-1.png"
-gallery_title: "Environmental diagnostic in Rio Pardo valley"
-gallery_caption: "Mapping flood and landslide hazard and vulnerability across 17 municipalities."
+gallery_title: "Socio-environmental diagnostic of the Rio Pardo valley"
+gallery_caption: "Placing every household of 17 municipalities on flood and landslide maps."
 gallery_show: false
-project_motivation: "After the 2024 floods, how do you map hazard and vulnerability across 17 municipalities with no field budget?"
-project_title: "Hazard and vulnerability assessment for the socio-environmental diagnostic in the Vale do Rio Pardo" 
+project_motivation: "How do you tell 17 municipalities which homes stand in the way of floods and landslides, using only the data that already exists?"
+project_title: "Diagnóstico Socioambiental dos municípios do CISVALE: clima, topografia, uso do solo e riscos hidrogeológicos" 
 project_client: "CISVALE"
 project_intermediate: "UNISC"
 project_role: "Remote Consultant (Hazard Analysis)"
-project_abstract: "Environmental hazard and vulnerability assessment for the Diagnóstico Socioambiental (DSA) of 17 municipalities in the Vale do Rio Pardo, Rio Grande do Sul, coordinated by the CISVALE consortium. Working as a remote consultant hired by UNISC, I produced flood and landslide susceptibility maps for each municipality using Height Above Nearest Drainage, topographic analysis, and CNEFE address data to cross hazard with population exposure, turning susceptibility into vulnerability."
+project_abstract: "Geospatial analyses for the Diagnóstico Socioambiental (DSA) of the 17 municipalities in the Vale do Rio Pardo consortium (CISVALE), carried out for UNISC. Alongside climate, topography, and land use, the core work mapped flood susceptibility from HAND at three drainage scales and landslide susceptibility with SHALSTAB, extended downstream to cover debris flows, both calibrated against the May 2024 disaster. Crossing these maps with IBGE's address register (CNEFE) placed every occupied household in a vulnerability class, municipality by municipality."
 project_domain: "Hydrology"
 project_category: "Consulting"
-project_tools: ["Python", "QGIS", "LaTeX"]
+project_tools: ["Python", "QGIS", "SAGA", "PCRaster", "LaTeX"]
 project_team: ["UNISC (lead institution: geological, social analysis, field work)"]
 categories: ["projects"]
-tags: ["floods", "landslides", "hazard", "vulnerability", "CNEFE", "HAND"] 
+tags: ["floods", "landslides", "debris flow", "hazard", "vulnerability", "CNEFE", "HAND", "SHALSTAB"] 
 ---
 
 {{< project_header >}}
@@ -29,32 +29,55 @@ tags: ["floods", "landslides", "hazard", "vulnerability", "CNEFE", "HAND"]
 
 ## Context
 
-CISVALE (the Consórcio Intermunicipal de Serviços do Vale do Rio Pardo, representing 17 municipalities in Rio Grande do Sul) commissioned a broad Diagnóstico Socioambiental (DSA), contracted through the Universidade de Santa Cruz do Sul (UNISC), which assembled a multidisciplinary team spanning geological, social, and environmental dimensions. The May 2024 floods devastated the valley after the work had been contracted.
+CISVALE, the intermunicipal consortium of the Vale do Rio Pardo, approved a socio-environmental diagnostic (Diagnóstico Socioambiental, DSA) for its 17 member municipalities in September 2023 and contracted the Universidade de Santa Cruz do Sul (UNISC) to carry it out. UNISC assembled a multidisciplinary team covering geology, social analysis, and fieldwork, and hired me as a remote consultant for the geospatial analyses: climate, topography, land use, and flood and landslide hazard.
 
-I joined as a remote consultant hired by UNISC for the hazard and vulnerability mapping. The 2024 disaster itself provided unusually rich data (flood extent maps, landslide scar inventories) to ground-truth the models without field campaigns.
+The May 2024 floods hit the valley while the work was underway and briefly suspended it. They also produced the data the hazard models needed: a mapped flood extent and an inventory of landslide scars, which I used to calibrate both models without field campaigns.
 
 ---
 
 ## Approach
 
-The goal was to produce hazard and vulnerability maps for all 17 municipalities through a fast desk-based approach, using available data rather than field surveys.
+All 17 municipalities had to be analysed the same way, from data that already existed. The analyses ran on the Copernicus GLO-30 elevation model (30 m), the state's 1:25,000 hydrography, MapBiomas land use from 1985 to 2022, and WorldClim climate normals, each summarised at two scales: the whole municipality and its urban perimeter.
 
-For **flood hazard**, I used a multi-scale **Height Above Nearest Drainage (HAND)** approach. A single HAND map depends on the threshold area defining the drainage network: small thresholds pick up every stream, large ones only major rivers, so neither alone gives the full picture. Computing HAND at multiple scales captured each location's exposure to small streams, medium channels, and large rivers at once: a household 3 m above a creek and 15 m above the main river has a very different risk than one at the same elevation above just one of those.
+### Flood susceptibility from multi-scale HAND
 
-For **landslide hazard**, I used the **SHALSTAB** model, combining slope geometry with a simplified hydrological model to estimate shallow-failure susceptibility, calibrated by visual comparison against mapped 2024 landslide scars: an expert-opinion validation adequate for the project's planning-level scope.
+Flood susceptibility combined three HAND maps, one per drainage scale. HAND (Height Above the Nearest Drainage) measures how high a point sits above the stream it drains to, which makes it a good proxy for flood exposure. It ignores how much water that stream carries, though: a house 2 m above a creek draining 1 km² faces a far smaller flood than a house 2 m above a river draining 100 km². I therefore computed HAND for drainage networks starting at 1 km² (micro), 10 km² (meso), and 100 km² (macro), normalised each map, summed them, and classed the result from low to very high. The weights between scales were tuned against the flood extent mapped in May 2024 (Possantti et al., 2024).
 
-The critical step was turning susceptibility into **vulnerability** by crossing the hazard maps with **CNEFE**, IBGE's address registry, estimating households within each hazard zone, municipality by municipality. A susceptible hillslope with no one on it is a different problem than a dense neighborhood.
+{{< img src="https://images.possantti.net/story/A013/cisvale_hand_scs.jpg" width=100 caption="Santa Cruz do Sul: (a) elevation, slope, and hydrography; (b) HAND at the micro (1 km²), meso (10 km²), and macro (100 km²) drainage scales. Small streams shape the hills at the micro scale, while at the macro scale only the Rio Pardinho and Rio Taquari-Mirim valleys remain." credit="Iporã Possantti">}}
 
-I produced standardized, reproducible reports using **Python** and **LaTeX**, delivered to UNISC for integration with their geological, social, and field-based analyses into the final DSA products.
+### Landslides and the debris that travels
 
-{{< img src="/images/default.jpg" width=100 caption="Flood susceptibility map derived from multi-scale HAND, with CNEFE address points overlaid to assess vulnerability." credit="">}}
+Landslide susceptibility had to cover the houses below the slopes as well as those on them. I ran SHALSTAB, a model that balances the forces driving and resisting shallow slope failure. No local soil data existed, so the soil parameters came from studies in Alto Feliz, in the neighbouring Caí basin (Michel, 2015; Melo, 2018), chosen on the safe side. SHALSTAB flags only where a slope may fail, so I extended it into a debris-flow map: the susceptibility was propagated downstream along the drainage lines and cut off at 1 km² of drainage area, a limit set from the longest landslide scars of May 2024.
+
+### From susceptibility to households
+
+Susceptibility becomes a planning problem where people live, so the last step crossed both maps with CNEFE, IBGE's register of addresses. Each occupied household took the susceptibility class of its location, which the DSA defines as its vulnerability class, and households were counted per class in every municipality and urban perimeter.
+
+In Santa Cruz do Sul, the consortium's main city, the two hazards point to different neighbourhoods. Flood vulnerability clusters along the Rio Pardinho in the northwest of the urban perimeter, inside the area flooded in May 2024. Landslide vulnerability concentrates along the Cinturão Verde, the escarpment east of the centre, where most exposed homes stand at the foot of the slope, in the path of debris flows, and not on the slope itself.
+
+{{< img src="https://images.possantti.net/story/A013/cisvale_vfloods_scs.jpg" width=100 caption="Flood susceptibility and household vulnerability in Santa Cruz do Sul, with the May 2024 flood extent. The charts count households per class in the municipality (i) and in the urban perimeter (ii)." credit="Iporã Possantti">}}
+
+{{< img src="https://images.possantti.net/story/A013/cisvale_vlandslides_scs.jpg" width=100 caption="Debris-flow susceptibility and household vulnerability in Santa Cruz do Sul. The very high class lines the foot of the Cinturão Verde escarpment, east of the centre." credit="Iporã Possantti">}}
+
+The results report runs to 390 pages, one chapter per municipality with the same figures in the same order. Python produced the maps, charts, and household counts, and LaTeX assembled them into the chapters, which kept the 17 municipalities directly comparable.
 
 ---
 
 ## Outcomes
 
-The DSA, approved by CISVALE in September 2023, led to a UNISC contract starting 2024 (briefly suspended during the May 2024 flood); public hearings began in April 2026, running municipality by municipality as part of a broader CISVALE initiative: revising sanitation plans, the Agenda Ambiental 2030, and a regional Comitê Pró-Clima for climate adaptation.
+UNISC folded my layers and municipal chapters into the official DSA documents, alongside its own geological, social, and fieldwork results. Public hearings began in April 2026, municipality by municipality, as part of a broader CISVALE effort that also includes the revision of the sanitation plans, the Agenda Ambiental 2030, and a regional Comitê Pró-Clima for climate adaptation.
 
-My deliverables (hazard and vulnerability layers plus per-municipality reports) were assimilated by UNISC into the official DSA documents.
+The maps are screening tools, built at 30 m resolution with borrowed soil parameters. They show where field surveys and detailed risk mapping should start and do not replace them.
+
+**Reports:**
+
+- Possantti (2025a): *Climate, topography, land use, and hydrogeological hazard analyses, Part 1: methods.* Technical report (in Portuguese), UNISC, January 2025.
+- Possantti (2025b): *Climate, topography, land use, and hydrogeological hazard analyses, Part 2: results.* Technical report (in Portuguese), UNISC, March 2025.
+
+**Method references:**
+
+- [Possantti et al. (2024)](https://doi.org/10.5281/zenodo.11164049): *Banco de dados das cheias na Região Hidrográfica do Lago Guaíba em Maio de 2024.* Zenodo.
+- [Nobre et al. (2016)](https://doi.org/10.1002/hyp.10581): *HAND contour: a new proxy predictor of inundation extent.* Hydrological Processes.
+- [Montgomery & Dietrich (1994)](https://doi.org/10.1029/93WR02979): *A physically based model for the topographic control on shallow landsliding.* Water Resources Research.
 
 {{< project_footer >}}

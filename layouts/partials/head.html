@@ -42,9 +42,13 @@
     <meta name="color-scheme" content="light dark">
 
 
-    {{/* Katex support (enabled on specific pages). See 'helpers/katex.html' for more info. */}}
+    {{/* Katex support (enabled on specific pages). See 'helpers/katex.html' for more info.
+         A page can opt out with `math: false` in its front matter, e.g. pages quoting
+         Brazilian currency (R$), where auto-render would read `$...$` pairs as math. */}}
 
-    {{- if or .Params.math .Site.Params.math }}{{ partial "helpers/katex.html" . -}}{{- end -}}
+    {{- $math := .Site.Params.math -}}
+    {{- if isset .Params "math" }}{{ $math = .Params.math }}{{ end -}}
+    {{- if $math }}{{ partial "helpers/katex.html" . -}}{{- end -}}
 
     {{/* Google analytics script. See hugo.toml to enable/disable this. */}}
     {{- if hugo.IsProduction | or (eq site.Params.env "production") }}
