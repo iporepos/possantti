@@ -1,22 +1,10 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Hydrology on Iporã Possantti, PhD</title><link>https://www.possantti.net/tags/hydrology/</link><description>Recent content in Hydrology on Iporã Possantti, PhD</description><generator>Hugo -- gohugo.io</generator><language>en-gb</language><lastBuildDate>Thu, 01 Oct 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://www.possantti.net/tags/hydrology/index.xml" rel="self" type="application/rss+xml"/><item><title>Scientific hydrological concepts, illustrated</title><link>https://www.possantti.net/projects/hydrology-textbook/</link><pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate><guid>https://www.possantti.net/projects/hydrology-textbook/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
-How to consistently illustrate 500&amp;#43; figures for a comprehensive hydrology textbook?
+How do you create a single visual language for more than 500 figures in a hydrology textbook?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Technical illustration work for a comprehensive hydrology textbook authored by Günter Blöschl, Murugesu Sivapalan, and Peter Troch, to be published by Wiley. The book spans 15 chapters and requires more than 500 figures, ranging from 2D schematics to 3D rendered landscapes, all produced with an entirely open-source toolchain: Inkscape, Blender, QGIS, and Python.
-&lt;/p&gt;
-&lt;/header&gt;
-&lt;figure class="post-figure" style="margin-left: auto; margin-right: auto;"&gt;
-&lt;img src="https://photos.possantti.net/covers/main-cover.jpg" alt="" style="display: block; width: 100%; height: auto; margin-left: 0; margin-right: auto;"&gt;
-&lt;figcaption class="post-caption" style="width: 100%; margin-left: 0; margin-right: auto; text-align: left;"&gt;
-&lt;span class="caption"&gt;Terraced rice fields in northern Vietnam, a strong candidate photograph for the book cover. The landscape captures every hydrological scale at once: mountains, clouds, river, and the human interface with water.&lt;/span&gt;
-&lt;span class="separator"&gt; — &lt;/span&gt;
-&lt;span class="credit"&gt;©&amp;nbsp;&lt;em&gt;Undefined&lt;/em&gt;&lt;/span&gt;
-&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;hr&gt;
-&lt;h2 id="context"&gt;Context&lt;/h2&gt;
-&lt;p&gt;This is an ongoing illustration project for &lt;strong&gt;&amp;ldquo;Hydrology – unified principles and practices across scales,&amp;rdquo;&lt;/strong&gt; a textbook to be published by Wiley.&lt;/p&gt;</description></item><item><title>I think some water's coming down</title><link>https://www.possantti.net/blog/some-water-is-coming-down/</link><pubDate>Mon, 28 Apr 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/blog/some-water-is-coming-down/</guid><description>&lt;h2 id="cinematic-reality"&gt;Cinematic reality&lt;/h2&gt;
+&lt;/p&gt;</description></item><item><title>I think some water's coming down</title><link>https://www.possantti.net/blog/some-water-is-coming-down/</link><pubDate>Mon, 28 Apr 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/blog/some-water-is-coming-down/</guid><description>&lt;h2 id="cinematic-reality"&gt;Cinematic reality&lt;/h2&gt;
 &lt;blockquote&gt;
 &lt;p&gt;I think some water&amp;rsquo;s coming down, eh&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -25,7 +13,7 @@ Technical illustration work for a comprehensive hydrology textbook authored by G
 &lt;p&gt;Studying Hydrology (and hydrological models) during my PhD had a much greater impact on my firmest perceptions of reality than I ever imagined.&lt;/p&gt;
 &lt;p&gt;The main culprit for this wasn&amp;rsquo;t my colleagues or local professors at the IPH, but the articles and books of a certain British hydrologist, &lt;a href="https://en.wikipedia.org/wiki/Keith_Beven"&gt;Keith Beven&lt;/a&gt;. This fellow, besides looking like a wizard of the Merlin or Gandalf variety, manages to make Hydrology a far more interesting (and mysterious) science than I had ever even considered.&lt;/p&gt;</description></item><item><title>Environmental planning for Gramado's new urban hub</title><link>https://www.possantti.net/projects/gramado-expansion/</link><pubDate>Tue, 30 Apr 2024 00:00:00 +0000</pubDate><guid>https://www.possantti.net/projects/gramado-expansion/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
-Where should a protected park&amp;#39;s buffer zone end, and what would a city lose in nature if it simply built out to the legal limit?
+How can urban expansion be reconciled with the conservation of a natural park?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Environmental assessment for Gramado&amp;#39;s planned northern urban expansion, the Nova Centralidade (PUR), a 916 ha plateau next to the Parque dos Pinheiros. Two pieces of work stood out. First, a buffer zone for the park drawn from drainage basins rather than a fixed distance, revised with the municipal technical team into a 1,795 ha zone that links the park&amp;#39;s lake to the Rio Caí valley. Second, a comparison between today&amp;#39;s land use and a conventional scenario of maximum legal occupation, which loses about 244 ha of Equivalent Biodiversity Area and 317 mm/yr of infiltration and so sets the baseline any no-net-loss design would have to offset.

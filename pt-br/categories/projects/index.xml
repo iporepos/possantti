@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Projects on Iporã Possantti, PhD</title><link>https://www.possantti.net/pt-br/categories/projects/</link><description>Recent content in Projects on Iporã Possantti, PhD</description><generator>Hugo -- gohugo.io</generator><language>pt-br</language><lastBuildDate>Thu, 01 Oct 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://www.possantti.net/pt-br/categories/projects/index.xml" rel="self" type="application/rss+xml"/><item><title>Conceitos científicos de hidrologia, ilustrados</title><link>https://www.possantti.net/pt-br/projects/hydrology-textbook/</link><pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/hydrology-textbook/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
-Como ilustrar de forma consistente mais de 500 figuras para um livro didático abrangente de hidrologia?
+Como criar uma linguagem visual única para mais de 500 figuras de um livro de hidrologia?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Trabalho de ilustração técnica para um livro didático abrangente de hidrologia escrito por Günter Blöschl, Murugesu Sivapalan e Peter Troch, a ser publicado pela Wiley. O livro abrange 15 capítulos e requer mais de 500 figuras, de esquemas 2D a paisagens renderizadas em 3D, todas produzidas com um conjunto de ferramentas inteiramente de código aberto: Inkscape, Blender, QGIS e Python.
 &lt;/p&gt;</description></item><item><title>Conservação hídrica no bioma Cerrado</title><link>https://www.possantti.net/pt-br/projects/apcac/</link><pubDate>Fri, 01 May 2026 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/apcac/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
-Onde concentrar os esforços de conservação de água no maior bioma savânico do Brasil?
+Onde concentrar ações para conservar as águas no Cerrado?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Avaliação hidrológica multiescalar do bioma Cerrado para identificação de áreas prioritárias para a conservação hídrica, da dinâmica de infiltração nas encostas à recarga de aquíferos regionais, traduzindo os resultados em um framework de planejamento territorial para orientar políticas públicas.
@@ -24,25 +24,25 @@ Avaliação hidrológica multiescalar do bioma Cerrado para identificação de �
 &lt;h2 id="contexto"&gt;Contexto&lt;/h2&gt;
 &lt;p&gt;O Cerrado é a savana mais biodiversa do planeta e a nascente de três dos maiores sistemas fluviais da América do Sul: São Francisco, Paraná e Araguaia. Sua hidrologia é governada por um regime sazonal marcado: uma estação chuvosa concentrada seguida por um longo período seco, durante o qual os &lt;strong&gt;rios dependem quase inteiramente do escoamento de base&lt;/strong&gt; para manter suas vazões. Esse mecanismo está diretamente condicionado à fração da chuva que efetivamente infiltra no solo em vez de escoar superficialmente, o que faz do &lt;strong&gt;uso do solo a válvula de controle do sistema&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Planejamento espacial marinho no sul do Brasil</title><link>https://www.possantti.net/pt-br/projects/pem/</link><pubDate>Mon, 20 Apr 2026 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/pem/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
-Como alocar o espaço oceânico entre usuários concorrentes?
+Como dividir o espaço do mar entre usos que competem entre si?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 O PEM Sul é o projeto-piloto nacional de planejamento espacial marinho no Brasil, cobrindo a região marinha sul nos estados do Paraná, Santa Catarina e Rio Grande do Sul. O trabalho desenvolve um Índice de Desempenho composto (IDUSE-Mar) que avalia cada parte do oceano pela sua distância a um ideal de alto benefício econômico, baixo risco aos habitats e baixo conflito entre usuários, para apoiar a gestão sustentável e multissetorial do oceano.
 &lt;/p&gt;</description></item><item><title>Colapso da qualidade da água no sistema Guaíba</title><link>https://www.possantti.net/pt-br/projects/climasano/</link><pubDate>Sat, 06 Dec 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/climasano/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
-O que acontece com a fonte de água potável de uma cidade durante condições extremas de enchente?
+O que acontece com a água que abastece uma cidade durante uma enchente extraordinária?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Projeto de pesquisa financiado pela FAPERGS (internamente batizado de CLIMASANO), liderado pelo grupo de pesquisa em saneamento do IPH/UFRGS, investigando como a enchente composta sem precedentes de 2024 degradou a qualidade da água bruta no sistema Guaíba, a principal fonte de água potável de Porto Alegre, servindo 1,3 milhão de pessoas. Entrei no projeto como pesquisador de pós-doutorado numa bolsa de um ano, atuando como curador de dados: construindo e mantendo o banco de dados espacial do projeto e organizando registros de qualidade da água de sete campanhas de monitoramento num GeoPackage consultável.
 &lt;/p&gt;</description></item><item><title>Diagnóstico socioambiental do Vale do Rio Pardo</title><link>https://www.possantti.net/pt-br/projects/cisvale-dsa/</link><pubDate>Thu, 01 May 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/cisvale-dsa/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
-Como dizer a 17 municípios quais casas estão no caminho de inundações e deslizamentos, usando apenas os dados que já existem?
+Quais casas de 17 municípios estão no caminho das cheias e dos deslizamentos?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Análises geoespaciais para o Diagnóstico Socioambiental (DSA) dos 17 municípios do consórcio do Vale do Rio Pardo (CISVALE), realizadas para a UNISC. Além de clima, topografia e uso do solo, o núcleo do trabalho mapeou a suscetibilidade a inundações a partir do HAND em três escalas de drenagem e a suscetibilidade a deslizamentos com o SHALSTAB, estendida para jusante de forma a cobrir fluxos de detritos, ambas calibradas com o desastre de maio de 2024. O cruzamento desses mapas com o cadastro de endereços do IBGE (CNEFE) colocou cada domicílio ocupado numa classe de vulnerabilidade, município por município.
 &lt;/p&gt;</description></item><item><title>Inventário de açudes emergenciais para Encruzilhada do Sul</title><link>https://www.possantti.net/pt-br/projects/psaz-encruzilhada/</link><pubDate>Fri, 21 Feb 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/psaz-encruzilhada/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
-Quando a estiagem seca o manancial de uma cidade, quais dos açudes no seu entorno poderiam ajudar primeiro?
+Quando a estiagem seca o manancial, quais açudes podem abastecer a cidade primeiro?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Inventário e ranqueamento de açudes particulares no entorno da captação da CORSAN em Encruzilhada do Sul, como prova de conceito de um programa proposto em que a companhia de saneamento do Rio Grande do Sul remuneraria os proprietários por manter água disponível durante estiagens. Mapeei 214 açudes num raio de cerca de 10 km da captação, delimitei as suas áreas de drenagem e avaliei cada um por capacidade de armazenamento, produção potencial de vazão, distância à captação e risco de assoreamento e contaminação. Um Índice de Prioridade ordena os açudes para as visitas de campo, e um cadastro de uma página por açude acompanha cada um pelas fases do programa.
@@ -54,25 +54,25 @@ O que faz um hidrólogo quando uma enchente atinge a sua própria cidade?
 Resposta voluntária de pesquisadores do IPH/UFRGS e parceiros durante as enchentes de abril e maio de 2024 no Sul do Brasil. Mapeamos cenários de inundação para Porto Alegre antes da chegada da água, depois mapeamos a inundação observada com imagens Sentinel-2, estimamos a população atingida com o Censo 2022 e o cadastro nacional de endereços em dez dias e mantivemos um banco de dados dos abrigos e das suas necessidades. O mapa de inundação passou de 14 milhões de visualizações até o fim de 2024, e o banco de dados aberto no Zenodo já passou de 37 mil downloads.
 &lt;/p&gt;</description></item><item><title>Planejamento ambiental da nova centralidade urbana de Gramado</title><link>https://www.possantti.net/pt-br/projects/gramado-expansion/</link><pubDate>Tue, 30 Apr 2024 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/gramado-expansion/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
-Onde deve terminar a zona de amortecimento de um parque, e o que uma cidade perderia em natureza se simplesmente ocupasse tudo o que a lei permite?
+Como conciliar uma expansão urbana com a conservação de um parque natural?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Avaliação ambiental para a expansão urbana planejada de Gramado ao norte, a Nova Centralidade (PUR), um planalto de 916 ha vizinho ao Parque dos Pinheiros. Duas frentes de trabalho se destacaram. Primeiro, uma zona de amortecimento para o parque desenhada a partir de bacias de drenagem, e não de uma distância fixa, revisada junto à equipe técnica da Prefeitura numa zona de 1.795 ha que conecta o lago do parque ao vale do Rio Caí. Segundo, uma comparação entre o uso do solo atual e um cenário convencional de ocupação máxima legal, que perde cerca de 244 ha de Área Equivalente de Biodiversidade e 317 mm/ano de infiltração e, assim, define a linha de base que qualquer desenho de perda líquida zero teria de compensar.
 &lt;/p&gt;</description></item><item><title>Pagamento por serviços ambientais nas cabeceiras de Venâncio Aires</title><link>https://www.possantti.net/pt-br/projects/pes-venancio-aires/</link><pubDate>Mon, 22 Apr 2024 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/pes-venancio-aires/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
-Onde cada propriedade rural se encaixa no abastecimento de água de uma cidade?
+Qual o papel de cada propriedade rural na água que abastece uma cidade?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Mapeamento e modelagem hidrológica para o primeiro programa de pagamento por serviços ambientais (PSA) da CORSAN no Rio Grande do Sul, um piloto voluntário com a UNISC no Arroio Grande, uma pequena cabeceira do arroio que abastece Venâncio Aires. Construí o diagnóstico hidroambiental da bacia e de cada imóvel rural, amostrando saturação, recarga, perda de solo e qualidade de habitat propriedade por propriedade, e produzi os croquis das áreas de proteção em escala de propriedade que cada produtor participante revisou antes de assinar o contrato.
 &lt;/p&gt;</description></item><item><title>Avaliação do capital natural para o plano diretor de Canela</title><link>https://www.possantti.net/pt-br/projects/canela-master-plan/</link><pubDate>Wed, 27 Mar 2024 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/canela-master-plan/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
-Como colocar um número no capital natural de um município, e usá-lo para equilibrar desenvolvimento e conservação?
+Como medir o capital natural de um município para orientar o seu plano diretor?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Avaliação de serviços ecossistêmicos e capital natural para a revisão do Plano Diretor de Canela. O principal produto foi um mapa de qualidade de habitat usando o InVEST e a métrica de Área de Biodiversidade Equivalente (EBA), fornecendo a base científica para um mecanismo de compensação de impacto zero no município. O trabalho também cobriu índices de vegetação, indicadores hidrológicos, modelagem de balanço hídrico, estimativa de perda de solo, mapeamento de risco geológico e hidrológico, e análise de capacidade de suporte de cursos d&amp;#39;água.
 &lt;/p&gt;</description></item><item><title>Uma taxa de drenagem para São Leopoldo</title><link>https://www.possantti.net/pt-br/projects/sao-leopoldo-stormwater/</link><pubDate>Fri, 31 Mar 2023 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/sao-leopoldo-stormwater/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
-O plano de drenagem de uma cidade pode se pagar, com cada lote cobrado pelo escoamento que de fato produz?
+Como estimar o papel de cada lote urbano na drenagem de uma cidade?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Análise de sustentabilidade financeira do Plano Diretor de Drenagem Urbana (PDDrU) de São Leopoldo, cujas 71 ações vão de 2023 a 2036. Desenhamos uma taxa de drenagem cobrada sobre os 51.631 lotes urbanos da cidade: uma parcela básica igual para todos, uma parcela de proteção contra cheias e uma parcela progressiva que cresce com a área do lote e com um Índice de Externalidade Hidrológica construído a partir das edificações, da saturação topográfica e da cobertura vegetal, ponderado por modelagem hidrológica. Lotes de baixa renda são isentos das parcelas variáveis. Simulações de fluxo de caixa de quatro cenários de taxa mostraram quantas ações cada um consegue financiar no horizonte do plano.
