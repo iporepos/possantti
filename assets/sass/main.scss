@@ -35,7 +35,11 @@ $dark-smoke: #4a4d56;
 $dark-gray: #767f87;
 
 //////////////// 3. Fonts preferences /////////////////
-$sans-family: Noto Serif, serif;//"Computer Modern", serif;
+// Base font for anything without its own font-family (home post lists, carousel
+// titles, ...). Must be a font actually loaded in _fonts.scss: "Noto Serif" was
+// never loaded, so it fell back to each device's default serif and the home page
+// looked different from the services page (which sets Source fonts explicitly).
+$sans-family: 'Source Serif 4', serif;
 $mono-family: Consolas, monospace;
 $base-font-size: 16px;
 $medium-font-size: $base-font-size * 0.9;

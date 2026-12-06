@@ -8,7 +8,7 @@ gallery_title: "Inventory of emergency reservoirs for Encruzilhada do Sul"
 gallery_caption: "Mapping and ranking 214 private reservoirs as a backup water source for a city in drought."
 gallery_show: false
 math: false
-project_motivation: "When drought dries up a city's water source, which of the farm reservoirs around it could step in first?"
+project_motivation: "When drought dries up a city's water source, which of the farm reservoirs around it could help first?"
 project_title: "Avanços para o desenvolvimento de um programa de pagamento por serviços de armazenamento de água (PSAZ)"
 project_client: "CORSAN"
 project_intermediate: "IPH/UFRGS"

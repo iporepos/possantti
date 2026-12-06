@@ -50,15 +50,17 @@ The scale of the project demanded a production system beyond my drawing skills, 
 
 All figures follow a unified design system (consistent fonts, spacing, line weights, and a controlled set of color palettes), which makes the 500+ figures look like they belong to the same book.
 
-One of the harder aspects is interpreting the drafts themselves. Some are clear; others require real hydrological knowledge to decode: a rough sketch of a hillslope process might imply three or four interacting mechanisms that need to be visually separated and made legible. I have to understand the hydrology before drawing the figure.
+One of the harder aspects is interpreting the drafts themselves. Some are clear; others require real hydrological knowledge to decode: a rough sketch of a hillslope process might imply three or four interacting mechanisms that need to be visually separated and made legible. I have to understand the hydrology before drawing the figure. That is why I spent a retreat week with the authors at TU Wien, in close, deep work on the book: we went through the drafts together and settled the concepts behind the figures before I drew them.
 
-{{< before_after before="https://images.possantti.net/story/B005/final-example-2.jpeg" after="https://images.possantti.net/story/B005/draft-example-2.jpeg" before_label="Final" after_label="Draft" position="33" width="100%" caption="Translating multi-panel concepts into a clean, readable figure while preserving the scientific content." credit="Iporã Possantti" ruler="before">}}
-
-{{< before_after before="https://images.possantti.net/story/B005/final-example-3.jpeg" after="https://images.possantti.net/story/B005/draft-example-3.jpeg" before_label="Final" after_label="Draft" position="33" width="100%" caption="From simple sketches to unified visual language" credit="Iporã Possantti" ruler="before">}}
+{{< img src="https://photos.possantti.net/B005/tuwien_1.jpg" width=80 align="center" caption="A working session at TU Wien during the retreat week, fine-tuning the concepts behind the figures: Günter Blöschl (standing) walks through a draft, with Murugesu Sivapalan (left) and me (right)." credit="Iporã Possantti">}}
 
 ---
 
 ## Outcomes
+
+{{< before_after before="https://images.possantti.net/story/B005/final-example-2.jpeg" after="https://images.possantti.net/story/B005/draft-example-2.jpeg" before_label="Final" after_label="Draft" position="33" width="100%" caption="Translating multi-panel concepts into a clean, readable figure while preserving the scientific content." credit="Iporã Possantti" ruler="before">}}
+
+{{< before_after before="https://images.possantti.net/story/B005/final-example-3.jpeg" after="https://images.possantti.net/story/B005/draft-example-3.jpeg" before_label="Final" after_label="Draft" position="33" width="100%" caption="From simple sketches to unified visual language" credit="Iporã Possantti" ruler="before">}}
 
 Beyond the figures, the project produced several companion tools and deliverables. 
 
@@ -67,5 +69,7 @@ Beyond the figures, the project produced several companion tools and deliverable
 **LaTeX manuscript system**. A secondary deliverable for the authors: tooling enforcing consistency in symbol notation, formatting, and cross-references across 15 chapters, plus guides for the figure workflow and the LaTeX system, both delivered as PDFs.
 
 The book is in production, figures delivered chapter by chapter. After publication, they're expected to go public for instructors and students to use in lectures and course materials.
+
+{{< img src="https://photos.possantti.net/B005/tuwien_3.jpg" width=80 align="center" caption="Dinner near TU Wien after the retreat week. From left to right: me, Günter Blöschl, Murugesu Sivapalan, Pedro Chaffe, and Ralf Merz, who joined to think about the book's impact." credit="Iporã Possantti">}}
 
 {{< project_footer >}}

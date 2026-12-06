@@ -50,22 +50,26 @@ A escala do projeto exigiu um sistema de produção num patamar além da minha h
 
 Todas as figuras seguem um sistema de design unificado (fontes consistentes, espaçamento, espessuras de linha e um conjunto controlado de paletas de cores), o que faz com que as mais de 500 figuras pareçam pertencer ao mesmo livro.
 
-Um dos aspectos mais difíceis é interpretar os próprios rascunhos. Alguns são claros; outros exigem conhecimento hidrológico real para decodificar: um esboço bruto de um processo de encosta pode implicar três ou quatro mecanismos interagindo que precisam ser visualmente separados e tornados legíveis. Preciso entender a hidrologia antes de desenhar a figura.
+Um dos aspectos mais difíceis é interpretar os próprios rascunhos. Alguns são claros; outros exigem conhecimento hidrológico real para decodificar: um esboço bruto de um processo de encosta pode implicar três ou quatro mecanismos interagindo que precisam ser visualmente separados e tornados legíveis. Preciso entender a hidrologia antes de desenhar a figura. Por isso passei uma semana de retiro com os autores na TU Wien, em trabalho próximo e profundo sobre o livro: revisamos os rascunhos juntos e acertamos os conceitos por trás das figuras antes de eu desenhá-las.
 
-{{< before_after before="https://images.possantti.net/story/B005/final-example-2.jpeg" after="https://images.possantti.net/story/B005/draft-example-2.jpeg" before_label="Final" after_label="Rascunho" position="33" width="100%" caption="Traduzindo conceitos de múltiplos painéis numa figura limpa e legível, preservando o conteúdo científico." credit="Iporã Possantti" ruler="before">}}
+{{< img src="https://photos.possantti.net/B005/tuwien_1.jpg" width=80 align="center" caption="Uma sessão de trabalho na TU Wien durante a semana de retiro, ajustando os conceitos por trás das figuras: Günter Blöschl (em pé) discute um rascunho, com Murugesu Sivapalan (à esquerda) e eu (à direita)." credit="Iporã Possantti">}}
 
 ---
 
 ## Resultados
 
-Além das figuras, o projeto produziu diversas ferramentas e produtos complementares.
+{{< before_after before="https://images.possantti.net/story/B005/final-example-2.jpeg" after="https://images.possantti.net/story/B005/draft-example-2.jpeg" before_label="Final" after_label="Rascunho" position="33" width="100%" caption="Traduzindo conceitos de múltiplos painéis numa figura limpa e legível, preservando o conteúdo científico." credit="Iporã Possantti" ruler="before">}}
 
 {{< before_after before="https://images.possantti.net/story/B005/final-example-3.jpeg" after="https://images.possantti.net/story/B005/draft-example-3.jpeg" before_label="Final" after_label="Rascunho" position="33" width="100%" caption="De esboços simples à linguagem visual unificada" credit="Iporã Possantti" ruler="before">}}
+
+Além das figuras, o projeto produziu diversas ferramentas e produtos complementares.
 
 **Site Galley Proof**. Esta é uma plataforma de revisão privada hospedada no Cloudflare: os autores recebem códigos de acesso por e-mail e podem navegar, aprovar e comentar figuras por capítulo, de modo que a revisão acontece em um só lugar, em vez de em threads de e-mail dispersas. Seu complemento estático, o **catálogo de figuras**, é uma referência em PDF construída em LaTeX com todas as figuras e metadados.
 
 **Sistema de manuscrito em LaTeX**. Um produto secundário para os autores: ferramentas garantindo consistência na notação de símbolos, formatação e referências cruzadas ao longo de 15 capítulos, além de guias para o fluxo de trabalho de figuras e para o sistema LaTeX, ambos entregues como PDFs.
 
 O livro está em produção, com figuras entregues capítulo por capítulo. Após a publicação, elas devem se tornar públicas para que instrutores e estudantes as usem em aulas e materiais de curso.
+
+{{< img src="https://photos.possantti.net/B005/tuwien_3.jpg" width=80 align="center" caption="Jantar perto da TU Wien depois da semana de retiro. Da esquerda para a direita: eu, Günter Blöschl, Murugesu Sivapalan, Pedro Chaffe e Ralf Merz, que vieram pensar sobre o impacto do livro." credit="Iporã Possantti">}}
 
 {{< project_footer >}}

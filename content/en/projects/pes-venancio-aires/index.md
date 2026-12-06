@@ -1,0 +1,69 @@
+---
+author: "Iporã Possantti"
+title: "Payment for ecosystem services in Venâncio Aires"
+date: 2025-05-01
+featured_image: "/images/default.jpg"
+gallery_src: "/images/default.jpg"
+gallery_title: "Payment for ecosystem services in Venâncio Aires"
+gallery_caption: "Mapping where each farm sits in the water supply of a city, for a voluntary payment programme."
+gallery_show: false
+math: false
+project_motivation: "Where does each farm sit in a city's water supply?"
+project_title: "1º Programa de PSA da CORSAN no Rio Grande do Sul: projeto piloto na bacia do Arroio Castelhano"
+project_client: "CORSAN"
+project_intermediate: "UNISC"
+project_role: "Hydrological Modelling Consultant"
+project_abstract: "Mapping and hydrological modelling for CORSAN's first payment for ecosystem services (PES) programme in Rio Grande do Sul, a voluntary pilot with UNISC in the Arroio Grande, a small headwater of the stream that supplies Venâncio Aires. I built the hydro-environmental diagnosis of the basin and of every rural property in it, sampling saturation, recharge, soil loss, and habitat quality farm by farm, and produced the farm-scale layouts of protection areas that each participating farmer reviewed before signing a contract."
+project_domain: "Hydrology"
+project_category: "Consulting"
+project_tools: ["Python", "QGIS", "plans", "InVEST"]
+project_team: ["Marcelo Kronbauer (UNISC)", "Bruna Schuster", "Cássio Arend (UNISC)", "Samara Schreiber (UNISC)", "Bruno Deprá (UNISC)", "Liliani Cafruni (CORSAN)", "Márcia Correa (CORSAN)", "Leandro Avila (CORSAN)", "Elton Beuter (CORSAN)"]
+categories: ["projects"]
+tags: ["payment for ecosystem services", "water security", "rural hydrology", "TOPMODEL", "nature-based solutions"]
+---
+
+{{< project_header >}}
+
+---
+
+## Context
+
+Venâncio Aires, a city of about 69,000 people in the Rio Pardo valley, draws its water from the Arroio Castelhano. Upstream, the landscape is the sharp edge of the Serra: steep slopes cut by small creeks, farmed in small properties, many of them growing tobacco on slopes that would challenge a goat. What happens on those farms, from erosion after a storm to how much rain soaks in and recharges the streams, ends up at the water intake.
+
+CORSAN, the state water utility (now private, under Aegea), set out to hedge those **water quality and quantity risks** with its first **payment for ecosystem services (PES)** programme in Rio Grande do Sul. The pilot ran in the Arroio Grande, a 13.8 km² tributary of the Castelhano, in partnership with the Universidade de Santa Cruz do Sul (UNISC). Marcelo Kronbauer and Bruna Schuster led the work with the farmers, building trust in the community and bringing some 50 farms into the first stage of the programme.
+
+
+---
+
+## Approach
+
+My part was the technical backbone: mapping and hydrological analysis to understand each farm's place in the basin. The hydro-environmental diagnosis covered the whole basin and then every rural property in the environmental rural registry (CAR), combining land cover change since 1985, habitat quality with InVEST, soil loss with the USLE-M, and annual recharge with the PLANS model, the hydrological results coming from my doctoral research in the same basin (Possantti et al., 2023).
+
+The hydrological core is where the soil saturates. In these headwaters, saturated areas are where storm runoff starts and where springs and wetlands sit, so protecting them pays off first. The 2023 study mapped them with a TOPMODEL-based approach that carries **epistemic uncertainty** through the analysis, so the maps show where saturation is likely with more confidence, from topographic measures such as the height above the nearest drainage and the topographic wetness index.
+
+{{< img src="https://images.possantti.net/story/A006/pes_topography.jpg" width=100 caption="Topographic analysis of the Arroio Grande basin: (i) elevation model, (ii) height above the nearest drainage (HAND), and (iii) topographic wetness index (TWI), the basis for mapping where the soil tends to saturate." credit="Iporã Possantti">}}
+
+Each indicator was then sampled within every property boundary, which placed each farm along a common scale. The programme is voluntary, so this ranking never decided who could join: top-ranked farms could not be made to sign up. What it did was show where each participating farm sits in the hydrological landscape, and which of its areas matter most for the water downstream.
+
+{{< img src="https://images.possantti.net/story/A006/pes_farm_ranking.jpg" width=100 caption="From basin maps to properties: annual soil loss from the USLE-M (c) and annual recharge from the PLANS model (d), each mapped across the basin (i) and averaged within every rural property (ii), from high (red) to low (green)." credit="Iporã Possantti">}}
+
+For the farms that joined, the same data fed the individual property projects (PIPs), produced automatically from the GIS database. Each farm got a full inventory sheet, with every indicator of the diagnosis mapped over the property and a summary of its scores, PSA area, and payment, plus a simpler layout of land use and the protection areas around springs, creeks, and ponds. The farmers reviewed and approved their layout before signing a contract.
+
+{{< img src="https://images.possantti.net/story/A006/pes_inventory_sheet.jpg" width=100 caption="Inventory sheet of one participating farm, with the farmer's name and registry code removed: (a) NDVI, (b) elevation, (c) topographic wetness index, (d) land use and (e) its history since 1985, (f) habitat quality from InVEST, and (g) annual recharge from PLANS, next to a summary of the farm's indicators, PSA area, and payment." credit="Iporã Possantti">}}
+
+{{< img src="https://images.possantti.net/story/A006/pes_pip_example.jpg" width=70 align="center" caption="The farmer's version of the same property, with the name removed: land use, springs, creeks, and the protection buffers proposed for the programme, ready to review and sign." credit="Iporã Possantti">}}
+
+---
+
+## Outcomes
+
+The first year closed in October 2024 with **46.8 ha under contract** and around R$11,300 in contracted payments, alongside an inventory of the participating farms and their layouts. Behind those numbers is a workflow that turns a basin-scale diagnosis into a map a farmer can read and sign. My contract ended in May 2025, and the programme moved on to its next stages with UNISC and CORSAN.
+
+The maps work at the scale of planning and negotiation, and field visits checked each property before its layout went to the farmer.
+
+**Method references:**
+
+- [Possantti et al. (2023)](https://doi.org/10.1016/j.jhydrol.2022.129003): *A comprehensive strategy for modeling watershed restoration priority areas under epistemic uncertainty: A case study in the Atlantic Forest, Brazil.* Journal of Hydrology.
+- [Possantti & Marques (2023)](https://doi.org/10.21168/rega.v20e20): *On four fundamental principles to guide the use of hydrological models in mapping priority areas for watershed revitalization programmes* (in Portuguese). Revista de Gestão de Água da América Latina.
+
+{{< project_footer >}}
