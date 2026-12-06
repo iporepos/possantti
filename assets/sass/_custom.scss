@@ -353,9 +353,11 @@ html.dark .navbar .menu {
   transform: translateX(-50%);
   // An even grid, each logo centred in its cell, so every row spans the full
   // width. 7 columns = 2 full rows for the current 14 logos; change it here
-  // if the count changes.
+  // if the count changes. minmax(0, 1fr), not 1fr: a plain 1fr track never
+  // shrinks below its widest logo's pixel width, so on narrow screens the
+  // grid overflowed and got clipped; with a 0 minimum, max-width shrinks it.
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   justify-items: center;
   align-items: center;
   gap: 1.75rem 2rem;
@@ -371,7 +373,7 @@ html.dark .navbar .menu {
 }
 
 @media (max-width: 1000px) {
-  .logo-wall { grid-template-columns: repeat(4, 1fr); }
+  .logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (max-width: 768px) {
@@ -379,7 +381,7 @@ html.dark .navbar .menu {
     width: 100%;
     left: auto;
     transform: none;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem 1.5rem;
   }
 }
