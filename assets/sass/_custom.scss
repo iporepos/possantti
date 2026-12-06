@@ -250,6 +250,32 @@ body {
   background-color: inherit;
 }
 
+// Light mode: warm page background, navbar kept white. On desktop the navbar
+// box is only as wide as the content (1200px), so its white fill and bottom
+// line are stretched to the full window with box-shadows, clipped to the bar's
+// own height (+1px for the line); its contents stay on the 1200px grid.
+body {
+  background-color: $page-bg-light;
+}
+
+@media screen and (min-width: $on-tablet) {
+  html:not(.dark) .navbar {
+    background-color: $white;
+    border-bottom: none;
+    box-shadow: 0 0 0 100vmax $white, 0 1px 0 100vmax $light;
+    clip-path: inset(0 -100vmax -1px -100vmax);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html:not(.light):not(.dark) .navbar {
+      background-color: inherit;
+      border-bottom: 1px solid $dark-light;
+      box-shadow: none;
+      clip-path: none;
+    }
+  }
+}
+
 // Mobile: the theme makes `.menu` the fixed bar and hardcodes $dark-black on it
 // for dark mode (_navbar.scss), so it drifted from the page background in the
 // same way. Same selectors as the theme's own, so source order decides and
