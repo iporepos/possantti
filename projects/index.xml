@@ -40,18 +40,18 @@ How to allocate the ocean space among competing users?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 PEM Sul is the national pilot for marine spatial planning in Brazil, covering the southern marine region across Paraná, Santa Catarina, and Rio Grande do Sul. The work develops a composite Performance Index (IDUSE-Mar) that scores each part of the ocean by its distance from an ideal of high economic benefit, low habitat risk, and low conflict between users, to support sustainable, multi-sector ocean management.
-&lt;/p&gt;</description></item><item><title>Payment for ecosystem services in Venâncio Aires</title><link>https://www.possantti.net/projects/pes-venancio-aires/</link><pubDate>Thu, 01 May 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/projects/pes-venancio-aires/</guid><description>&lt;header class="project-header"&gt;
-&lt;strong class="project-motivation"&gt;
-Where does each farm sit in a city&amp;#39;s water supply?
-&lt;/strong&gt;
-&lt;p class="project-abstract"&gt;
-Mapping and hydrological modelling for CORSAN&amp;#39;s first payment for ecosystem services (PES) programme in Rio Grande do Sul, a voluntary pilot with UNISC in the Arroio Grande, a small headwater of the stream that supplies Venâncio Aires. I built the hydro-environmental diagnosis of the basin and of every rural property in it, sampling saturation, recharge, soil loss, and habitat quality farm by farm, and produced the farm-scale layouts of protection areas that each participating farmer reviewed before signing a contract.
-&lt;/p&gt;</description></item><item><title>Water quality collapse in the Guaíba system</title><link>https://www.possantti.net/projects/climasano/</link><pubDate>Thu, 01 May 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/projects/climasano/</guid><description>&lt;header class="project-header"&gt;
+&lt;/p&gt;</description></item><item><title>Water quality collapse in the Guaíba system</title><link>https://www.possantti.net/projects/climasano/</link><pubDate>Sat, 06 Dec 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/projects/climasano/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
 What happens to a city&amp;#39;s drinking water source during extreme flood conditions?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 A FAPERGS-funded research project (internally named CLIMASANO), led by the sanitation research group at IPH/UFRGS, investigating how the unprecedented 2024 compound flood degraded raw water quality in the Guaíba system, Porto Alegre&amp;#39;s primary drinking-water source serving 1.3 million people. I joined the project as a postdoc researcher on a one-year scholarship, working as data curator: building and maintaining the project&amp;#39;s spatial database and organizing water quality records from seven monitoring campaigns into a queryable GeoPackage.
+&lt;/p&gt;</description></item><item><title>Payment for ecosystem services in the headwaters of Venâncio Aires</title><link>https://www.possantti.net/projects/pes-venancio-aires/</link><pubDate>Thu, 01 May 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/projects/pes-venancio-aires/</guid><description>&lt;header class="project-header"&gt;
+&lt;strong class="project-motivation"&gt;
+Where does each farm sit in a city&amp;#39;s water supply?
+&lt;/strong&gt;
+&lt;p class="project-abstract"&gt;
+Mapping and hydrological modelling for CORSAN&amp;#39;s first payment for ecosystem services (PES) programme in Rio Grande do Sul, a voluntary pilot with UNISC in the Arroio Grande, a small headwater of the stream that supplies Venâncio Aires. I built the hydro-environmental diagnosis of the basin and of every rural property in it, sampling saturation, recharge, soil loss, and habitat quality farm by farm, and produced the farm-scale layouts of protection areas that each participating farmer reviewed before signing a contract.
 &lt;/p&gt;</description></item><item><title>Socio-environmental diagnostic of the Rio Pardo valley</title><link>https://www.possantti.net/projects/cisvale-dsa/</link><pubDate>Thu, 27 Mar 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/projects/cisvale-dsa/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
 How do you tell 17 municipalities which homes stand in the way of floods and landslides, using only the data that already exists?
@@ -76,10 +76,10 @@ Where should a protected park&amp;#39;s buffer zone end, and what would a city l
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Environmental assessment for Gramado&amp;#39;s planned northern urban expansion, the Nova Centralidade (PUR), a 916 ha plateau next to the Parque dos Pinheiros. Two pieces of work stood out. First, a buffer zone for the park drawn from drainage basins rather than a fixed distance, revised with the municipal technical team into a 1,795 ha zone that links the park&amp;#39;s lake to the Rio Caí valley. Second, a comparison between today&amp;#39;s land use and a conventional scenario of maximum legal occupation, which loses about 244 ha of Equivalent Biodiversity Area and 317 mm/yr of infiltration and so sets the baseline any no-net-loss design would have to offset.
-&lt;/p&gt;</description></item><item><title>A stormwater tax for São Leopoldo</title><link>https://www.possantti.net/projects/sao-leopoldo-stormwater/</link><pubDate>Fri, 31 Mar 2023 00:00:00 +0000</pubDate><guid>https://www.possantti.net/projects/sao-leopoldo-stormwater/</guid><description>&lt;header class="project-header"&gt;
+&lt;/p&gt;</description></item><item><title>A stormwater fee for São Leopoldo</title><link>https://www.possantti.net/projects/sao-leopoldo-stormwater/</link><pubDate>Fri, 31 Mar 2023 00:00:00 +0000</pubDate><guid>https://www.possantti.net/projects/sao-leopoldo-stormwater/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
 Can a city&amp;#39;s drainage plan pay for itself, with each lot charged for the runoff it actually produces?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
-Financial sustainability analysis of São Leopoldo&amp;#39;s urban drainage master plan (PDDrU), whose 71 actions run from 2023 to 2036. We designed a stormwater tax charged on the city&amp;#39;s 51,631 urban lots: an equal basic share, a flood protection share, and a progressive share that grows with lot area and with a Hydrological Externality Index built from building footprints, topographic saturation, and vegetation cover, weighted by hydrological modelling. Low-income lots are exempt from the variable shares. Cash-flow simulations of four tax scenarios showed how many actions each one can fund over the plan&amp;#39;s horizon.
+Financial sustainability analysis of São Leopoldo&amp;#39;s urban drainage master plan (PDDrU), whose 71 actions run from 2023 to 2036. We designed a stormwater fee charged on the city&amp;#39;s 51,631 urban lots: an equal basic share, a flood protection share, and a progressive share that grows with lot area and with a Hydrological Externality Index built from building footprints, topographic saturation, and vegetation cover, weighted by hydrological modelling. Low-income lots are exempt from the variable shares. Cash-flow simulations of four fee scenarios showed how many actions each one can fund over the plan&amp;#39;s horizon.
 &lt;/p&gt;</description></item></channel></rss>
