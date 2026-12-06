@@ -22,14 +22,8 @@
   --svc-wf-tag-bg: var(--svc-tag-bg);
   --svc-wf-tag-border: var(--svc-tag-border);
 
-  /* One knob for every explicit font-size below. Those are all the page's
-     "non-normal" text — eyebrow, labels, tile titles/descriptions, tags,
-     bullets, legal — each declared at its original sub-1rem design value and
-     multiplied through here, so the type hierarchy keeps its ratios while the
-     whole set scales together. 1 = the original sizes. The elements with no
-     font-size of their own (.svc-hero-title, .svc-hero-desc, .svc-card-name)
-     are normal body/heading text and deliberately stay off this scale. */
-  --svc-text-scale: 1.1;
+  /* Font sizes come from the site-wide type scale (--fs-xs ... --fs-xl,
+     defined in assets/sass/_custom.scss). */
 
   /* Bullet list vertical spread. The gap between bullets is now 0: the real
      spacing was never mostly this flex gap, it was the theme's global
@@ -78,7 +72,7 @@ html.dark .svc-page {
 }
 .svc-eyebrow {
   display: block;
-  font-size: calc(0.7rem * var(--svc-text-scale));
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -98,7 +92,7 @@ html.dark .svc-page {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: calc(0.72rem * var(--svc-text-scale));
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -115,7 +109,7 @@ html.dark .svc-page {
 
 .svc-label {
   display: block;
-  font-size: calc(0.82rem * var(--svc-text-scale));
+  font-size: var(--fs-sm);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -141,13 +135,13 @@ html.dark .svc-page {
 .svc-domain { padding: 1.4rem 1.2rem; }
 .svc-domain-title {
   display: block;
-  font-size: calc(0.72rem * var(--svc-text-scale));
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   margin-bottom: 0.4rem;
 }
-.svc-domain-desc { font-size: calc(0.82rem * var(--svc-text-scale)); line-height: 1.55; margin: 0; }
+.svc-domain-desc { font-size: var(--fs-sm); line-height: 1.55; margin: 0; }
 
 /* Service cards */
 .svc-cards {
@@ -167,7 +161,7 @@ html.dark .svc-page {
 }
 .svc-card-header { display: flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; }
 .svc-tag {
-  font-size: calc(0.62rem * var(--svc-text-scale));
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -179,11 +173,11 @@ html.dark .svc-page {
   flex-shrink: 0;
 }
 .svc-card-name { font-weight: 600; }
-.svc-tagline { font-size: calc(0.85rem * var(--svc-text-scale)); font-style: italic; margin: 0; }
+.svc-tagline { font-size: var(--fs-sm); font-style: italic; margin: 0; }
 .svc-divider { height: 1px; background: var(--svc-divider); }
 .svc-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--svc-bullet-gap); }
 .svc-bullets li {
-  font-size: calc(0.82rem * var(--svc-text-scale));
+  font-size: var(--fs-sm);
   /* Shorthand on purpose: the theme sets a global `li` padding-top/bottom of
      1px each, and a bare `padding-left` here would leave that 2px per item in
      place — it, not the flex gap, was most of the spacing between bullets. */
@@ -196,12 +190,12 @@ html.dark .svc-page {
   position: absolute;
   left: 0;
   opacity: 0.4;
-  font-size: calc(0.7rem * var(--svc-text-scale));
+  font-size: var(--fs-xs);
   top: 0;
   /* Matches the text's first line box exactly, so the dash stays aligned
-     on its own whenever --svc-bullet-leading or --svc-text-scale changes
+     on its own whenever --svc-bullet-leading or the bullet font size changes
      (this replaced a hardcoded `top: 3px` tuned to the old 1.5 leading). */
-  line-height: calc(0.82rem * var(--svc-text-scale) * var(--svc-bullet-leading));
+  line-height: calc(var(--fs-sm) * var(--svc-bullet-leading));
 }
 
 /* Workflow strip */
@@ -217,7 +211,7 @@ html.dark .svc-page {
 .svc-wf-item:last-child { border-right: none; }
 .svc-wf-type {
   display: inline-block;
-  font-size: calc(0.62rem * var(--svc-text-scale));
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -227,8 +221,8 @@ html.dark .svc-page {
   background: var(--svc-wf-tag-bg);
   margin-bottom: 0.5rem;
 }
-.svc-wf-name { display: block; font-weight: 600; font-size: calc(0.9rem * var(--svc-text-scale)); margin-bottom: 0.3rem; }
-.svc-wf-desc { font-size: calc(0.8rem * var(--svc-text-scale)); line-height: 1.5; margin: 0; }
+.svc-wf-name { display: block; font-weight: 600; font-size: var(--fs-base); margin-bottom: 0.3rem; }
+.svc-wf-desc { font-size: var(--fs-sm); line-height: 1.5; margin: 0; }
 
 /* Setting bar — flush under workflow */
 .svc-setting {
@@ -241,7 +235,7 @@ html.dark .svc-page {
   border-radius: 0 0 4px 4px;
   flex-wrap: wrap;
 }
-.svc-setting-item { display: flex; align-items: center; gap: 0.4rem; font-size: calc(0.8rem * var(--svc-text-scale)); }
+.svc-setting-item { display: flex; align-items: center; gap: 0.4rem; font-size: var(--fs-sm); }
 .svc-setting-item strong { font-weight: 600; }
 .svc-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.4; flex-shrink: 0; }
 
@@ -251,13 +245,13 @@ html.dark .svc-page {
   margin-top: 3rem;
   padding-top: 2.5rem;
 }
-.svc-cta-desc { font-size: calc(0.85rem * var(--svc-text-scale)); max-width: 360px; margin-top: 0.4rem; }
+.svc-cta-desc { font-size: var(--fs-sm); max-width: 360px; margin-top: 0.4rem; }
 .svc-cta-actions { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; margin-top: 1.2rem; }
 .svc-cta-email {
   border: 1px solid var(--svc-border);
   border-radius: 3px;
   padding: 0.5rem 1rem;
-  font-size: calc(0.9rem * var(--svc-text-scale));
+  font-size: var(--fs-base);
   font-weight: 500;
   display: inline-block;
   transition: opacity 0.15s;
@@ -276,10 +270,10 @@ html.dark .svc-page {
   flex-wrap: wrap;
   align-items: center;
 }
-.svc-legal-item { font-size: calc(0.75rem * var(--svc-text-scale)); line-height: 1.55; }
+.svc-legal-item { font-size: var(--fs-xs); line-height: 1.55; }
 .svc-legal-item strong {
   display: block;
-  font-size: calc(0.65rem * var(--svc-text-scale));
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;

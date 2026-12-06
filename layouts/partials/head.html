@@ -28,12 +28,16 @@
     <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide/dist/css/glide.core.min.css">
 
-    {{/* Favicons */}}
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ (resources.Get "icons/apple-touch-icon.png").RelPermalink }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ (resources.Get "favicon-32.png").RelPermalink }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ (resources.Get "favicon-16.png").RelPermalink }}">
-    <link rel="mask-icon" href="{{ (resources.Get "icons/safari-pinned-tab.svg").RelPermalink }}">
-    <link rel="shortcut icon" href="{{ (resources.Get "icons/favicon.ico" | resources.Copy "favicon.ico").RelPermalink }}">
+    {{/* Favicons: all generated from the logo into assets/icons/, which overrides
+         the theme's book icons. Fingerprinted URLs, so a new icon gets a new URL
+         and browsers (Chrome caches favicons hard) fetch it again. The theme's
+         safari-pinned-tab mask (a book silhouette) is left out on purpose. */}}
+    {{ $ico := resources.Get "icons/favicon.ico" }}
+    {{ $_ := ($ico | resources.Copy "favicon.ico").RelPermalink }}{{/* plain /favicon.ico for browsers that request it directly */}}
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ (resources.Get "icons/apple-touch-icon.png" | fingerprint).RelPermalink }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ (resources.Get "favicon-32.png" | fingerprint).RelPermalink }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ (resources.Get "favicon-16.png" | fingerprint).RelPermalink }}">
+    <link rel="shortcut icon" href="{{ ($ico | fingerprint).RelPermalink }}">
 
     {{- partial "webmanifest.html" . -}}
     {{- partial "browserconfig.html" . -}}

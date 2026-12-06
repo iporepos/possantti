@@ -39,7 +39,7 @@ Fui contratado como consultor independente para produzir essa avaliação, traba
 
 A avaliação foi estruturada em torno de duas classes de serviços ecossistêmicos: os relacionados à **biodiversidade** e os relacionados à **água**. Para cada uma, produzi indicadores espaciais que podiam ser avaliados em múltiplas escalas, da totalidade do município até lotes urbanos individuais.
 
-{{< img src="https://images.possantti.net/story/A015/gallery_canela_en.jpeg" width=90 caption="Qualidade de habitat em Canela: do núcleo urbano degradado à Mata Atlântica preservada, com a Área de Biodiversidade Equivalente traduzindo valor ecológico numa métrica sobre a qual planejadores podem agir." align="center" credit="">}}
+{{< img src="https://images.possantti.net/story/A015/gallery_canela_en.jpeg" width=90 caption="Qualidade de habitat em Canela: do núcleo urbano degradado à Mata Atlântica preservada, com a Área de Biodiversidade Equivalente traduzindo valor ecológico numa métrica sobre a qual planejadores podem agir." align="center" credit="Iporã Possantti">}}
 
 No lado da biodiversidade, o principal produto foi um **mapa de qualidade de habitat** usando o modelo InVEST, construído a partir de um mapa de uso do solo aprimorado que combinou a classificação do MapBiomas com a geometria viária do OpenStreetMap. O modelo estima como o habitat se degrada em função da proximidade a ameaças (estradas, áreas urbanas, agricultura), usando parâmetros derivados de especialistas a partir de um artigo científico que liderei (Fontoura et al., 2024).
 
@@ -47,7 +47,7 @@ Os resultados revelaram um claro gradiente norte-sul: a silvicultura no norte ap
 
 Complementando a avaliação de habitat, também produzi mapas de vegetação via NDVI (Sentinel-2, 10 m), um Índice de Umidade Topográfica (TWI) para identificar áreas propensas à saturação relevantes para a drenagem urbana, mapas anuais de balanço hídrico a partir de modelagem hidrológica (usando o modelo PLANS), e estimativas de perda de solo (USLE-M).
 
-{{< img src="https://images.possantti.net/story/A015/canela_landuse_1.gif" width=100 caption="Três décadas de mudança de uso do solo em Canela: perda florestal e expansão da silvicultura animadas a partir da série temporal do MapBiomas." credit="">}}
+{{< img src="https://images.possantti.net/story/A015/canela_landuse_1.gif" width=100 caption="Três décadas de mudança de uso do solo em Canela: perda florestal e expansão da silvicultura animadas a partir da série temporal do MapBiomas." credit="Iporã Possantti">}}
 
 No lado do risco, a avaliação incluiu **mapeamento de suscetibilidade a deslizamentos baseado em SHALSTAB** e **mapeamento de suscetibilidade a inundações baseado em HAND** tanto para a área urbana de Canela quanto para a zona de expansão de Gramado, além de uma análise de **capacidade de suporte de cursos d'água** para diluição de esgoto sob diferentes cenários de crescimento populacional.
 
@@ -63,13 +63,13 @@ No final de 2024, o plano em vigor em Canela permanecia sendo a Lei Complementar
 
 **Relatórios:**
 
-- [Diagnóstico de Serviços Ecossistêmicos](https://documents.possantti.net/A015/report_A015_canela_consultores.pdf): NDVI, qualidade de habitat, TWI, balanço hídrico, perda de solo e delimitação de UGPA
-- [Área de Biodiversidade Equivalente](https://documents.possantti.net/A015/report_A015_canela_NNL.pdf): prova de conceito para compensação de impacto zero em Canela
-- [Avaliação de Risco](https://documents.possantti.net/A015/report_A015_canela_risk_waterquality.pdf): suscetibilidade a deslizamentos e inundações, capacidade de suporte de cursos d'água para Canela e Gramado
-- [Considerações Técnicas](https://documents.possantti.net/A015/report_A015_canela_comments.pdf): notas complementares sobre indicadores e unidades de gestão ambiental
+- <a href="https://documents.possantti.net/A015/report_A015_canela_consultores.pdf" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Diagnóstico de Serviços Ecossistêmicos](https://documents.possantti.net/A015/report_A015_canela_consultores.pdf): NDVI, qualidade de habitat, TWI, balanço hídrico, perda de solo e delimitação de UGPA
+- <a href="https://documents.possantti.net/A015/report_A015_canela_NNL.pdf" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Área de Biodiversidade Equivalente](https://documents.possantti.net/A015/report_A015_canela_NNL.pdf): prova de conceito para compensação de impacto zero em Canela
+- <a href="https://documents.possantti.net/A015/report_A015_canela_risk_waterquality.pdf" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Avaliação de Risco](https://documents.possantti.net/A015/report_A015_canela_risk_waterquality.pdf): suscetibilidade a deslizamentos e inundações, capacidade de suporte de cursos d'água para Canela e Gramado
+- <a href="https://documents.possantti.net/A015/report_A015_canela_comments.pdf" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Considerações Técnicas](https://documents.possantti.net/A015/report_A015_canela_comments.pdf): notas complementares sobre indicadores e unidades de gestão ambiental
 
 **Referência metodológica:**
 
-- [Fontoura, de Freitas, Silva & Possantti (2024)](https://doi.org/10.1016/j.jenvman.2024.120540): *Equivalent biodiversity area: A novel metric for No Net Loss success in Brazil's changing biomes.* Journal of Environmental Management.
+- <a href="https://drive.google.com/file/d/1zwx7YF7BPofUuVvaU3Vou8PZ6Sz5yu6F/view?usp=sharing" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Fontoura, de Freitas, Silva & Possantti (2024)](https://doi.org/10.1016/j.jenvman.2024.120540): *Equivalent biodiversity area: A novel metric for No Net Loss success in Brazil's changing biomes.* Journal of Environmental Management.
 
 {{< project_footer >}}

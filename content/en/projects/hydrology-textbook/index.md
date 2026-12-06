@@ -34,6 +34,8 @@ This is an ongoing illustration project for **"Hydrology – unified principles 
 
 The authors are among the most influential figures in modern hydrology. **Günter Blöschl** (TU Wien) holds the AGU's Robert E. Horton Medal and has shaped how we understand flood change across Europe through landmark papers in *Nature* and *Science*. **Murugesu Sivapalan** (University of Illinois) co-founded the field of socio-hydrology and led the IAHS Decade on Predictions in Ungauged Basins. Both he and Blöschl received the AGU Horton Medal and the EGU Wegener Medal. **Peter Troch** (University of Arizona) has advanced hillslope hydrology and catchment-scale water balance theory. Together, they have defined modern scaling concepts in hydrology, that is, how processes observed at one scale translate to another.
 
+{{< img src="https://photos.possantti.net/B005/tuwien_1.jpg" width=80 align="center" caption="A working session at TU Wien during the retreat week, fine-tuning the concepts behind the figures: Günter Blöschl (standing) walks through a draft, with Murugesu Sivapalan (left) and me (right)." credit="Iporã Possantti">}}
+
 The book spans 15 chapters and requires more than 500 figures. The authors provide rough drafts (sometimes hand-drawn sketches, sometimes legacy diagrams from older publications), and I work directly with them to interpret and transform these into publication-quality scientific figures. The collaboration is iterative and driven by the concepts behind each figure.
 
 {{< before_after before="https://images.possantti.net/story/B005/final-example-1.jpeg" after="https://images.possantti.net/story/B005/draft-example-1.jpeg" before_label="Final" after_label="Draft" position="33" width="100%" caption="Draft-to-figure: interpreting a rough conceptual 3D sketch into a publication-ready illustration." credit="Iporã Possantti" ruler="before">}}
@@ -51,8 +53,6 @@ The scale of the project demanded a production system beyond my drawing skills, 
 All figures follow a unified design system (consistent fonts, spacing, line weights, and a controlled set of color palettes), which makes the 500+ figures look like they belong to the same book.
 
 One of the harder aspects is interpreting the drafts themselves. Some are clear; others require real hydrological knowledge to decode: a rough sketch of a hillslope process might imply three or four interacting mechanisms that need to be visually separated and made legible. I have to understand the hydrology before drawing the figure. That is why I spent a retreat week with the authors at TU Wien, in close, deep work on the book: we went through the drafts together and settled the concepts behind the figures before I drew them.
-
-{{< img src="https://photos.possantti.net/B005/tuwien_1.jpg" width=80 align="center" caption="A working session at TU Wien during the retreat week, fine-tuning the concepts behind the figures: Günter Blöschl (standing) walks through a draft, with Murugesu Sivapalan (left) and me (right)." credit="Iporã Possantti">}}
 
 ---
 

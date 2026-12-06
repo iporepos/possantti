@@ -78,6 +78,6 @@ Os valores das tarifas são uma base para negociação, e o modelo final ainda s
 
 **Relatório:**
 
-- [Possantti, Marques & Corrêa Magalhães Filho (2022)](https://doi.org/10.5281/zenodo.14908217): *Avanços para o desenvolvimento de um programa de pagamento por serviços de armazenamento de água (PSAZ).* Relatório técnico, versão 0.2, IPH/UFRGS para a CORSAN. Zenodo.
+- <a href="https://zenodo.org/records/14908217/files/report_large_A010_psaz.pdf?download=1" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Possantti, Marques & Corrêa Magalhães Filho (2022)](https://doi.org/10.5281/zenodo.14908217): *Avanços para o desenvolvimento de um programa de pagamento por serviços de armazenamento de água (PSAZ).* Relatório técnico, versão 0.2, IPH/UFRGS para a CORSAN. Zenodo.
 
 {{< project_footer >}}

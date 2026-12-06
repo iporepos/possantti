@@ -1,10 +1,10 @@
 ---
 author: "Iporã Possantti"
 title: "Colapso da qualidade da água no sistema Guaíba"
-date: 2025-05-01
+date: 2025-12-06
 featured_image: "https://photos.possantti.net/covers/floods-poa-1.jpg"
 gallery_src: "https://images.possantti.net/story/B007/gallery_climasano_pt.jpeg"
-gallery_title: "Registros do colapso da qualidade da água no sistema Guaíba"
+gallery_title: "Colapso da qualidade da água no sistema Guaíba"
 gallery_caption: "Estruturando um banco de dados que evidencia o impacto na qualidade da água durante enchentes"
 gallery_show: true
 gallery_order: 2

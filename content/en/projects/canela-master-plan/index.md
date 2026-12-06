@@ -39,7 +39,7 @@ I was brought in as an independent consultant to produce this assessment, workin
 
 The assessment was framed around two classes of ecosystem services: those related to **biodiversity** and those related to **water**. For each, I produced spatial indicators that could be evaluated at multiple scales, from the full municipality down to individual urban lots.
 
-{{< img src="https://images.possantti.net/story/A015/gallery_canela_en.jpeg" width=90 caption="Habitat quality across Canela: from degraded urban core to preserved Atlantic Forest, with the Equivalent Biodiversity Area translating ecological value into a metric planners can act on." align="center" credit="">}}
+{{< img src="https://images.possantti.net/story/A015/gallery_canela_en.jpeg" width=90 caption="Habitat quality across Canela: from degraded urban core to preserved Atlantic Forest, with the Equivalent Biodiversity Area translating ecological value into a metric planners can act on." align="center" credit="Iporã Possantti">}}
 
 On the biodiversity side, the central output was a **habitat quality map** using the InVEST model, built from an enhanced land use map that blended MapBiomas classification with OpenStreetMap road geometries. The model estimates how habitat degrades as a function of proximity to threats (roads, urban areas, agriculture) using expert-derived parameters from a published research paper I led (Fontoura et al., 2024).
 
@@ -47,7 +47,7 @@ The results revealed a clear north-south gradient: silviculture in the north sho
 
 Complementing the habitat assessment, I also produced NDVI vegetation maps (Sentinel-2, 10 m), a Topographic Wetness Index (TWI) for identifying saturation-prone areas relevant to urban drainage, annual water balance maps from hydrological modeling (using the PLANS model), and soil loss estimates (USLE-M).
 
-{{< img src="https://images.possantti.net/story/A015/canela_landuse_1.gif" width=100 caption="Three decades of land use change in Canela: forest loss and silviculture expansion animated from MapBiomas time series." credit="">}}
+{{< img src="https://images.possantti.net/story/A015/canela_landuse_1.gif" width=100 caption="Three decades of land use change in Canela: forest loss and silviculture expansion animated from MapBiomas time series." credit="Iporã Possantti">}}
 
 On the risk side, the assessment included **SHALSTAB-based landslide susceptibility mapping** and **HAND-based flood susceptibility mapping** for both Canela's urban area and Gramado's expansion zone, as well as an analysis of **stream carrying capacity** for sewage dilution under different population growth scenarios.
 
@@ -63,13 +63,13 @@ As of late 2024, Canela's plan in force remains Lei Complementar nº 32/2012. My
 
 **Reports:**
 
-- [Ecosystem Services Diagnostic](https://documents.possantti.net/A015/report_A015_canela_consultores.pdf): NDVI, habitat quality, TWI, water balance, soil loss, and UGPA delineation
-- [Equivalent Biodiversity Area](https://documents.possantti.net/A015/report_A015_canela_NNL.pdf): proof of concept for no-net-loss compensation in Canela
-- [Risk Assessment](https://documents.possantti.net/A015/report_A015_canela_risk_waterquality.pdf): landslide and flood susceptibility, stream carrying capacity for Canela and Gramado
-- [Technical Considerations](https://documents.possantti.net/A015/report_A015_canela_comments.pdf): supplementary notes on indicators and environmental management units
+- <a href="https://documents.possantti.net/A015/report_A015_canela_consultores.pdf" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Ecosystem Services Diagnostic](https://documents.possantti.net/A015/report_A015_canela_consultores.pdf): NDVI, habitat quality, TWI, water balance, soil loss, and UGPA delineation
+- <a href="https://documents.possantti.net/A015/report_A015_canela_NNL.pdf" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Equivalent Biodiversity Area](https://documents.possantti.net/A015/report_A015_canela_NNL.pdf): proof of concept for no-net-loss compensation in Canela
+- <a href="https://documents.possantti.net/A015/report_A015_canela_risk_waterquality.pdf" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Risk Assessment](https://documents.possantti.net/A015/report_A015_canela_risk_waterquality.pdf): landslide and flood susceptibility, stream carrying capacity for Canela and Gramado
+- <a href="https://documents.possantti.net/A015/report_A015_canela_comments.pdf" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Technical Considerations](https://documents.possantti.net/A015/report_A015_canela_comments.pdf): supplementary notes on indicators and environmental management units
 
 **Method reference:**
 
-- [Fontoura, de Freitas, Silva & Possantti (2024)](https://doi.org/10.1016/j.jenvman.2024.120540): *Equivalent biodiversity area: A novel metric for No Net Loss success in Brazil's changing biomes.* Journal of Environmental Management.
+- <a href="https://drive.google.com/file/d/1zwx7YF7BPofUuVvaU3Vou8PZ6Sz5yu6F/view?usp=sharing" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Fontoura, de Freitas, Silva & Possantti (2024)](https://doi.org/10.1016/j.jenvman.2024.120540): *Equivalent biodiversity area: A novel metric for No Net Loss success in Brazil's changing biomes.* Journal of Environmental Management.
 
 {{< project_footer >}}

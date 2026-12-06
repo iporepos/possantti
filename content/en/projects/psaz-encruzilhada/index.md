@@ -78,6 +78,6 @@ The tariff values are a basis for negotiation, and the final model was still to 
 
 **Report:**
 
-- [Possantti, Marques & Corrêa Magalhães Filho (2022)](https://doi.org/10.5281/zenodo.14908217): *Advances towards a programme of payment for water storage services (PSAZ).* Technical report (in Portuguese), version 0.2, IPH/UFRGS for CORSAN. Zenodo.
+- <a href="https://zenodo.org/records/14908217/files/report_large_A010_psaz.pdf?download=1" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Possantti, Marques & Corrêa Magalhães Filho (2022)](https://doi.org/10.5281/zenodo.14908217): *Advances towards a programme of payment for water storage services (PSAZ).* Technical report (in Portuguese), version 0.2, IPH/UFRGS for CORSAN. Zenodo.
 
 {{< project_footer >}}

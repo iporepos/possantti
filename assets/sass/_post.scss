@@ -11,7 +11,7 @@
   margin-top: 1.5em;
 
   .header-title {
-    font-size: 2em;
+    font-size: $fs-xl;
     line-height: 1.2;
     margin-top: 50px;
     margin-bottom: 20px;
@@ -20,9 +20,6 @@
       text-align: center;
     }
 
-    @include media-query($on-mobile) {
-      font-size: 1.9em;
-    }
   }
 }
 
@@ -58,7 +55,7 @@
     figcaption {
       margin-top: 5px;
       font-style: normal;
-      font-size: $small-font-size;
+      font-size: $fs-sm;
     }
   }
 
@@ -67,7 +64,7 @@
     text-decoration: none;
     &[target="_blank"]::after {
       content: " \2197";
-      font-size: $small-font-size;
+      font-size: $fs-sm;
       line-height: 0;
       position: relative;
       bottom: 5px;
@@ -141,27 +138,27 @@
   }
 
   h1 {
-    @include relative-font-size(1.5);
+    font-size: $fs-xl;
   }
 
   h2 {
-    @include relative-font-size(1.375);
+    font-size: $fs-lg;
   }
 
   h3 {
-    @include relative-font-size(1.25);
+    font-size: $fs-md;
   }
 
   h4 {
-    @include relative-font-size(1.25);
+    font-size: $fs-md;
   }
 
   h5 {
-    @include relative-font-size(1);
+    font-size: $fs-base;
   }
 
   h6 {
-    @include relative-font-size(0.875);
+    font-size: $fs-sm;
   }
 }
 
@@ -191,7 +188,7 @@
 
     .nav-arrow {
       font-weight: $normal-weight;
-      font-size: $small-font-size;
+      font-size: $fs-sm;
       color: $gray;
       margin-bottom: 3px;
     }
@@ -215,7 +212,7 @@
 
   @include media-query($on-mobile) {
     display: block;
-    font-size: $small-font-size;
+    font-size: $fs-sm;
 
     .post-nav-item {
       display: block;

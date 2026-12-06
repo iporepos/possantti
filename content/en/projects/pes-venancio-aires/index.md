@@ -1,10 +1,10 @@
 ---
 author: "Iporã Possantti"
-title: "Payment for ecosystem services in Venâncio Aires"
+title: "Payment for ecosystem services in the headwaters of Venâncio Aires"
 date: 2025-05-01
-featured_image: "/images/default.jpg"
-gallery_src: "/images/default.jpg"
-gallery_title: "Payment for ecosystem services in Venâncio Aires"
+featured_image: "/images/ignored/pes-venancio-aires/photos/pes-cover.jpg"
+gallery_src: "/images/ignored/pes-venancio-aires/photos/pes-cover.jpg"
+gallery_title: "Payment for ecosystem services in the headwaters of Venâncio Aires"
 gallery_caption: "Mapping where each farm sits in the water supply of a city, for a voluntary payment programme."
 gallery_show: false
 math: false
@@ -24,13 +24,15 @@ tags: ["payment for ecosystem services", "water security", "rural hydrology", "T
 
 {{< project_header >}}
 
+{{< img src="/images/ignored/pes-venancio-aires/photos/pes-cover.jpg" width=100 caption="Farms on the steep slopes of the Arroio Grande catchment, upstream of Venâncio Aires." credit="Iporã Possantti">}}
+
 ---
 
 ## Context
 
-Venâncio Aires, a city of about 69,000 people in the Rio Pardo valley, draws its water from the Arroio Castelhano. Upstream, the landscape is the sharp edge of the Serra: steep slopes cut by small creeks, farmed in small properties, many of them growing tobacco on slopes that would challenge a goat. What happens on those farms, from erosion after a storm to how much rain soaks in and recharges the streams, ends up at the water intake.
+Venâncio Aires, a city of about 69,000 people between the Rio Pardo and the Rio Taquari, draws its water from the Arroio Castelhano. Upstream, the landscape is the sharp edge of the Serra: steep slopes cut by small creeks, farmed in small properties, many of them growing tobacco. The hydrological processes on those farms directly affect the city's water intake.
 
-CORSAN, the state water utility (now private, under Aegea), set out to hedge those **water quality and quantity risks** with its first **payment for ecosystem services (PES)** programme in Rio Grande do Sul. The pilot ran in the Arroio Grande, a 13.8 km² tributary of the Castelhano, in partnership with the Universidade de Santa Cruz do Sul (UNISC). Marcelo Kronbauer and Bruna Schuster led the work with the farmers, building trust in the community and bringing some 50 farms into the first stage of the programme.
+CORSAN, the water utility holding the city's concession, set out to hedge those **water quality and quantity risks** with its first **payment for ecosystem services (PES)** programme in Rio Grande do Sul. The pilot ran in the Arroio Grande, a 13.8 km² tributary of the Castelhano, in partnership with the Universidade de Santa Cruz do Sul (UNISC). Marcelo Kronbauer and Bruna Schuster led the work with the farmers, building trust in the community and bringing some 50 farms into the first stage of the programme.
 
 
 ---
@@ -39,9 +41,9 @@ CORSAN, the state water utility (now private, under Aegea), set out to hedge tho
 
 My part was the technical backbone: mapping and hydrological analysis to understand each farm's place in the basin. The hydro-environmental diagnosis covered the whole basin and then every rural property in the environmental rural registry (CAR), combining land cover change since 1985, habitat quality with InVEST, soil loss with the USLE-M, and annual recharge with the PLANS model, the hydrological results coming from my doctoral research in the same basin (Possantti et al., 2023).
 
-The hydrological core is where the soil saturates. In these headwaters, saturated areas are where storm runoff starts and where springs and wetlands sit, so protecting them pays off first. The 2023 study mapped them with a TOPMODEL-based approach that carries **epistemic uncertainty** through the analysis, so the maps show where saturation is likely with more confidence, from topographic measures such as the height above the nearest drainage and the topographic wetness index.
+The main hydrological indicator chosen was the soil's saturation potential. Where that propensity is low, as on slopes and plateaus, the potential for infiltration and soil recharge is higher. So a low saturation potential means a high priority. The 2023 study mapped these areas with a TOPMODEL-based approach that carries **epistemic uncertainty** through the analysis, so the maps show where saturation is likely with more confidence, from topographic measures such as the height above the nearest drainage and the topographic wetness index.
 
-{{< img src="https://images.possantti.net/story/A006/pes_topography.jpg" width=100 caption="Topographic analysis of the Arroio Grande basin: (i) elevation model, (ii) height above the nearest drainage (HAND), and (iii) topographic wetness index (TWI), the basis for mapping where the soil tends to saturate." credit="Iporã Possantti">}}
+{{< img src="https://images.possantti.net/story/A006/pes_topography.jpg" width=100 caption="Topographic analysis of the Arroio Grande basin: (i) elevation model, (ii) height above the nearest drainage (HAND), and (iii) topographic wetness index (TWI), the basis for mapping the soil's saturation potential." credit="Iporã Possantti">}}
 
 Each indicator was then sampled within every property boundary, which placed each farm along a common scale. The programme is voluntary, so this ranking never decided who could join: top-ranked farms could not be made to sign up. What it did was show where each participating farm sits in the hydrological landscape, and which of its areas matter most for the water downstream.
 
@@ -57,13 +59,19 @@ For the farms that joined, the same data fed the individual property projects (P
 
 ## Outcomes
 
-The first year closed in October 2024 with **46.8 ha under contract** and around R$11,300 in contracted payments, alongside an inventory of the participating farms and their layouts. Behind those numbers is a workflow that turns a basin-scale diagnosis into a map a farmer can read and sign. My contract ended in May 2025, and the programme moved on to its next stages with UNISC and CORSAN.
+The first year closed in October 2024 with **46.8 ha under contract** and around R$11,300 in contracted payments, alongside an inventory of the participating farms and their layouts. Behind those numbers is a workflow that turns a basin-scale diagnosis into a map a farmer can read and sign. My work ended in May 2025, and the programme moved on to its next stages with UNISC and CORSAN.
+
+{{< img src="/images/ignored/pes-venancio-aires/photos/pes-lecture.jpg" width=80 align="center" caption="Presenting the Arroio Grande pilot at the 1st Rio Grande do Sul Seminar on Payment for Environmental Services, at UNISC. I am second from the right." credit="Iporã Possantti">}}
 
 The maps work at the scale of planning and negotiation, and field visits checked each property before its layout went to the farmer.
 
+{{< img src="/images/ignored/pes-venancio-aires/photos/pes-field.jpg" width=60 align="center" caption="Field survey on the slopes of the Arroio Grande catchment: assessing a drainage line suitable for a riparian buffer, with Marcelo Kronbauer (left) and me (right)." credit="Iporã Possantti">}}
+
+{{< img src="/images/ignored/pes-venancio-aires/photos/pes-locals.jpg" width=60 align="center" caption="A local farmer and me (in the background) during the field survey. He helped bring the project closer to the community, since he also speaks the local German dialect." credit="Iporã Possantti">}}
+
 **Method references:**
 
-- [Possantti et al. (2023)](https://doi.org/10.1016/j.jhydrol.2022.129003): *A comprehensive strategy for modeling watershed restoration priority areas under epistemic uncertainty: A case study in the Atlantic Forest, Brazil.* Journal of Hydrology.
-- [Possantti & Marques (2023)](https://doi.org/10.21168/rega.v20e20): *On four fundamental principles to guide the use of hydrological models in mapping priority areas for watershed revitalization programmes* (in Portuguese). Revista de Gestão de Água da América Latina.
+- <a href="https://drive.google.com/file/d/1O8boxJ0-JGZn2xhDasqjsjtuho7n7K4j/view?usp=drive_link" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Possantti et al. (2023)](https://doi.org/10.1016/j.jhydrol.2022.129003): *A comprehensive strategy for modeling watershed restoration priority areas under epistemic uncertainty: A case study in the Atlantic Forest, Brazil.* Journal of Hydrology.
+- <a href="https://drive.google.com/file/d/1mOMKy2iNRsA9kEwFIsI_iP2f8pw-uWXW/view?usp=sharing" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Possantti & Marques (2023)](https://doi.org/10.21168/rega.v20e20): *On four fundamental principles to guide the use of hydrological models in mapping priority areas for watershed revitalization programmes* (in Portuguese). Revista de Gestão de Água da América Latina.
 
 {{< project_footer >}}

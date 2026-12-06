@@ -22,12 +22,12 @@
   }
 
   .author-name {
-    font-size: 1.5em;
+    font-size: $fs-lg;
     margin-bottom: 2px;
   }
 
   .author-bio {
-    font-size: 1.0em;
+    font-size: $fs-base;
     margin: 0 auto;
     opacity: 0.9;
     max-width: 393px;
@@ -60,7 +60,7 @@
     color: $black;
 
     @include media-query($on-mobile) {
-      font-size: 16px;
+      font-size: $fs-base;
     }
   }
 
@@ -68,7 +68,7 @@
     margin: 0;
     border: 0;
     padding: 0;
-    font-size: $base-font-size;
+    font-size: $fs-base;
     font-weight: normal;
     letter-spacing: 0.1px;
 
@@ -101,7 +101,7 @@
   span.footer_item {
     opacity: 0.8;
     font-weight: $bold-weight;
-    font-size: $small-font-size;
+    font-size: $fs-xs;
   }
 
   a.footer_item {
@@ -117,7 +117,7 @@
   }
 
   &_copyright {
-    font-size: $small-font-size - 1;
+    font-size: $fs-xs;
     display: block;
     color: $gray;
     opacity: 0.8;
@@ -191,7 +191,7 @@
     padding: 10px 10px 10px 35px;
     color: $text-base-color;
     -webkit-appearance: none;
-    font-size: $base-font-size;
+    font-size: $fs-base;
     background-color: rgba(128, 128, 128, 0.1);
     border: 1px solid rgba(128, 128, 128, 0.1);
     &::-webkit-input-placeholder {

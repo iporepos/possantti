@@ -1,9 +1,35 @@
-.page-content {
+// Type scale (see main.scss) as CSS custom properties, for static/css and the
+// services partial.
+:root {
+  --fs-xs: #{$fs-xs};
+  --fs-sm: #{$fs-sm};
+  --fs-base: #{$fs-base};
+  --fs-md: #{$fs-md};
+  --fs-lg: #{$fs-lg};
+  --fs-xl: #{$fs-xl};
+}
+
+// Serif where the author talks to the reader: body paragraphs (direct
+// children of the rendered content) and preambles (project abstract, section
+// intros, about page, home bio). Everything else (interface, labels, meta,
+// captions) uses the sans base font from main.scss.
+.page-content > p,
+.project-abstract,
+.pub-intro p,
+.blog-intro p,
+.about-content > p,
+.author-intro-text,
+.author-bio {
   font-family: 'Source Serif 4', serif;
 }
 
+// Theme's _navbar.scss sets 1.1em; keep menu links on the scale.
+.menu .menu-link {
+  font-size: $fs-base;
+}
+
 .home-gallery-title {
-  font-size: 1.4rem;
+  font-size: $fs-md; // one step below the author name ($fs-lg), so it does not compete with it
   font-weight: 700;
   text-align: center;
 }
@@ -81,6 +107,15 @@ h1, h2, h3, h4, h5, h6 {
 .menu .mobile-home { display: none; }
 @media (max-width: 768px) {
   .menu .mobile-home { display: block; }
+  // Logo and menu icon sit 20px from the screen edges, the same gutter as all
+  // mobile content (.wrapper's 20px side padding); the theme used 1rem / .3rem.
+  // The icon's drawn frame sits ~1px inside its 25px box (0.5 of a 14-unit
+  // viewBox), hence the -1px.
+  .navbar .logo { margin-left: 20px; }
+  .menu .menu-icon { margin-right: 19px; }
+  // In the open mobile menu the items stack in a column and the "|" separator
+  // is hidden, so the light/dark toggle sat right under the language dropdown.
+  .menu a#mode { margin-top: 1rem; }
   .menu input[type="checkbox"]:checked ~ .trigger {
     background: rgba(255, 255, 255, 0.45);
     backdrop-filter: blur(14px);
@@ -99,17 +134,17 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 25px;
   font-family: 'Source Sans 3', sans-serif;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: $fs-base;
   text-decoration: none;
   opacity: 1;
   &:hover { opacity: 1; }
-  @media (max-width: 768px) { font-size: 0.9rem; margin-top: 0.8rem; }
+  @media (max-width: 768px) { margin-top: 0.8rem; }
 }
 
 figcaption,
 .page-content figure figcaption {
   font-family: 'Source Sans 3', sans-serif;
-  font-size: $base-font-size;
+  font-size: $fs-sm;
 }
 
 .toc,
@@ -204,10 +239,23 @@ html.dark .navbar .menu {
 }
 
 @media screen and (min-width: $on-tablet) {
+  // Wide width: the navbar line, the home carousel and the projects/blog grids
+  // all span min(1200px, window - 2 x 30px) (see static/css/custom.css).
   .navbar {
+    box-sizing: border-box;
+    width: calc(100% - #{$spacing-full * 2});
+    max-width: $wide-size - $spacing-full * 2;
+    // No side inset, so the logo (left) and the last menu item (right) sit
+    // exactly on the grid's edges; the theme adds .3rem padding + 1rem logo margin.
+    padding-left: 0;
+    padding-right: 0;
     position: sticky;
     top: 0;
     z-index: 3; // above content; the mobile fixed .menu uses 2
+  }
+
+  .navbar .logo {
+    margin-left: 0;
   }
 
   // An in-page anchor (every ToC link, and the heading links in posts) would

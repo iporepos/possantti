@@ -34,6 +34,8 @@ Este é um projeto de ilustração em andamento para **"Hydrology – unified pr
 
 Os autores estão entre as figuras mais influentes da hidrologia moderna. **Günter Blöschl** (TU Wien) detém a Medalha Robert E. Horton da AGU e ajudou a moldar como entendemos a mudança no regime de enchentes na Europa através de artigos marcantes nas revistas *Nature* e *Science*. **Murugesu Sivapalan** (University of Illinois) cofundou o campo da sociohidrologia e liderou a Década de Previsões em Bacias Não Monitoradas da IAHS. Tanto ele quanto Blöschl receberam a Medalha Horton da AGU e a Medalha Wegener da EGU. **Peter Troch** (University of Arizona) avançou a hidrologia de encostas e a teoria de balanço hídrico na escala de bacia. Juntos, eles definiram os conceitos modernos de escala em hidrologia, isto é, como processos observados numa escala se traduzem para outra.
 
+{{< img src="https://photos.possantti.net/B005/tuwien_1.jpg" width=80 align="center" caption="Uma sessão de trabalho na TU Wien durante a semana de retiro, ajustando os conceitos por trás das figuras: Günter Blöschl (em pé) discute um rascunho, com Murugesu Sivapalan (à esquerda) e eu (à direita)." credit="Iporã Possantti">}}
+
 O livro abrange 15 capítulos e requer mais de 500 figuras. Os autores fornecem rascunhos brutos (às vezes esboços feitos à mão, às vezes diagramas legados de publicações mais antigas), e trabalho diretamente com eles para interpretar e transformá-los em figuras científicas prontas para publicação. A colaboração é iterativa e orientada pelos conceitos por trás de cada figura.
 
 {{< before_after before="https://images.possantti.net/story/B005/final-example-1.jpeg" after="https://images.possantti.net/story/B005/draft-example-1.jpeg" before_label="Final" after_label="Rascunho" position="33" width="100%" caption="Do rascunho à figura: interpretando um esboço conceitual 3D bruto numa ilustração pronta para publicação." credit="Iporã Possantti" ruler="before">}}
@@ -51,8 +53,6 @@ A escala do projeto exigiu um sistema de produção num patamar além da minha h
 Todas as figuras seguem um sistema de design unificado (fontes consistentes, espaçamento, espessuras de linha e um conjunto controlado de paletas de cores), o que faz com que as mais de 500 figuras pareçam pertencer ao mesmo livro.
 
 Um dos aspectos mais difíceis é interpretar os próprios rascunhos. Alguns são claros; outros exigem conhecimento hidrológico real para decodificar: um esboço bruto de um processo de encosta pode implicar três ou quatro mecanismos interagindo que precisam ser visualmente separados e tornados legíveis. Preciso entender a hidrologia antes de desenhar a figura. Por isso passei uma semana de retiro com os autores na TU Wien, em trabalho próximo e profundo sobre o livro: revisamos os rascunhos juntos e acertamos os conceitos por trás das figuras antes de eu desenhá-las.
-
-{{< img src="https://photos.possantti.net/B005/tuwien_1.jpg" width=80 align="center" caption="Uma sessão de trabalho na TU Wien durante a semana de retiro, ajustando os conceitos por trás das figuras: Günter Blöschl (em pé) discute um rascunho, com Murugesu Sivapalan (à esquerda) e eu (à direita)." credit="Iporã Possantti">}}
 
 ---
 

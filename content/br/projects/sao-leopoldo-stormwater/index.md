@@ -80,7 +80,7 @@ A abordagem foi depois consolidada num método hidro-financeiro integrado e publ
 
 **Publicação:**
 
-- [Marques, Possantti, Dalcin, Daiello, González, Todeschini & Goldenfum (2024)](https://doi.org/10.1016/j.jclepro.2024.143364): *An integrated hydro-finance approach towards sustainable urban stormwater and flood control management.* Journal of Cleaner Production.
+- <a href="https://drive.google.com/file/d/1MDY0RsITlZ82QgEQvh6Ljo0eKinta6US/view?usp=sharing" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Marques, Possantti, Dalcin, Daiello, González, Todeschini & Goldenfum (2024)](https://doi.org/10.1016/j.jclepro.2024.143364): *An integrated hydro-finance approach towards sustainable urban stormwater and flood control management.* Journal of Cleaner Production.
 
 **Relatórios:**
 
@@ -90,6 +90,6 @@ A abordagem foi depois consolidada num método hidro-financeiro integrado e publ
 
 **Referência do método:**
 
-- [Possantti et al. (2023)](https://doi.org/10.1016/j.jhydrol.2022.129003): *A comprehensive strategy for modeling watershed restoration priority areas under epistemic uncertainty: A case study in the Atlantic Forest, Brazil.* Journal of Hydrology.
+- <a href="https://drive.google.com/file/d/1O8boxJ0-JGZn2xhDasqjsjtuho7n7K4j/view?usp=drive_link" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Possantti et al. (2023)](https://doi.org/10.1016/j.jhydrol.2022.129003): *A comprehensive strategy for modeling watershed restoration priority areas under epistemic uncertainty: A case study in the Atlantic Forest, Brazil.* Journal of Hydrology.
 
 {{< project_footer >}}

@@ -36,14 +36,26 @@ $dark-gray: #767f87;
 
 //////////////// 3. Fonts preferences /////////////////
 // Base font for anything without its own font-family (home post lists, carousel
-// titles, ...). Must be a font actually loaded in _fonts.scss: "Noto Serif" was
-// never loaded, so it fell back to each device's default serif and the home page
-// looked different from the services page (which sets Source fonts explicitly).
-$sans-family: 'Source Serif 4', serif;
+// titles, tag headings, "See all" links, ...). Sans everywhere; serif is opted
+// into only for body paragraphs (_custom.scss, `.page-content > p`). Must be a
+// font actually loaded in _fonts.scss, or each device falls back to its own.
+$sans-family: 'Source Sans 3', sans-serif;
 $mono-family: Consolas, monospace;
 $base-font-size: 16px;
-$medium-font-size: $base-font-size * 0.9;
-$small-font-size: $base-font-size * 0.8;
+
+// Type scale: the only font sizes the site uses. Also exposed as CSS custom
+// properties (--fs-xs ... --fs-xl, in _custom.scss) for static/css and the
+// services partial. Exceptions on purpose: sub/sup/code/kbd (relative to their
+// text) and the 404 title.
+$fs-xs: 0.75rem;   // 12px: labels, tags, footer, project-footer table
+$fs-sm: 0.875rem;  // 14px: captions, meta lines, publication details
+$fs-base: 1rem;    // 16px: paragraphs, lists, menu
+$fs-md: 1.25rem;   // 20px: h3/h4, card titles
+$fs-lg: 1.5rem;    // 24px: h2, project motivation, home section titles
+$fs-xl: 2rem;      // 32px: page title, content h1
+
+$medium-font-size: $fs-sm;
+$small-font-size: $fs-sm;
 $base-line-height: 1.665; // experiment: 10% tighter than the theme/original 1.85
 
 // Font weight
