@@ -22,6 +22,7 @@
         <main aria-label="Content">
 
          <h3 class="posts-item-note home-gallery-title"><a href="{{ relref . "projects" }}">{{ T "home.gallery" }}</a></h3>
+         <p class="home-cta-intro">{{ T "home.gallery_intro" }}</p>
     <div class="page-content">
     {{ .Content }}
         </div>
@@ -43,7 +44,7 @@
         {{ $sectionPages := where $.Site.RegularPages "Type" . }}
         {{ $items := $sectionPages.ByDate.Reverse }}
 
-        {{ range first 5 $items }}
+        {{ range first 6 $items }}
           {{ partial "postCard" . }}
         {{ end }}
 
@@ -56,6 +57,8 @@
       </section>
 
     {{ end }}
+
+    {{ partial "logos.html" . }}
 
     </main>
     </div>

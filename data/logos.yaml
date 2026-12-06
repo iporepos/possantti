@@ -1,0 +1,47 @@
+# Institutions shown on the home logo wall (layouts/partials/logos.html).
+# Keys are the logo file names in assets/logos/ (without .png); the wall lists
+# every file in that folder alphabetically. `name` is the accessible label.
+# Optional processing options for tools/build_logos.py: invert, low, high.
+# Dropped logos: raw files moved to static/images/ignored/logos-raw/_dropped/
+# (bndes, canela, gramado, igeo, iph, saoleo); move one back and rebuild to restore it.
+
+ana:
+  name: "ANA – Agência Nacional de Águas e Saneamento Básico"
+  invert: true      # white artwork on a blue box
+  low: 0.6
+  high: 0.85
+criec:
+  name: "CRIEC"
+  invert: true      # white artwork on a teal box
+  low: 0.5
+  high: 0.8
+cerrados:
+  name: "Instituto Cerrados"
+cisvale:
+  name: "CISVALE – Consórcio Intermunicipal de Serviços do Vale do Rio Pardo"
+  invert: true      # white and green artwork on a grey box
+  low: 0.45
+  high: 0.7
+codex:
+  name: "Codex"
+corsan:
+  name: "CORSAN"
+mma:
+  name: "Ministério do Meio Ambiente e Mudança do Clima"
+ntu:
+  name: "Núcleo de Tecnologia Urbana (NTU/UFRGS)"
+rhama:
+  name: "Rhama Analysis"
+  invert: true      # white artwork on a navy box
+  low: 0.4
+  high: 0.75
+semae:
+  name: "SEMAE – Serviço Municipal de Água e Esgotos de São Leopoldo"
+tu-wien:
+  name: "TU Wien"
+ufrgs:
+  name: "UFRGS – Universidade Federal do Rio Grande do Sul"
+unisc:
+  name: "UNISC – Universidade de Santa Cruz do Sul"
+wiley:
+  name: "Wiley"

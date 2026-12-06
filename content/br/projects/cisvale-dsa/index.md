@@ -1,7 +1,7 @@
 ---
 author: "Iporã Possantti"
 title: "Diagnóstico socioambiental do Vale do Rio Pardo"
-date: 2025-03-27
+date: 2025-05-01
 featured_image: "https://photos.possantti.net/covers/santa-cruz-1.png"
 gallery_src: "https://photos.possantti.net/covers/santa-cruz-1.png"
 gallery_title: "Diagnóstico socioambiental do Vale do Rio Pardo"

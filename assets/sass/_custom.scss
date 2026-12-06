@@ -19,7 +19,8 @@
 .blog-intro p,
 .about-content > p,
 .author-intro-text,
-.author-bio {
+.author-bio,
+.home-cta-intro {
   font-family: 'Source Serif 4', serif;
 }
 
@@ -31,7 +32,7 @@
 .home-gallery-title {
   font-size: $fs-md; // one step below the author name ($fs-lg), so it does not compete with it
   font-weight: 700;
-  text-align: center;
+  text-align: left; // on the home page only the bio (top) is centred
 }
 
 // "Recent projects" / "Recent blogs" headings on the homepage — theme sets
@@ -40,14 +41,39 @@
   font-weight: 700;
 }
 
-// Theme strips decoration from links inside headings (h1-h6 > a) for anchor
-// permalinks; restore it here since this one is an actual call-to-action link.
-.home-gallery-title a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+// Home call-to-action headings ("Check out my work", "Let's work together")
+// rendered as buttons: filled with the text colour, so they stand out without
+// adding an accent colour, and flip with light/dark mode. Two classes in the
+// selector so it outranks the theme's dark-mode `html:not(.light) a` rules.
+.posts-item-note.home-gallery-title a {
+  --cta-bg: #{$text-base-color};
+  --cta-fg: #{$white};
+  display: inline-block;
+  padding: 0.55rem 1.2rem;
+  border-radius: 4px;
+  background-color: var(--cta-bg);
+  color: var(--cta-fg);
+  font-size: $fs-base;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: opacity 0.15s;
   &:hover {
-    opacity: 0.7;
+    color: var(--cta-fg);
+    text-decoration: none;
+    opacity: 0.85;
+  }
+}
+
+html.dark .posts-item-note.home-gallery-title a {
+  --cta-bg: #{$dark-white};
+  --cta-fg: #{$dark-black};
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .posts-item-note.home-gallery-title a {
+    --cta-bg: #{$dark-white};
+    --cta-fg: #{$dark-black};
   }
 }
 
@@ -269,5 +295,65 @@ html.dark .navbar .menu {
   h5,
   h6 {
     scroll-margin-top: 60px;
+  }
+}
+
+// Home logo wall ("Let's work together", layouts/partials/logos.html).
+// Each logo is a monochrome stencil used as a CSS mask and filled with the
+// current text colour, so it follows light/dark mode with a single file.
+.logo-wall-section {
+  margin: 4rem 0 2.5rem; // same separation as above "Recent projects"
+}
+
+// Home only (the page with the recent-posts sections): the theme's footer
+// margin-top is 8em, which left a large empty band at the end of the page.
+// Use the home's own 4rem section rhythm instead.
+@media screen and (min-width: $on-tablet) {
+  body:has(.home-section) .footer {
+    margin-top: 4rem;
+  }
+}
+
+// One-line explanation under each home call-to-action heading.
+.home-cta-intro {
+  margin: 0 0 1.5rem;
+}
+
+.logo-wall {
+  // same wide width as the home carousel and the navbar
+  width: unquote("min(1200px, calc(100vw - 60px))"); // unquote: libsass would evaluate min() itself
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  // An even grid, each logo centred in its cell, so every row spans the full
+  // width. 7 columns = 2 full rows for the current 14 logos; change it here
+  // if the count changes.
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-items: center;
+  align-items: center;
+  gap: 1.75rem 2rem;
+}
+
+.logo-wall-item {
+  display: block;
+  max-width: 100%; // a logo wider than its cell shrinks; the mask keeps its proportions
+  background-color: currentColor;
+  opacity: 0.7;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+
+@media (max-width: 1000px) {
+  .logo-wall { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .logo-wall {
+    width: 100%;
+    left: auto;
+    transform: none;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem 1.5rem;
   }
 }

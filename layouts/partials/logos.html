@@ -1,0 +1,36 @@
+{{/*
+  logos — home "Let's work together" logo wall.
+
+  Shown according to site.Params.logoWall (hugo.toml): "on", "off", or
+  "draft" (only on the local `hugo server`).
+
+  Every PNG in assets/logos/ is listed, alphabetically by file name. Each is a
+  monochrome stencil made by tools/build_logos.py and painted with a CSS mask
+  in the current text colour, so it follows light/dark mode. Display names
+  come from data/logos.yaml (fallback: the file name).
+
+  Sizing: logos share the same visual area rather than the same height, so a
+  tall crest and a long wordmark weigh about the same. Height is clamped.
+*/}}
+{{ $mode := site.Params.logoWall | default "off" }}
+{{ if or (eq $mode "on") (and (eq $mode "draft") hugo.IsServer) }}
+{{ $logos := resources.Match "logos/*.png" }}
+{{ with $logos }}
+<section class="logo-wall-section">
+  <h3 class="posts-item-note home-gallery-title"><a href="{{ relref $ "services" }}">{{ T "home.logos" }}</a></h3>
+  <p class="home-cta-intro">{{ T "home.logos_intro" }}</p>
+  <div class="logo-wall">
+    {{ range sort . "Name" }}
+      {{ $slug := path.BaseName .Name }}
+      {{ $name := (index site.Data.logos $slug).name | default $slug }}
+      {{ $ratio := div (float .Width) .Height }}
+      {{ $h := mul 34 (math.Sqrt (div 4.0 $ratio)) }}
+      {{ $h = math.Max 22 (math.Min 60 $h) }}
+      {{ $w := mul $h $ratio }}
+      <span class="logo-wall-item" role="img" aria-label="{{ $name }}" title="{{ $name }}"
+            style="--logo: url('{{ .RelPermalink }}'); width: {{ printf "%.0f" $w }}px; height: {{ printf "%.0f" $h }}px;"></span>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}

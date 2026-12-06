@@ -1,7 +1,7 @@
 ---
 author: "Iporã Possantti"
 title: "Socio-environmental diagnostic of the Rio Pardo valley"
-date: 2025-03-27
+date: 2025-05-01
 featured_image: "https://photos.possantti.net/covers/santa-cruz-1.png"
 gallery_src: "https://photos.possantti.net/covers/santa-cruz-1.png"
 gallery_title: "Socio-environmental diagnostic of the Rio Pardo valley"

@@ -11,6 +11,15 @@
 - id: "home.gallery"
   translation: "Confira meu trabalho →"
 
+- id: "home.gallery_intro"
+  translation: "Visite a minha página de projetos para uma seleção cuidadosa da minha produção profissional."
+
+- id: "home.logos"
+  translation: "Vamos trabalhar juntos →"
+
+- id: "home.logos_intro"
+  translation: "Muitas instituições que confiaram no meu trabalho, diretamente ou por meio de cooperação em pesquisa."
+
 - id: "home.recent_blogs"
   translation: "Blogs recentes"
 

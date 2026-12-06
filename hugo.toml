@@ -16,6 +16,9 @@ theme = "hugo-blog-awesome"
 
 [params]
   math = true
+  # Home logo wall ("Let's work together"), layouts/partials/logos.html:
+  # "on" = always shown, "off" = hidden, "draft" = only on the local `hugo server`.
+  logoWall = "draft"
 
 [taxonomies]
   category = "categories"

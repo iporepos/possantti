@@ -495,6 +495,12 @@ html.dark .baf-handle::after {
   display: block;
 }
 
+/* Space above "Recent projects": the same whether the logo wall or the
+   carousel sits above it (vertical margins collapse to the larger one). */
+.home-section {
+  margin-top: 4rem;
+}
+
 .home-section + .home-section {
   margin-top: 50px !important;
 }
