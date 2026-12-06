@@ -8,7 +8,7 @@ gallery_title: "Colapso da qualidade da água no sistema Guaíba"
 gallery_caption: "Estruturando um banco de dados que evidencia o impacto na qualidade da água durante enchentes"
 gallery_show: true
 gallery_order: 2
-project_motivation: "O que acontece com a fonte de água potável de uma cidade durante condições extremas de enchente?"
+project_motivation: "O que acontece com a água que abastece uma cidade durante uma enchente extraordinária?"
 project_title: "Um banco de dados de qualidade da água durante as enchentes extremas em Porto Alegre" 
 project_client: "FAPERGS"
 project_intermediate: "IPH/UFRGS"

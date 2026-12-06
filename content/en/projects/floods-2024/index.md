@@ -8,7 +8,7 @@ gallery_title: "Mapping the 2024 floods"
 gallery_caption: "Flood extent, affected population and shelters during the April-May 2024 disaster."
 gallery_show: false
 math: false
-project_motivation: "What does a hydrologist do when the flood is already in his own city?"
+project_motivation: "What does a hydrologist do when a flood hits his own city?"
 project_title: "Rapid flood mapping, affected population and shelter database during the 2024 Rio Grande do Sul disaster"
 project_client: "Volunteer response (no client)"
 project_intermediate: "IPH/UFRGS"

@@ -7,7 +7,7 @@ gallery_src: "https://photos.possantti.net/covers/gramado-1.JPG"
 gallery_title: "Planejamento ambiental da nova centralidade urbana de Gramado"
 gallery_caption: "Desenhando uma zona de amortecimento a partir das bacias, e medindo o quanto a expansão convencional custaria em natureza."
 gallery_show: false
-project_motivation: "Onde deve terminar a zona de amortecimento de um parque, e o que uma cidade perderia em natureza se simplesmente ocupasse tudo o que a lei permite?"
+project_motivation: "Como conciliar uma expansão urbana com a conservação de um parque natural?"
 project_title: "Nova Centralidade (PUR) de Gramado: análise das restrições e aptidões ambientais e urbanas" 
 project_client: "Prefeitura Municipal de Gramado"
 project_intermediate: "NTU/UFRGS | Fundação Luiz Englert"

@@ -8,7 +8,7 @@ gallery_title: "Pagamento por serviços ambientais nas cabeceiras de Venâncio A
 gallery_caption: "Mapeando onde cada propriedade se encaixa no abastecimento de uma cidade, para um programa voluntário de pagamento."
 gallery_show: false
 math: false
-project_motivation: "Onde cada propriedade rural se encaixa no abastecimento de água de uma cidade?"
+project_motivation: "Qual o papel de cada propriedade rural na água que abastece uma cidade?"
 project_title: "1º Programa de PSA da CORSAN no Rio Grande do Sul: projeto piloto na bacia do Arroio Castelhano"
 project_client: "CORSAN"
 project_intermediate: "UNISC"

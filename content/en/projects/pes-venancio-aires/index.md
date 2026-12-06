@@ -8,7 +8,7 @@ gallery_title: "Payment for ecosystem services in the headwaters of Venâncio Ai
 gallery_caption: "Mapping where each farm sits in the water supply of a city, for a voluntary payment programme."
 gallery_show: false
 math: false
-project_motivation: "Where does each farm sit in a city's water supply?"
+project_motivation: "What role does each farm play in a city's water supply?"
 project_title: "1º Programa de PSA da CORSAN no Rio Grande do Sul: projeto piloto na bacia do Arroio Castelhano"
 project_client: "CORSAN"
 project_intermediate: "UNISC"

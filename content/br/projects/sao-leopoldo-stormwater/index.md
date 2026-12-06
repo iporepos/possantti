@@ -8,7 +8,7 @@ gallery_title: "Uma taxa de drenagem para São Leopoldo"
 gallery_caption: "Cobrando de cada lote urbano pelo escoamento que ele produz, para financiar o plano de drenagem da cidade."
 gallery_show: false
 math: false
-project_motivation: "O plano de drenagem de uma cidade pode se pagar, com cada lote cobrado pelo escoamento que de fato produz?"
+project_motivation: "Como estimar o papel de cada lote urbano na drenagem de uma cidade?"
 project_title: "Plano Diretor de Drenagem Urbana de São Leopoldo: análise de sustentabilidade financeira (PDDrU-ASF)"
 project_client: "Prefeitura Municipal de São Leopoldo | SEMAE"
 project_intermediate: "IPH/UFRGS"

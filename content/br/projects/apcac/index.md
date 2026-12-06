@@ -7,7 +7,7 @@ gallery_src: "https://images.possantti.net/story/A030/gallery_apcac_v2_pt.jpeg"
 gallery_title: "Conservação hídrica no bioma Cerrado"
 gallery_caption: "Mapeamento de hotspots de infiltração no maior bioma savânico do Brasil."
 gallery_order: 1
-project_motivation: "Onde concentrar os esforços de conservação de água no maior bioma savânico do Brasil?"
+project_motivation: "Onde concentrar ações para conservar as águas no Cerrado?"
 project_title: "Áreas prioritárias para ações de conservação de água no Bioma Cerrado: uma avaliação em múltiplas escalas"
 project_client: "MMA - Ministério do Meio Ambiente e Mudança do Clima"
 project_intermediate: "Instituto Cerrados"

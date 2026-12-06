@@ -7,7 +7,7 @@ gallery_src: "https://photos.possantti.net/covers/santa-cruz-1.png"
 gallery_title: "Diagnóstico socioambiental do Vale do Rio Pardo"
 gallery_caption: "Posicionando cada domicílio de 17 municípios nos mapas de inundação e deslizamento."
 gallery_show: false
-project_motivation: "Como dizer a 17 municípios quais casas estão no caminho de inundações e deslizamentos, usando apenas os dados que já existem?"
+project_motivation: "Quais casas de 17 municípios estão no caminho das cheias e dos deslizamentos?"
 project_title: "Diagnóstico Socioambiental dos municípios do CISVALE: clima, topografia, uso do solo e riscos hidrogeológicos" 
 project_client: "CISVALE"
 project_intermediate: "UNISC"

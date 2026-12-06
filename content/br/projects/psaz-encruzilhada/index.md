@@ -8,7 +8,7 @@ gallery_title: "Inventário de açudes emergenciais para Encruzilhada do Sul"
 gallery_caption: "Mapeando e ranqueando 214 açudes particulares como reserva de água para uma cidade em estiagem."
 gallery_show: false
 math: false
-project_motivation: "Quando a estiagem seca o manancial de uma cidade, quais dos açudes no seu entorno poderiam ajudar primeiro?"
+project_motivation: "Quando a estiagem seca o manancial, quais açudes podem abastecer a cidade primeiro?"
 project_title: "Avanços para o desenvolvimento de um programa de pagamento por serviços de armazenamento de água (PSAZ)"
 project_client: "CORSAN"
 project_intermediate: "IPH/UFRGS"

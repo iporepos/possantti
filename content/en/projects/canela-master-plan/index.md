@@ -7,7 +7,7 @@ gallery_src: "https://images.possantti.net/story/A015/gallery_canela_en.jpeg"
 gallery_title: "Inventory of natural capital in Canela"
 gallery_caption: "Mapping habitat quality to ground a no-net-loss strategy in Serra Gaúcha."
 gallery_order: 3
-project_motivation: "How do you put a number on a city's natural capital, and use it to balance development with conservation?"
+project_motivation: "How can a municipality's natural capital be measured to guide its master plan?"
 project_title: "Revisão do Plano Diretor de Canela (RS), Fase Diagnóstico" 
 project_client: "Prefeitura Municipal de Canela"
 project_intermediate: "NTU/UFRGS | Fundação Luiz Englert"

@@ -8,7 +8,7 @@ gallery_title: "Water quality collapse in the Guaíba system"
 gallery_caption: "Structuring a database that reveals the impact on water quality during floods"
 gallery_show: true
 gallery_order: 2
-project_motivation: "What happens to a city's drinking water source during extreme flood conditions?"
+project_motivation: "What happens to a city's water supply during an extraordinary flood?"
 project_title: "A database of water quality during the extreme floods in Porto Alegre" 
 project_client: "FAPERGS"
 project_intermediate: "IPH/UFRGS"

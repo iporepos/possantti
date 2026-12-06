@@ -8,7 +8,7 @@ gallery_title: "Planejamento espacial marinho no sul do Brasil"
 gallery_caption: "Definindo uma visão compartilhada para o uso sustentável do oceano no sul do Brasil."
 gallery_show: true
 gallery_order: 3
-project_motivation: "Como alocar o espaço oceânico entre usuários concorrentes?"
+project_motivation: "Como dividir o espaço do mar entre usos que competem entre si?"
 project_title: "Planejamento espacial marinho no sul do Brasil"
 project_client: "BNDES"
 project_intermediate: "Codex / UFRGS / UFSC"

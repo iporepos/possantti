@@ -8,7 +8,7 @@ gallery_title: "Conceitos científicos de hidrologia, ilustrados"
 gallery_caption: "Ilustrando mais de 500 figuras para um livro didático de hidrologia que unifica processos entre escalas."
 gallery_show: true
 gallery_order: 1
-project_motivation: "Como ilustrar de forma consistente mais de 500 figuras para um livro didático abrangente de hidrologia?"
+project_motivation: "Como criar uma linguagem visual única para mais de 500 figuras de um livro de hidrologia?"
 project_title: "Ilustração científica para Hydrology – unified principles and practices across scales" 
 project_client: "TU Wien | Günter Blöschl"
 project_intermediate: "Wiley"

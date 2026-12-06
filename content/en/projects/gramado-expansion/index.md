@@ -7,7 +7,7 @@ gallery_src: "https://photos.possantti.net/covers/gramado-1.JPG"
 gallery_title: "Environmental planning for Gramado's new urban hub"
 gallery_caption: "Drawing a buffer zone from watersheds, and pricing what conventional expansion would cost in nature."
 gallery_show: false
-project_motivation: "Where should a protected park's buffer zone end, and what would a city lose in nature if it simply built out to the legal limit?"
+project_motivation: "How can urban expansion be reconciled with the conservation of a natural park?"
 project_title: "Nova Centralidade (PUR) de Gramado: análise das restrições e aptidões ambientais e urbanas" 
 project_client: "Prefeitura Municipal de Gramado"
 project_intermediate: "NTU/UFRGS | Fundação Luiz Englert"

@@ -7,7 +7,7 @@ gallery_src: "https://photos.possantti.net/covers/santa-cruz-1.png"
 gallery_title: "Socio-environmental diagnostic of the Rio Pardo valley"
 gallery_caption: "Placing every household of 17 municipalities on flood and landslide maps."
 gallery_show: false
-project_motivation: "How do you tell 17 municipalities which homes stand in the way of floods and landslides, using only the data that already exists?"
+project_motivation: "Which homes in 17 municipalities lie in the path of floods and landslides?"
 project_title: "Diagnóstico Socioambiental dos municípios do CISVALE: clima, topografia, uso do solo e riscos hidrogeológicos" 
 project_client: "CISVALE"
 project_intermediate: "UNISC"

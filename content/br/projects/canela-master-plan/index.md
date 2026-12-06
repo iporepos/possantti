@@ -7,7 +7,7 @@ gallery_src: "https://images.possantti.net/story/A015/gallery_canela_pt.jpeg"
 gallery_title: "Avaliação do capital natural em Canela"
 gallery_caption: "Mapeando qualidade de habitat para fundamentar uma estratégia de impacto zero na Serra Gaúcha."
 gallery_order: 3
-project_motivation: "Como colocar um número no capital natural de um município, e usá-lo para equilibrar desenvolvimento e conservação?"
+project_motivation: "Como medir o capital natural de um município para orientar o seu plano diretor?"
 project_title: "Revisão do Plano Diretor de Canela (RS), Fase Diagnóstico" 
 project_client: "Prefeitura Municipal de Canela"
 project_intermediate: "NTU/UFRGS | Fundação Luiz Englert"

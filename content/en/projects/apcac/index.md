@@ -7,7 +7,7 @@ gallery_src: "https://images.possantti.net/story/A030/gallery_apcac_v2_en.jpeg"
 gallery_title: "Water conservation across the Cerrado biome"
 gallery_caption: "Mapping hotspots for infiltration in Brazil's largest savanna."
 gallery_order: 1
-project_motivation: "Where should water conservation efforts focus in Brazil's largest savanna?"
+project_motivation: "Where should action focus to conserve water in the Cerrado?"
 project_title: "Áreas prioritárias para ações de conservação de água no Bioma Cerrado: uma avaliação em múltiplas escalas"
 project_client: "MMA - Ministry of Environment and Climate Change of Brazil"
 project_intermediate: "Instituto Cerrados"

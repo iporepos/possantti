@@ -8,7 +8,7 @@ gallery_title: "Marine spatial planning in southern Brazil"
 gallery_caption: "Defining a shared vision for the sustainable use of the southern Brazilian ocean."
 gallery_show: true
 gallery_order: 3
-project_motivation: "How to allocate the ocean space among competing users?"
+project_motivation: "How should ocean space be shared among competing uses?"
 project_title: "Marine spatial planning in southern Brazil"
 project_client: "BNDES"
 project_intermediate: "Codex / UFRGS / UFSC"

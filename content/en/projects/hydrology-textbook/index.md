@@ -8,7 +8,7 @@ gallery_title: "Scientific hydrological concepts, illustrated"
 gallery_caption: "Illustrating 500+ figures for a hydrology textbook that unifies processes across scales."
 gallery_show: true
 gallery_order: 1
-project_motivation: "How to consistently illustrate 500+ figures for a comprehensive hydrology textbook?"
+project_motivation: "How do you create a single visual language for more than 500 figures in a hydrology textbook?"
 project_title: "Scientific illustration for Hydrology – unified principles and practices across scales" 
 project_client: "TU Wien | Günter Blöschl"
 project_intermediate: "Wiley"

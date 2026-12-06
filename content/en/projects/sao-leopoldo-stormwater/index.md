@@ -8,7 +8,7 @@ gallery_title: "A stormwater fee for São Leopoldo"
 gallery_caption: "Charging each urban lot for the runoff it produces, to fund the city's drainage plan."
 gallery_show: false
 math: false
-project_motivation: "Can a city's drainage plan pay for itself, with each lot charged for the runoff it actually produces?"
+project_motivation: "How can each urban lot's role in a city's drainage be estimated?"
 project_title: "Plano Diretor de Drenagem Urbana de São Leopoldo: análise de sustentabilidade financeira (PDDrU-ASF)"
 project_client: "Prefeitura Municipal de São Leopoldo | SEMAE"
 project_intermediate: "IPH/UFRGS"
