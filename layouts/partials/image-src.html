@@ -1,0 +1,40 @@
+{{/* Resolves a page's share image: featured_image (a URL, or a key in
+     data/images.yaml), else data/images.yaml "default_og". Returns
+     dict "src" "alt". Used by og-image.html and schema.html. */}}
+{{- $data := site.Data.images -}}
+{{- $raw := .Params.featured_image -}}
+{{- $lang := .Language.Lang -}}
+{{- $src := "" -}}
+{{- $alt := "" -}}
+
+{{- if $raw -}}
+  {{- if or (strings.HasPrefix $raw "http://") (strings.HasPrefix $raw "https://") -}}
+    {{- $src = $raw -}}
+    {{- $alt = .Title -}}
+    {{/* The cover is also the page's figure: reuse the alt of the img
+         shortcode that shows it, when it has one. */}}
+    {{- range findRE `\{\{<\s*img\s[^>]*>\}\}` .RawContent -}}
+      {{- if in . (printf `src="%s"` $raw) -}}
+        {{- with findRESubmatch `alt="([^"]+)"` . 1 }}{{ $alt = index (index . 0) 1 }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- with index $data $raw -}}
+      {{- $src = .src -}}
+      {{- with .alt -}}
+        {{- $alt = index . $lang | default (index . "en") -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if not $src -}}
+  {{- with index $data "default_og" -}}
+    {{- $src = .src -}}
+    {{- with .alt -}}
+      {{- $alt = index . $lang | default (index . "en") -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return dict "src" $src "alt" $alt -}}

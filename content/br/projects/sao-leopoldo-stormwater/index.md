@@ -24,7 +24,7 @@ tags: ["stormwater", "urban drainage", "drainage tax", "financing", "hydrologica
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/P003/saoleo.jpg" width=100 caption="São Leopoldo e o Rio dos Sinos. A cidade depende de um sistema de drenagem eficiente e de recursos estáveis para manter os diques que a protegem das cheias." credit="Sindicato dos Servidores Públicos Municipais de São Leopoldo">}}
+{{< img alt="Vista aérea de São Leopoldo: o Rio dos Sinos, barrento, com margens arborizadas e uma ponte, e a cidade adensada ao fundo." src="https://photos.possantti.net/P003/saoleo.jpg" width=100 caption="São Leopoldo e o Rio dos Sinos. A cidade depende de um sistema de drenagem eficiente e de recursos estáveis para manter os diques que a protegem das cheias." credit="Sindicato dos Servidores Públicos Municipais de São Leopoldo">}}
 
 ---
 

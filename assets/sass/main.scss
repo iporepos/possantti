@@ -1,8 +1,9 @@
 //////////////// 1. Light Colors /////////////////
 $text-base-color: #434648;
 $page-bg-light: #f2f0ec; // light-mode page background (navbar stays $white)
-$text-link-blue: #003fff;
-$text-link-blue-active: #0036c7;
+$navbar-bg-dark: #000; // dark-mode navbar, full black (page stays #1a1a1a)
+$text-link-blue: #3f6b82; // brand accent (possantti-brand --brand-accent), the only interface colour
+$text-link-blue-active: #2f5263; // brand --brand-accent-strong (hover/pressed)
 $bloquote-border: #c4c8cc;
 $blockquote-text: #525b66;
 $inline-code-text: #333638;

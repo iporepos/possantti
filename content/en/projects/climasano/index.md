@@ -24,7 +24,7 @@ tags: ["water quality", "floods", "One Health", "database", "sanitation"]
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/covers/floods-poa-1.jpg" width=100 caption="Porto Alegre's downtown submerged during the May 2024 flood: the Guaíba system peaked at 5.37 m, over half a meter above the previous 1941 record." credit="Gustavo Mansur/Palácio Piratini">}}
+{{< img alt="Aerial view of downtown Porto Alegre under brown floodwater, with the Public Market, high-rise buildings and the Guaíba behind." src="https://photos.possantti.net/covers/floods-poa-1.jpg" width=100 caption="Porto Alegre's downtown submerged during the May 2024 flood: the Guaíba system peaked at 5.37 m, over half a meter above the previous 1941 record." credit="Gustavo Mansur/Palácio Piratini">}}
 
 
 ---

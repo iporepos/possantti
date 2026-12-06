@@ -3,7 +3,7 @@ title: "About"
 layout: "about"
 ---
 
-## Why I work
+## Motivations
 
 **Nature** has always been a great source of inspiration for me. Natural environments attract me both through scientific curiosity and through personal and sublime experience. I see their elements not only as objects of study, but as systems with structure, rhythm, and beauty. 
 
@@ -16,7 +16,7 @@ This trajectory drives my focus on **data and scientific visualization**: I seek
 ---
 
 
-## My skills
+## Skills
 
 My working skills focuses on solving environmental and hydrological problems using open-source tools.
 

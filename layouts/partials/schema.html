@@ -1,0 +1,120 @@
+{{/* Structured data (JSON-LD, schema.org) for search engines and AI search.
+     One Person, identified by "<baseURL>#person" in both languages, so every
+     page points at the same entity. Full record on the home and about pages,
+     a reference elsewhere. Profile links and fixed facts: [params.schema] in
+     hugo.toml; job title and bio: [Languages.*.params.author]. */}}
+{{- $s := site.Params.schema -}}
+{{- $a := site.Params.author -}}
+{{- $personID := printf "%s#person" site.BaseURL -}}
+{{- $personRef := dict "@type" "Person" "@id" $personID "name" $a.name "url" site.BaseURL -}}
+
+{{- $person := partial "compact.html" (dict
+  "@type" "Person"
+  "@id" $personID
+  "name" $a.name
+  "alternateName" $s.alternateName
+  "honorificSuffix" $s.honorificSuffix
+  "jobTitle" $a.jobTitle
+  "description" $a.intro
+  "url" site.BaseURL
+  "sameAs" $s.sameAs
+  "knowsAbout" $s.knowsAbout
+  "homeLocation" (dict "@type" "Place" "address" (dict "@type" "PostalAddress" "addressCountry" "BR"))
+) -}}
+{{- with resources.Get $a.avatar }}{{ $person = merge $person (dict "image" .Permalink) }}{{ end -}}
+
+{{- $lang := site.LanguageCode -}}
+{{- $img := (partial "image-src.html" .).src -}}
+{{- $desc := .Params.description | default .Params.project_motivation | default (.Summary | plainify | htmlUnescape | truncate 200) -}}
+{{- $graph := slice -}}
+
+{{- if .IsHome -}}
+  {{- $graph = $graph | append (dict
+    "@type" "WebSite"
+    "@id" (printf "%s#website" .Permalink)
+    "name" site.Title
+    "url" .Permalink
+    "inLanguage" $lang
+    "description" .Description
+    "author" (dict "@id" $personID)
+  ) $person -}}
+
+{{- else if eq .Layout "about" -}}
+  {{- $graph = $graph | append (dict
+    "@type" "ProfilePage"
+    "url" .Permalink
+    "inLanguage" $lang
+    "mainEntity" $person
+  ) -}}
+
+{{- else if and .IsPage (eq .Section "blog") -}}
+  {{- $graph = $graph | append (partial "compact.html" (dict
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" $desc
+    "url" .Permalink
+    "mainEntityOfPage" .Permalink
+    "datePublished" (.Date.Format "2006-01-02")
+    "dateModified" (.Lastmod.Format "2006-01-02")
+    "inLanguage" $lang
+    "image" $img
+    "keywords" .Params.tags
+    "author" $personRef
+  )) -}}
+
+{{- else if and .IsPage (eq .Section "projects") -}}
+  {{- $graph = $graph | append (partial "compact.html" (dict
+    "@type" "Article"
+    "headline" .Title
+    "description" $desc
+    "abstract" .Params.project_abstract
+    "url" .Permalink
+    "mainEntityOfPage" .Permalink
+    "datePublished" (.Date.Format "2006-01-02")
+    "inLanguage" $lang
+    "image" $img
+    "keywords" .Params.tags
+    "author" $personRef
+  )) -}}
+
+{{- else if and (not .IsPage) (eq .Section "publications") -}}
+  {{/* Publications are headless pages listed here, so they go on the list page. */}}
+  {{- $articles := slice -}}
+  {{- range sort (where site.RegularPages "Type" "publication") ".Params.year" "desc" -}}
+    {{- $authors := slice -}}
+    {{/* Author strings mix "; ", " & " and "; and " as separators. */}}
+    {{- range split (replaceRE `\s*&\s*|;\s*and\s+` ";" (.Params.author | default "")) ";" -}}
+      {{- $n := trim . " " -}}
+      {{- if and $n (ne $n "et al.") -}}
+        {{- $p := dict "@type" "Person" "name" $n -}}
+        {{- if strings.HasPrefix $n "Possantti" }}{{ $p = merge $p (dict "@id" $personID) }}{{ end -}}{{/* the site's own author */}}
+        {{- $authors = $authors | append $p -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $art := partial "compact.html" (dict
+      "@type" "ScholarlyArticle"
+      "headline" .Title
+      "author" $authors
+      "datePublished" .Params.year
+      "abstract" .Params.abstract
+    ) -}}
+    {{- with .Params.journal }}{{ $art = merge $art (dict "isPartOf" (dict "@type" "Periodical" "name" .)) }}{{ end -}}
+    {{- with .Params.doi -}}
+      {{- $art = merge $art (dict "url" . "sameAs" . "identifier" (dict "@type" "PropertyValue" "propertyID" "DOI" "value" (replaceRE `^https?://(dx\.)?doi\.org/` "" .))) -}}
+    {{- end -}}
+    {{- $articles = $articles | append $art -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict
+    "@type" "CollectionPage"
+    "name" .Title
+    "description" .Description
+    "url" .Permalink
+    "inLanguage" $lang
+    "author" $personRef
+    "hasPart" $articles
+  ) -}}
+{{- end -}}
+
+{{- with $graph }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end }}

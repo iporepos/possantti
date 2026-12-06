@@ -42,15 +42,15 @@
 }
 
 // Home call-to-action headings ("Check out my work", "Let's work together")
-// rendered as buttons: filled with the text colour, so they stand out without
-// adding an accent colour, and flip with light/dark mode. Two classes in the
+// rendered as buttons: filled with the brand accent in light mode, the text
+// colour in dark mode (the brand has no dark variant). Two classes in the
 // selector so it outranks the theme's dark-mode `html:not(.light) a` rules.
 .posts-item-note.home-gallery-title a {
-  --cta-bg: #{$text-base-color};
+  --cta-bg: #{$text-link-blue};
   --cta-fg: #{$white};
   display: inline-block;
   padding: 0.55rem 1.2rem;
-  border-radius: 4px;
+  border-radius: 0;
   background-color: var(--cta-bg);
   color: var(--cta-fg);
   font-size: $fs-base;
@@ -63,6 +63,31 @@
     text-decoration: none;
     opacity: 0.85;
   }
+}
+
+// Brand accent as a CSS variable for static/css (pagination); dark mode keeps
+// the theme's lighter link blue, since the accent is too dark on #131418.
+:root { --accent: #{$text-link-blue}; }
+html.dark { --accent: #{$dark-text-link-blue}; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light) { --accent: #{$dark-text-link-blue}; }
+}
+
+// Active menu item in the accent (light mode; dark keeps the theme colours).
+html:not(.dark) .menu .menu-link.active {
+  color: var(--accent);
+}
+
+// Square corners (brand --brand-radius: 0) on the theme rules that live only
+// in themes/: inline code, code blocks and their scrollbars, go-to-top, sup.
+// `html #totop`: _goToTop.scss is imported after this file.
+p > code,
+pre,
+pre::-webkit-scrollbar-track,
+pre::-webkit-scrollbar-thumb,
+html #totop,
+sup {
+  border-radius: 0;
 }
 
 html.dark .posts-item-note.home-gallery-title a {
@@ -151,6 +176,23 @@ h1, h2, h3, h4, h5, h6 {
     background: rgba(19, 20, 24, 0.45);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+// Site name in the navbar: heading colour, like the author name on the home
+// page (it inherited the lighter body text colour). Hover keeps it too.
+.navbar-sitename,
+.navbar-sitename:hover {
+  color: $black;
+}
+html.dark .navbar-sitename,
+html.dark .navbar-sitename:hover {
+  color: $dark-white;
+}
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .navbar-sitename,
+  html:not(.light) .navbar-sitename:hover {
+    color: $dark-white;
   }
 }
 
@@ -266,27 +308,35 @@ body {
     clip-path: inset(0 -100vmax -1px -100vmax);
   }
 
+  // Dark mode: same full-window bar, in pure black.
+  html.dark .navbar {
+    background-color: $navbar-bg-dark;
+    border-bottom: none;
+    box-shadow: 0 0 0 100vmax $navbar-bg-dark, 0 1px 0 100vmax $dark-light;
+    clip-path: inset(0 -100vmax -1px -100vmax);
+  }
+
   @media (prefers-color-scheme: dark) {
     html:not(.light):not(.dark) .navbar {
-      background-color: inherit;
-      border-bottom: 1px solid $dark-light;
-      box-shadow: none;
-      clip-path: none;
+      background-color: $navbar-bg-dark;
+      border-bottom: none;
+      box-shadow: 0 0 0 100vmax $navbar-bg-dark, 0 1px 0 100vmax $dark-light;
+      clip-path: inset(0 -100vmax -1px -100vmax);
     }
   }
 }
 
 // Mobile: the theme makes `.menu` the fixed bar and hardcodes $dark-black on it
-// for dark mode (_navbar.scss), so it drifted from the page background in the
-// same way. Same selectors as the theme's own, so source order decides and
-// these win -- _custom.scss is imported last.
+// for dark mode (_navbar.scss). Dark-mode bar is pure black, as on desktop.
+// Same selectors as the theme's own, so source order decides and these win --
+// _custom.scss is imported after _navbar/_dark.
 html.dark .navbar .menu {
-  background-color: inherit;
+  background-color: $navbar-bg-dark;
 }
 
 @media (prefers-color-scheme: dark) {
   html:not(.light) .navbar .menu {
-    background-color: inherit;
+    background-color: $navbar-bg-dark;
   }
 }
 
@@ -383,5 +433,26 @@ html.dark .navbar .menu {
     transform: none;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem 1.5rem;
+  }
+}
+
+// Home recent projects / blogs on mobile: titles wrap to 2-3 lines next to the
+// date. Keep a clear gap before the date (which no longer wraps) and tighten
+// the title's line-height so each wrapped title reads as one block.
+@include media-query($on-mobile) {
+  .home-section .post-item {
+    align-items: baseline; // date sits on the title's first line (theme: center)
+    gap: 1.25rem;
+    padding-top: 8px;
+    padding-bottom: 9px;
+
+    .post-item-title {
+      line-height: 1.3;
+    }
+
+    .post-item-meta {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
   }
 }

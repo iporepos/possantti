@@ -2,8 +2,8 @@
 author: "Iporã Possantti"
 title: "Environmental planning for Gramado's new urban hub"
 date: 2024-04-30
-featured_image: "https://photos.possantti.net/covers/gramado-1.JPG"
-gallery_src: "https://photos.possantti.net/covers/gramado-1.JPG"
+featured_image: "https://photos.possantti.net/covers/gramado-1-1600.jpg"
+gallery_src: "https://photos.possantti.net/covers/gramado-1-1600.jpg"
 gallery_title: "Environmental planning for Gramado's new urban hub"
 gallery_caption: "Drawing a buffer zone from watersheds, and pricing what conventional expansion would cost in nature."
 gallery_show: false
@@ -23,7 +23,7 @@ tags: ["urban planning", "expansion", "buffer zone", "ecosystem services", "no n
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/covers/gramado-1.JPG" width=100 caption="Gramado's plateau landscape, Serra Gaúcha." credit="">}}
+{{< img alt="Aerial view of a reservoir with a small dam and a wooden pier, surrounded by dense forest on the plateau." src="https://photos.possantti.net/covers/gramado-1-1600.jpg" width=100 caption="Gramado's plateau landscape, Serra Gaúcha." credit="">}}
 
 ---
 

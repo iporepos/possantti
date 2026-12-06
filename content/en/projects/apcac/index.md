@@ -23,7 +23,7 @@ tags: ["cerrado", "watershed"]
 {{< project_header >}}
 
 
-{{< img src="https://photos.possantti.net/cerrado/luiz-flamarion.jpg" width=100 caption="Riparian wetland in the foreground with elevated plateaus rising in the background: the same landscape mosaic that defines where infiltration happens and where it doesn't." credit="© Luiz Flamarion">}}
+{{< img alt="Aerial view of the Cerrado: palm groves and grassland on the plain, with isolated hills on the horizon." src="https://photos.possantti.net/cerrado/luiz-flamarion.jpg" width=100 caption="Riparian wetland in the foreground with elevated plateaus rising in the background: the same landscape mosaic that defines where infiltration happens and where it doesn't." credit="© Luiz Flamarion">}}
 
 ---
 

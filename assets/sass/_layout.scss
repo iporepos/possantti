@@ -187,7 +187,7 @@
     height: 40px;
     outline: none;
     position: absolute;
-    border-radius: 5px;
+    border-radius: 0;
     padding: 10px 10px 10px 35px;
     color: $text-base-color;
     -webkit-appearance: none;
@@ -215,7 +215,7 @@
   height: auto;
   .tag-item {
     padding: 1px 3px;
-    border-radius: 2px;
+    border-radius: 0;
     border: 1px solid rgba(128, 128, 128, 0.1);
     background-color: rgba(128, 128, 128, 0.1);
   }
@@ -241,7 +241,7 @@ sub {
 
 kbd {
   font-size: 85%;
-  border-radius: 3px;
+  border-radius: 0;
   color: $inline-code-text;
   background: $inline-code-bg;
   display: inline-block;
@@ -254,5 +254,5 @@ kbd {
 mark {
   background: #ff0;
   color: #000;
-  border-radius: 3px;
+  border-radius: 0;
 }

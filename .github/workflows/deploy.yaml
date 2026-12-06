@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, so enableGitInfo gets each file's own last-commit date
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3

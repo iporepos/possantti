@@ -3,7 +3,7 @@ title: "Sobre"
 layout: "about"
 ---
 
-## Por que eu trabalho
+## Motivações
 
 A **Natureza** sempre foi uma grande fonte de inspiração para mim. Os ambientes naturais me atraem tanto pela curiosidade científica quanto pela experiência pessoal e sublime. Vejo os seus elementos não apenas como objetos de estudo, mas como sistemas com estrutura, ritmo e beleza. 
 
@@ -15,7 +15,7 @@ Essa trajetória direciona o meu foco para **dados e visualização científica*
 
 ---
 
-## Minhas competências
+## Competências
 
 Meu trabalho é voltado para a solução de problemas ambientais e hidrológicos utilizando ferramentas de código aberto.
 

@@ -1,36 +1,9 @@
-{{/* layouts/partials/og-image.html */}}
-{{- $data := site.Data.images -}}
-{{- $raw := .Params.featured_image -}}
-{{- $lang := .Language.Lang -}}
-{{- $src := "" -}}
-{{- $alt := "" -}}
+{{/* layouts/partials/og-image.html — image source resolved in image-src.html */}}
+{{- $img := partial "image-src.html" . -}}
 
-{{- if $raw -}}
-  {{- if or (strings.HasPrefix $raw "http://") (strings.HasPrefix $raw "https://") -}}
-    {{- $src = $raw -}}
-    {{- $alt = .Title -}}
-  {{- else -}}
-    {{- with index $data $raw -}}
-      {{- $src = .src -}}
-      {{- with .alt -}}
-        {{- $alt = index . $lang | default (index . "en") -}}
-      {{- end -}}
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
-
-{{- if not $src -}}
-  {{- with index $data "default_og" -}}
-    {{- $src = .src -}}
-    {{- with .alt -}}
-      {{- $alt = index . $lang | default (index . "en") -}}
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
-
-{{- with $src -}}
+{{- with $img.src -}}
 <meta property="og:image" content="{{ . }}" />
-{{- with $alt }}
+{{- with $img.alt }}
 <meta property="og:image:alt" content="{{ . }}" />
 {{- end }}
 <meta name="twitter:image" content="{{ . }}" />

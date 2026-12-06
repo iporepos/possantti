@@ -2,8 +2,8 @@
 author: "Iporã Possantti"
 title: "Diagnóstico socioambiental do Vale do Rio Pardo"
 date: 2025-05-01
-featured_image: "https://photos.possantti.net/covers/santa-cruz-1.png"
-gallery_src: "https://photos.possantti.net/covers/santa-cruz-1.png"
+featured_image: "https://photos.possantti.net/covers/santa-cruz-1.jpg"
+gallery_src: "https://photos.possantti.net/covers/santa-cruz-1.jpg"
 gallery_title: "Diagnóstico socioambiental do Vale do Rio Pardo"
 gallery_caption: "Posicionando cada domicílio de 17 municípios nos mapas de inundação e deslizamento."
 gallery_show: false
@@ -23,7 +23,7 @@ tags: ["floods", "landslides", "debris flow", "hazard", "vulnerability", "CNEFE"
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/covers/santa-cruz-1.png" width=100 caption="A paisagem do Vale do Rio Pardo, Rio Grande do Sul." credit="">}}
+{{< img alt="Prédios e casas na base de um morro coberto de mata densa, no Vale do Rio Pardo." src="https://photos.possantti.net/covers/santa-cruz-1.jpg" width=100 caption="A paisagem do Vale do Rio Pardo, Rio Grande do Sul." credit="">}}
 
 ---
 

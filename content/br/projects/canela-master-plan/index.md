@@ -23,7 +23,7 @@ tags: ["ecosystem services", "natural capital", "habitat quality", "no net loss"
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/covers/canela-rodrigo-menezes-pexels.jpeg" width=100 caption="Cascata do Caracol, um dos marcos mais icônicos de Canela, alimentada por cursos d'água que nascem na área urbana." credit="">}}
+{{< img alt="A Cascata do Caracol caindo de um paredão rochoso num cânion coberto de mata, com um arco-íris leve na névoa." src="https://photos.possantti.net/covers/canela-rodrigo-menezes-pexels.jpeg" width=100 caption="Cascata do Caracol, um dos marcos mais icônicos de Canela, alimentada por cursos d'água que nascem na área urbana." credit="">}}
 
 ---
 

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<link rel="stylesheet" href="{{ "css/publications.css" | relURL }}">
-<link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
+<link rel="stylesheet" href="{{ partial "static-url.html" "css/publications.css" }}">
+<link rel="stylesheet" href="{{ partial "static-url.html" "css/custom.css" }}">
 <html lang="{{ .Site.LanguageCode }}">
     {{- partial "head.html" . -}}
     <body data-theme = "{{ .Site.Params.defaultColor }}" class="notransition">

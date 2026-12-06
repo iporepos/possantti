@@ -56,6 +56,12 @@
 {{ $afterLabel := .after_label | default "After" }}
 {{ $caption := .caption }}
 
+{{/* No alt in images.yaml: "<label>: <caption>", so the two images differ. */}}
+{{ with $caption | plainify }}
+  {{ $beforeAlt = $beforeAlt | default (printf "%s: %s" $beforeLabel .) }}
+  {{ $afterAlt = $afterAlt | default (printf "%s: %s" $afterLabel .) }}
+{{ end }}
+
 {{/* ---------------------------------- */}}
 {{/* Resolve width (bare numbers are treated as percent; any other CSS unit passes through) */}}
 {{/* ---------------------------------- */}}

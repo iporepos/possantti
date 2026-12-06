@@ -2,7 +2,7 @@
 author: "Iporã Possantti"
 title: "Planejamento espacial marinho no sul do Brasil"
 date: 2026-04-20
-featured_image: "https://photos.possantti.net/covers/tramandai-pier-1.jpg"
+featured_image: "https://photos.possantti.net/covers/tramandai-pier-1600.jpg"
 gallery_src: "https://images.possantti.net/story/A001/gallery_pemsul_pt.jpeg"
 gallery_title: "Planejamento espacial marinho no sul do Brasil"
 gallery_caption: "Definindo uma visão compartilhada para o uso sustentável do oceano no sul do Brasil."
@@ -24,7 +24,7 @@ tags: ["msp", "ecosystem services"]
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/covers/tramandai-pier-1.jpg" width=100 caption="O desafio do PEM-Sul é alocar o espaço oceânico no sul do Brasil de forma justa e sustentável" credit="Gabriel Gomes" >}}
+{{< img alt="Vista aérea da plataforma de pesca de Tramandaí avançando sobre o mar agitado, com fileiras de ondas quebrando ao longo de uma costa arenosa." src="https://photos.possantti.net/covers/tramandai-pier-1600.jpg" width=100 caption="O desafio do PEM-Sul é alocar o espaço oceânico no sul do Brasil de forma justa e sustentável" credit="Gabriel Gomes" >}}
 
 ---
 

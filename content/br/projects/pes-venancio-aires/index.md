@@ -2,8 +2,8 @@
 author: "Iporã Possantti"
 title: "Pagamento por serviços ambientais nas cabeceiras de Venâncio Aires"
 date: 2024-04-22
-featured_image: "https://photos.possantti.net/A006/pes-cover.jpg"
-gallery_src: "https://photos.possantti.net/A006/pes-cover.jpg"
+featured_image: "https://photos.possantti.net/A006/pes-cover-1600.jpg"
+gallery_src: "https://photos.possantti.net/A006/pes-cover-1600.jpg"
 gallery_title: "Pagamento por serviços ambientais nas cabeceiras de Venâncio Aires"
 gallery_caption: "Mapeando onde cada propriedade se encaixa no abastecimento de uma cidade, para um programa voluntário de pagamento."
 gallery_show: false
@@ -24,7 +24,7 @@ tags: ["payment for ecosystem services", "water security", "rural hydrology", "T
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/A006/pes-cover.jpg" width=100 caption="Propriedades rurais nas encostas íngremes da bacia do Arroio Grande, a montante de Venâncio Aires." credit="Iporã Possantti">}}
+{{< img alt="Lavouras em primeiro plano, casas esparsas e manchas de mata em encostas íngremes, com morros sumindo na distância." src="https://photos.possantti.net/A006/pes-cover-1600.jpg" width=100 caption="Propriedades rurais nas encostas íngremes da bacia do Arroio Grande, a montante de Venâncio Aires." credit="Iporã Possantti">}}
 
 ---
 

@@ -23,7 +23,7 @@ tags: ["ecosystem services", "natural capital", "habitat quality", "no net loss"
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/covers/canela-rodrigo-menezes-pexels.jpeg" width=100 caption="Caracol Falls, one of Canela's iconic landmarks, fed by streams originating in the urban area." credit="">}}
+{{< img alt="Caracol Falls dropping from a rock cliff into a forested canyon, with a faint rainbow in the spray." src="https://photos.possantti.net/covers/canela-rodrigo-menezes-pexels.jpeg" width=100 caption="Caracol Falls, one of Canela's iconic landmarks, fed by streams originating in the urban area." credit="">}}
 
 ---
 

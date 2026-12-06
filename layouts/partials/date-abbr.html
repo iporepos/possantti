@@ -1,0 +1,10 @@
+{{/* Takes an already formatted date string. Hugo's pt-br locale abbreviates
+     months as "mai.", "abr."; the site uses "Mai", "Abr" (3 letters,
+     capitalised, no dot), like the English "May", "Apr". */}}
+{{- $s := . -}}
+{{- if eq site.Language.Lang "pt-br" -}}
+  {{- $words := slice -}}
+  {{- range split $s " " }}{{ $words = $words | append (strings.TrimSuffix "." . | strings.FirstUpper) }}{{ end -}}
+  {{- $s = delimit $words " " -}}
+{{- end -}}
+{{- $s -}}

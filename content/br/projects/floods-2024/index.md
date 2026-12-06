@@ -23,7 +23,7 @@ tags: ["floods", "remote sensing", "emergency response", "risk communication", "
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/B008/floods_cover.jpg" width=100 caption="Uma cidade inundada no Rio Grande do Sul no início de maio de 2024." credit="Diego Vara/Reuters">}}
+{{< img alt="Vista aérea, ao entardecer, de uma cidade inundada por um rio largo e barrento, com a luz dos postes refletida na água entre os telhados." src="https://photos.possantti.net/B008/floods_cover.jpg" width=100 caption="Uma cidade inundada no Rio Grande do Sul no início de maio de 2024." credit="Diego Vara/Reuters">}}
 
 ---
 

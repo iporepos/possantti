@@ -2,15 +2,14 @@
     {{- partial "meta/main.html" . }}
     {{- hugo.Generator }}
 
-    {{/* Open Graph tags */}}
-    {{ template "_internal/opengraph.html" . }}
-
-    {{/* Twitter Card tags */}}
-    {{ template "_internal/twitter_cards.html" . }}
+    {{/* Open Graph / Twitter tags: text in meta/standard.html (project override),
+         image in og-image.html. Hugo's internal opengraph/twitter_cards
+         templates are left out: they duplicated the tags. */}}
 
     {{/* Canonical link, RSS */}}
 
     <link rel="canonical" href="{{ .Permalink }}">
+    {{- partial "schema.html" . }}
     {{- if .Params.noindex }}
     <meta name="robots" content="noindex, nofollow">
     {{- end }}
@@ -25,7 +24,7 @@
     <link href="{{ $style.RelPermalink }}" rel="stylesheet">
     {{- $code_syntax_highlight_css := resources.Get "code-highlight.css" | minify | fingerprint }}
     <link href="{{ $code_syntax_highlight_css.RelPermalink }}" rel="stylesheet">
-    <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
+    <link rel="stylesheet" href="{{ partial "static-url.html" "css/custom.css" }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide/dist/css/glide.core.min.css">
 
     {{/* Favicons: all generated from the logo into assets/icons/, which overrides

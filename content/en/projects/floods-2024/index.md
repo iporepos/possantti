@@ -23,7 +23,7 @@ tags: ["floods", "remote sensing", "emergency response", "risk communication", "
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/B008/floods_cover.jpg" width=100 caption="A flooded town in Rio Grande do Sul in early May 2024." credit="Diego Vara/Reuters">}}
+{{< img alt="Aerial view at dusk of a town flooded by a wide brown river, with streetlights reflecting on the water between rooftops." src="https://photos.possantti.net/B008/floods_cover.jpg" width=100 caption="A flooded town in Rio Grande do Sul in early May 2024." credit="Diego Vara/Reuters">}}
 
 ---
 

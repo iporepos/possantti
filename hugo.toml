@@ -10,9 +10,31 @@ defaultContentLanguage = "en-gb"
 # Enable emojis globally
 enableEmoji = true
 ignoreErrors = ["additional-script-loading-error"] # ignore error of loading additional scripts.
+enableGitInfo = true # .Lastmod (sitemap, structured data) = date of the file's last commit
+enableRobotsTXT = true # layouts/robots.txt: allow all crawlers (incl. AI search), point to the sitemap
 
-# traditional way: theme component resides in directory 'themes'
-theme = "hugo-blog-awesome"
+# The theme (themes/hugo-blog-awesome), imported with its mounts listed so its
+# static/test.txt ("hello", published at /test.txt) can be left out. Declaring
+# any mount replaces the defaults, so every theme folder is listed. Replaces
+# `theme = "hugo-blog-awesome"`, which would import it a second time.
+[[module.imports]]
+  path = "hugo-blog-awesome"
+  [[module.imports.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.imports.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.imports.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.imports.mounts]]
+    source = "archetypes"
+    target = "archetypes"
+  [[module.imports.mounts]]
+    source = "static"
+    target = "static"
+    excludeFiles = ["test.txt"]
 
 [params]
   math = true
@@ -119,6 +141,7 @@ theme = "hugo-blog-awesome"
 [Languages.en-gb.params.author]
   avatar = "avatar.jpg" # put the file in assets folder; also ensure that image has same height and width
   # Note: image is not rendered if the resource(avatar image) is not found. No error is displayed.
+  jobTitle = "Researcher and consultant in hydrology and environmental planning" # structured data (schema.html)
   intro = "PhD in Water Resources Engineering. I work as a researcher and consultant in Hydrology and Environmental Planning, using data-driven methods and scientific illustration. I live in southern Brazil, in constant dialogue with nature."
 name = "Iporã Possantti"
 description = "Hydrology and Environmental Planning powered by data analysis and scientific illustrations."
@@ -182,7 +205,7 @@ description = "Hydrology and Environmental Planning powered by data analysis and
   # Setting it to 'auto' applies the color scheme based on the visitor's device color preference.If you don't specify anything, ignore this parameter, or leave it blank,
   # the default value is set to 'auto'.
   # You can take a look at layouts/index.html for more information.
-  description = "Hydrology and Environmental Planning, driven by data and scientific illustrations."
+  description = "Hidrologia e Planejamento Ambiental, orientados por dados e ilustrações científicas."
   mainSections = ['projects', 'blog']
   toc = true # set to false to disable table of contents 'globally'
   tocOpen = false # set to true to open table of contents by default
@@ -192,7 +215,7 @@ description = "Hydrology and Environmental Planning powered by data analysis and
   # Your custom scripts will be concatenated to one file `custom.js`.
   # When building for production it will be minified.
   # The file `custom.js` is loaded on each page (before body tag ends).
-  dateFormat = "2 January 2006" # date format used to show dates on various pages. If nothing is specified, then "2 Jan 2006" format is used.
+  dateFormat = "2 Jan 2006" # date format used to show dates on various pages. If nothing is specified, then "2 Jan 2006" format is used.
   # See https://gohugo.io/functions/format/#hugo-date-and-time-templating-reference for available date formats.
   rssFeedDescription = "summary" # available options: 1) summary 2) full
   # summary - includes a short summary of the blog post in the RSS feed. Generated using Hugo .Summary .
@@ -202,6 +225,7 @@ description = "Hydrology and Environmental Planning powered by data analysis and
 [Languages.pt-br.params.author]
   avatar = "avatar.jpg" # put the file in assets folder; also ensure that image has same height and width
   # Note: image is not rendered if the resource(avatar image) is not found. No error is displayed.
+  jobTitle = "Pesquisador e consultor em hidrologia e planejamento ambiental" # structured data (schema.html)
   intro = "PhD em Recursos Hídricos e Saneamento Ambiental. Atuo como pesquisador e consultor em Hidrologia e Planejamento Ambiental, com uma abordagem orientada por dados e ilustrações científicas. Vivo no Brasil, em constante diálogo com a natureza."
   name = "Iporã Possantti"
   description = "Hidrologia e Planejamento Ambiental fundamentados em análise de dados e ilustrações científicas"
@@ -216,6 +240,21 @@ description = "Hydrology and Environmental Planning powered by data analysis and
   display = "standalone"
 
 ###################################################################
+
+# Structured data (JSON-LD, layouts/partials/schema.html): fixed facts and the
+# profiles that identify the same person elsewhere (sameAs).
+[params.schema]
+  alternateName = "Iporã Brito Possantti"
+  honorificSuffix = "PhD"
+  sameAs = [
+    "https://orcid.org/0000-0002-2194-4516",
+    "https://scholar.google.com/citations?user=Mvq4Ao8AAAAJ",
+    "http://lattes.cnpq.br/1333463646836198",
+    "https://www.researchgate.net/profile/Ipora-Brito-Possantti",
+    "https://www.linkedin.com/in/possantti",
+    "https://github.com/iporepos",
+  ]
+  knowsAbout = ["Hydrology", "Water resources", "Environmental planning", "Flood risk", "Nature-based solutions", "Geospatial analysis", "Scientific illustration"]
 
 # Allow to override `browserconfig.xml` params (configuration for windows embedded browsers)
 [params.browserconfig]

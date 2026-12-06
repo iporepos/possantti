@@ -24,7 +24,7 @@ tags: ["stormwater", "urban drainage", "drainage fee", "financing", "hydrologica
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/P003/saoleo.jpg" width=100 caption="São Leopoldo and the Rio dos Sinos. The city depends on an efficient drainage system, and on steady funding for the dikes that protect it from floods." credit="Sindicato dos Servidores Públicos Municipais de São Leopoldo">}}
+{{< img alt="Aerial view of São Leopoldo: the brown Rio dos Sinos with forested banks and a bridge, and the dense city beyond." src="https://photos.possantti.net/P003/saoleo.jpg" width=100 caption="São Leopoldo and the Rio dos Sinos. The city depends on an efficient drainage system, and on steady funding for the dikes that protect it from floods." credit="Sindicato dos Servidores Públicos Municipais de São Leopoldo">}}
 
 ---
 

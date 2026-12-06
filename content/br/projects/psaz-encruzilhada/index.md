@@ -24,7 +24,7 @@ tags: ["water security", "drought", "payment for ecosystem services", "reservoir
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/A010/acude_ubirajara.jpg" width=100 caption="O principal reservatório de abastecimento de Encruzilhada do Sul, com a cidade ao fundo." credit="Ubirajara Buddin Cruz">}}
+{{< img alt="Um açude em primeiro plano, com margens de campo, mata baixa e uma pequena casinha, e a cidade no alto do morro ao fundo." src="https://photos.possantti.net/A010/acude_ubirajara.jpg" width=100 caption="O principal reservatório de abastecimento de Encruzilhada do Sul, com a cidade ao fundo." credit="Ubirajara Buddin Cruz">}}
 
 ---
 

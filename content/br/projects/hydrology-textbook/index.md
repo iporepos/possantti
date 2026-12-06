@@ -2,7 +2,7 @@
 author: "Iporã Possantti"
 title: "Conceitos científicos de hidrologia, ilustrados"
 date: 2026-10-01
-featured_image: "https://photos.possantti.net/covers/main-cover.jpg"
+featured_image: "https://photos.possantti.net/covers/main-cover-1600.jpg"
 gallery_src: "https://images.possantti.net/story/B005/gallery_tuwien_pt.jpeg"
 gallery_title: "Conceitos científicos de hidrologia, ilustrados"
 gallery_caption: "Ilustrando mais de 500 figuras para um livro didático de hidrologia que unifica processos entre escalas."
@@ -24,7 +24,7 @@ tags: ["illustration", "textbook", "hydrology", "3D rendering", "Wiley", "open s
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/covers/main-cover.jpg" width=100 caption="Terraços de arroz no norte do Vietnã, uma forte candidata fotográfica para a capa do livro. A paisagem captura todas as escalas hidrológicas de uma vez: montanhas, nuvens, rio, e a interface humana com a água." credit="">}}
+{{< img alt="Um rio verde-azulado passando por uma ponte baixa entre terraços de arroz, com montanhas cársticas íngremes cobertas de mata e nuvens ao fundo." src="https://photos.possantti.net/covers/main-cover-1600.jpg" width=100 caption="Terraços de arroz no norte do Vietnã, uma forte candidata fotográfica para a capa do livro. A paisagem captura todas as escalas hidrológicas de uma vez: montanhas, nuvens, rio, e a interface humana com a água." credit="">}}
 
 ---
 

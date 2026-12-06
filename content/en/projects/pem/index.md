@@ -2,7 +2,7 @@
 author: "Iporã Possantti"
 title: "Marine spatial planning in southern Brazil"
 date: 2026-04-20
-featured_image: "https://photos.possantti.net/covers/tramandai-pier-1.jpg"
+featured_image: "https://photos.possantti.net/covers/tramandai-pier-1600.jpg"
 gallery_src: "https://images.possantti.net/story/A001/gallery_pemsul_en.jpeg"
 gallery_title: "Marine spatial planning in southern Brazil"
 gallery_caption: "Defining a shared vision for the sustainable use of the southern Brazilian ocean."
@@ -24,7 +24,7 @@ tags: ["msp", "ecosystem services"]
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/covers/tramandai-pier-1.jpg" width=100 caption="The challenge of PEM-Sul is to allocate the ocean space in southern Brazil in a fair and sustainable manner" credit="Gabriel Gomes" >}}
+{{< img alt="Aerial view of the Tramandaí fishing pier reaching into rough surf, with rows of breaking waves along a sandy coast." src="https://photos.possantti.net/covers/tramandai-pier-1600.jpg" width=100 caption="The challenge of PEM-Sul is to allocate the ocean space in southern Brazil in a fair and sustainable manner" credit="Gabriel Gomes" >}}
 
 ---
 

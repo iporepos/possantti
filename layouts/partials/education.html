@@ -15,9 +15,10 @@
       </div>
 
     <div class="pub-item">
+      {{ $thumbAlt := .Params.institution }}
       {{ with .Params.thumbnail }}
         <div class="pub-thumb">
-          <img src="{{ . | relURL }}" alt="{{ $.Title }}">
+          <img src="{{ . | relURL }}" alt="{{ $thumbAlt }}">
         </div>
       {{ end }}
 

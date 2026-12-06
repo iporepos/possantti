@@ -23,7 +23,7 @@ tags: ["cerrado", "watershed"]
 {{< project_header >}}
 
 
-{{< img src="https://photos.possantti.net/cerrado/luiz-flamarion.jpg" width=100 caption="Vereda em primeiro plano com platôs elevados ao fundo: o mesmo mosaico de paisagem que define onde a infiltração ocorre e onde ela não ocorre." credit="© Luiz Flamarion">}}
+{{< img alt="Vista aérea do Cerrado: palmeiras e campos na planície, com morros isolados no horizonte." src="https://photos.possantti.net/cerrado/luiz-flamarion.jpg" width=100 caption="Vereda em primeiro plano com platôs elevados ao fundo: o mesmo mosaico de paisagem que define onde a infiltração ocorre e onde ela não ocorre." credit="© Luiz Flamarion">}}
 
 ---
 

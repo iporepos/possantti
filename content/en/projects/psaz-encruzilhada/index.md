@@ -24,7 +24,7 @@ tags: ["water security", "drought", "payment for ecosystem services", "reservoir
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/A010/acude_ubirajara.jpg" width=100 caption="The main reservoir supplying Encruzilhada do Sul, with the town in the background." credit="Ubirajara Buddin Cruz">}}
+{{< img alt="A reservoir in the foreground, with grassy banks, shrubland and a small shed, and the town on the hill behind." src="https://photos.possantti.net/A010/acude_ubirajara.jpg" width=100 caption="The main reservoir supplying Encruzilhada do Sul, with the town in the background." credit="Ubirajara Buddin Cruz">}}
 
 ---
 

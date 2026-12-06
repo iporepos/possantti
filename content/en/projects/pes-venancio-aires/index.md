@@ -2,8 +2,8 @@
 author: "Iporã Possantti"
 title: "Payment for ecosystem services in the headwaters of Venâncio Aires"
 date: 2024-04-22
-featured_image: "https://photos.possantti.net/A006/pes-cover.jpg"
-gallery_src: "https://photos.possantti.net/A006/pes-cover.jpg"
+featured_image: "https://photos.possantti.net/A006/pes-cover-1600.jpg"
+gallery_src: "https://photos.possantti.net/A006/pes-cover-1600.jpg"
 gallery_title: "Payment for ecosystem services in the headwaters of Venâncio Aires"
 gallery_caption: "Mapping where each farm sits in the water supply of a city, for a voluntary payment programme."
 gallery_show: false
@@ -24,7 +24,7 @@ tags: ["payment for ecosystem services", "water security", "rural hydrology", "T
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/A006/pes-cover.jpg" width=100 caption="Farms on the steep slopes of the Arroio Grande catchment, upstream of Venâncio Aires." credit="Iporã Possantti">}}
+{{< img alt="Crops in the foreground, scattered houses and patches of forest on steep slopes, and hills fading into the distance." src="https://photos.possantti.net/A006/pes-cover-1600.jpg" width=100 caption="Farms on the steep slopes of the Arroio Grande catchment, upstream of Venâncio Aires." credit="Iporã Possantti">}}
 
 ---
 

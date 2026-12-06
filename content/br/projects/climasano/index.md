@@ -24,7 +24,7 @@ tags: ["water quality", "floods", "One Health", "database", "sanitation"]
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/covers/floods-poa-1.jpg" width=100 caption="O centro de Porto Alegre submerso durante a enchente de maio de 2024: o sistema Guaíba atingiu o pico de 5,37 m, mais de meio metro acima do recorde anterior de 1941." credit="Gustavo Mansur/Palácio Piratini">}}
+{{< img alt="Vista aérea do centro de Porto Alegre sob a água barrenta da enchente, com o Mercado Público, prédios altos e o Guaíba ao fundo." src="https://photos.possantti.net/covers/floods-poa-1.jpg" width=100 caption="O centro de Porto Alegre submerso durante a enchente de maio de 2024: o sistema Guaíba atingiu o pico de 5,37 m, mais de meio metro acima do recorde anterior de 1941." credit="Gustavo Mansur/Palácio Piratini">}}
 
 
 ---

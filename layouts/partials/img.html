@@ -59,6 +59,10 @@
 {{ end }}
 
 {{ $caption := .caption | default $defaultCaption }}
+
+{{/* No alt given: fall back to the caption (every figure on the site has one),
+     so images are never described as empty to search engines and screen readers. */}}
+{{ if not $alt }}{{ $alt = $caption | plainify }}{{ end }}
 {{ $credit := .credit | default $defaultCredit }}
 
 {{/* ---------------------------------- */}}

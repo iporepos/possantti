@@ -1,0 +1,4 @@
+{{/* Returns the dict without empty values, so JSON-LD has no null fields. */}}
+{{- $out := dict -}}
+{{- range $k, $v := . }}{{ if $v }}{{ $out = merge $out (dict $k $v) }}{{ end }}{{ end -}}
+{{- return $out -}}

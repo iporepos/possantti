@@ -2,7 +2,7 @@
 author: "Iporã Possantti"
 title: "Scientific hydrological concepts, illustrated"
 date: 2026-10-01
-featured_image: "https://photos.possantti.net/covers/main-cover.jpg"
+featured_image: "https://photos.possantti.net/covers/main-cover-1600.jpg"
 gallery_src: "https://images.possantti.net/story/B005/gallery_tuwien_en.jpeg"
 gallery_title: "Scientific hydrological concepts, illustrated"
 gallery_caption: "Illustrating 500+ figures for a hydrology textbook that unifies processes across scales."
@@ -24,7 +24,7 @@ tags: ["illustration", "textbook", "hydrology", "3D rendering", "Wiley", "open s
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/covers/main-cover.jpg" width=100 caption="Terraced rice fields in northern Vietnam, a strong candidate photograph for the book cover. The landscape captures every hydrological scale at once: mountains, clouds, river, and the human interface with water." credit="">}}
+{{< img alt="A turquoise river passing a low bridge between terraced rice fields, with steep forested karst mountains and clouds behind." src="https://photos.possantti.net/covers/main-cover-1600.jpg" width=100 caption="Terraced rice fields in northern Vietnam, a strong candidate photograph for the book cover. The landscape captures every hydrological scale at once: mountains, clouds, river, and the human interface with water." credit="">}}
 
 ---
 

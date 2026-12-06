@@ -2,8 +2,8 @@
 author: "Iporã Possantti"
 title: "Planejamento ambiental da nova centralidade urbana de Gramado"
 date: 2024-04-30
-featured_image: "https://photos.possantti.net/covers/gramado-1.JPG"
-gallery_src: "https://photos.possantti.net/covers/gramado-1.JPG"
+featured_image: "https://photos.possantti.net/covers/gramado-1-1600.jpg"
+gallery_src: "https://photos.possantti.net/covers/gramado-1-1600.jpg"
 gallery_title: "Planejamento ambiental da nova centralidade urbana de Gramado"
 gallery_caption: "Desenhando uma zona de amortecimento a partir das bacias, e medindo o quanto a expansão convencional custaria em natureza."
 gallery_show: false
@@ -23,7 +23,7 @@ tags: ["urban planning", "expansion", "buffer zone", "ecosystem services", "no n
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/covers/gramado-1.JPG" width=100 caption="A paisagem de planalto de Gramado, Serra Gaúcha." credit="">}}
+{{< img alt="Vista aérea de um reservatório com uma pequena barragem e um píer de madeira, cercado por mata densa no planalto." src="https://photos.possantti.net/covers/gramado-1-1600.jpg" width=100 caption="A paisagem de planalto de Gramado, Serra Gaúcha." credit="">}}
 
 ---
 

@@ -12,7 +12,7 @@
     margin-bottom: 0px;
     line-height: 1.5;
     border: 0.5px solid var(--color-border-tertiary, #e0e0e0);
-    border-radius: 8px;
+    border-radius: 0;
     overflow: hidden;
 }
 
@@ -110,7 +110,7 @@
     text-align: center;
     box-sizing: border-box; /* so the border below doesn't push items wider than their declared width */
     border: 1px solid var(--color-border-tertiary, #e0e0e0);
-    border-radius: 8px;
+    border-radius: 0;
     background-color: rgb(247, 247, 251);
     padding: 2mm;
 }
@@ -236,7 +236,7 @@ html.dark .carousel-item {
   position: relative;
   height: 0;            /* height comes entirely from padding-bottom */
   overflow: hidden;
-  border-radius: 4px;   /* matches .baf-stage */
+  border-radius: 0;   /* matches .baf-stage */
 }
 
 .ytvideo-box iframe {
@@ -256,7 +256,7 @@ html.dark .carousel-item {
 .baf-stage {
   position: relative;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 0;
   cursor: ew-resize;
   touch-action: none;
   aspect-ratio: 3 / 2; /* fallback until JS measures the ruler image and overrides this */
@@ -344,7 +344,7 @@ html.dark .carousel-item {
   text-transform: uppercase;
   color: #fff;
   background: rgba(0, 0, 0, 0.55);
-  border-radius: 3px;
+  border-radius: 0;
   z-index: 3;
   pointer-events: none;
 }
@@ -480,7 +480,7 @@ html.dark .baf-handle::after {
   border: none;
   color: white;
   padding: 0.3rem;
-  border-radius: 4px;
+  border-radius: 0;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -639,7 +639,7 @@ html.dark .baf-handle::after {
 .pagination a {
   margin: 0 0.3rem;
   text-decoration: none;
-  color: #0077cc;
+  color: var(--accent);
 }
 
 .pagination a:hover {
@@ -656,7 +656,7 @@ html.dark .baf-handle::after {
   margin: 0 0.5rem;
   padding: 0.3rem 0.6rem;
   background: var(--color-bg-alt, #eee); /* fallback to #eee if variable not defined */
-  border-radius: 3px;
+  border-radius: 0;
   text-decoration: none;
   color: var(--color-text, #333);
   transition: background 0.2s, color 0.2s;
@@ -718,7 +718,7 @@ html.dark .baf-handle::after {
 .highlight > div.chroma {
   margin-top: 10px;
   margin-bottom: 10px;
-  border-radius: 0.3rem;
+  border-radius: 0;
   overflow-x: auto; /* scrolls the table inside the block, and clips the corners */
 }
 

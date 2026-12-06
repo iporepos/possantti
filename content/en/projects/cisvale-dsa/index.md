@@ -2,8 +2,8 @@
 author: "Iporã Possantti"
 title: "Socio-environmental diagnostic of the Rio Pardo valley"
 date: 2025-05-01
-featured_image: "https://photos.possantti.net/covers/santa-cruz-1.png"
-gallery_src: "https://photos.possantti.net/covers/santa-cruz-1.png"
+featured_image: "https://photos.possantti.net/covers/santa-cruz-1.jpg"
+gallery_src: "https://photos.possantti.net/covers/santa-cruz-1.jpg"
 gallery_title: "Socio-environmental diagnostic of the Rio Pardo valley"
 gallery_caption: "Placing every household of 17 municipalities on flood and landslide maps."
 gallery_show: false
@@ -23,7 +23,7 @@ tags: ["floods", "landslides", "debris flow", "hazard", "vulnerability", "CNEFE"
 
 {{< project_header >}}
 
-{{< img src="https://photos.possantti.net/covers/santa-cruz-1.png" width=100 caption="The Vale do Rio Pardo landscape, Rio Grande do Sul." credit="">}}
+{{< img alt="Apartment buildings and houses at the foot of a densely forested hill in the Vale do Rio Pardo." src="https://photos.possantti.net/covers/santa-cruz-1.jpg" width=100 caption="The Vale do Rio Pardo landscape, Rio Grande do Sul." credit="">}}
 
 ---
 
