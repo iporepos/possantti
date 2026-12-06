@@ -10,4 +10,10 @@ Como dizer a 17 municípios quais casas estão no caminho de inundações e desl
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Análises geoespaciais para o Diagnóstico Socioambiental (DSA) dos 17 municípios do consórcio do Vale do Rio Pardo (CISVALE), realizadas para a UNISC. Além de clima, topografia e uso do solo, o núcleo do trabalho mapeou a suscetibilidade a inundações a partir do HAND em três escalas de drenagem e a suscetibilidade a deslizamentos com o SHALSTAB, estendida para jusante de forma a cobrir fluxos de detritos, ambas calibradas com o desastre de maio de 2024. O cruzamento desses mapas com o cadastro de endereços do IBGE (CNEFE) colocou cada domicílio ocupado numa classe de vulnerabilidade, município por município.
+&lt;/p&gt;</description></item><item><title>Mapeando as enchentes de 2024 no Rio Grande do Sul em tempo real</title><link>https://www.possantti.net/pt-br/projects/floods-2024/</link><pubDate>Fri, 31 May 2024 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/floods-2024/</guid><description>&lt;header class="project-header"&gt;
+&lt;strong class="project-motivation"&gt;
+O que faz um hidrólogo quando uma enchente atinge a sua própria cidade?
+&lt;/strong&gt;
+&lt;p class="project-abstract"&gt;
+Resposta voluntária de pesquisadores do IPH/UFRGS e parceiros durante as enchentes de abril e maio de 2024 no Sul do Brasil. Mapeamos cenários de inundação para Porto Alegre antes da chegada da água, depois mapeamos a inundação observada com imagens Sentinel-2, estimamos a população atingida com o Censo 2022 e o cadastro nacional de endereços em dez dias e mantivemos um banco de dados dos abrigos e das suas necessidades. O mapa de inundação passou de 14 milhões de visualizações até o fim de 2024, e o banco de dados aberto no Zenodo já passou de 37 mil downloads.
 &lt;/p&gt;</description></item></channel></rss>
