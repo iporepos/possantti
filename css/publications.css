@@ -40,7 +40,7 @@
 .pub-thumb img {
   width: 90px;
   height: auto;
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 /* Content */
