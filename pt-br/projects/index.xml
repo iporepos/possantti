@@ -34,18 +34,18 @@ O que acontece com a fonte de água potável de uma cidade durante condições e
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Projeto de pesquisa financiado pela FAPERGS (internamente batizado de CLIMASANO), liderado pelo grupo de pesquisa em saneamento do IPH/UFRGS, investigando como a enchente composta sem precedentes de 2024 degradou a qualidade da água bruta no sistema Guaíba, a principal fonte de água potável de Porto Alegre, servindo 1,3 milhão de pessoas. Entrei no projeto como pesquisador de pós-doutorado numa bolsa de um ano, atuando como curador de dados: construindo e mantendo o banco de dados espacial do projeto e organizando registros de qualidade da água de sete campanhas de monitoramento num GeoPackage consultável.
-&lt;/p&gt;</description></item><item><title>Pagamento por serviços ambientais nas cabeceiras de Venâncio Aires</title><link>https://www.possantti.net/pt-br/projects/pes-venancio-aires/</link><pubDate>Thu, 01 May 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/pes-venancio-aires/</guid><description>&lt;header class="project-header"&gt;
-&lt;strong class="project-motivation"&gt;
-Onde cada propriedade rural se encaixa no abastecimento de água de uma cidade?
-&lt;/strong&gt;
-&lt;p class="project-abstract"&gt;
-Mapeamento e modelagem hidrológica para o primeiro programa de pagamento por serviços ambientais (PSA) da CORSAN no Rio Grande do Sul, um piloto voluntário com a UNISC no Arroio Grande, uma pequena cabeceira do arroio que abastece Venâncio Aires. Construí o diagnóstico hidroambiental da bacia e de cada imóvel rural, amostrando saturação, recarga, perda de solo e qualidade de habitat propriedade por propriedade, e produzi os croquis das áreas de proteção em escala de propriedade que cada produtor participante revisou antes de assinar o contrato.
-&lt;/p&gt;</description></item><item><title>Diagnóstico socioambiental do Vale do Rio Pardo</title><link>https://www.possantti.net/pt-br/projects/cisvale-dsa/</link><pubDate>Thu, 27 Mar 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/cisvale-dsa/</guid><description>&lt;header class="project-header"&gt;
+&lt;/p&gt;</description></item><item><title>Diagnóstico socioambiental do Vale do Rio Pardo</title><link>https://www.possantti.net/pt-br/projects/cisvale-dsa/</link><pubDate>Thu, 01 May 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/cisvale-dsa/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
 Como dizer a 17 municípios quais casas estão no caminho de inundações e deslizamentos, usando apenas os dados que já existem?
 &lt;/strong&gt;
 &lt;p class="project-abstract"&gt;
 Análises geoespaciais para o Diagnóstico Socioambiental (DSA) dos 17 municípios do consórcio do Vale do Rio Pardo (CISVALE), realizadas para a UNISC. Além de clima, topografia e uso do solo, o núcleo do trabalho mapeou a suscetibilidade a inundações a partir do HAND em três escalas de drenagem e a suscetibilidade a deslizamentos com o SHALSTAB, estendida para jusante de forma a cobrir fluxos de detritos, ambas calibradas com o desastre de maio de 2024. O cruzamento desses mapas com o cadastro de endereços do IBGE (CNEFE) colocou cada domicílio ocupado numa classe de vulnerabilidade, município por município.
+&lt;/p&gt;</description></item><item><title>Pagamento por serviços ambientais nas cabeceiras de Venâncio Aires</title><link>https://www.possantti.net/pt-br/projects/pes-venancio-aires/</link><pubDate>Thu, 27 Mar 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/pes-venancio-aires/</guid><description>&lt;header class="project-header"&gt;
+&lt;strong class="project-motivation"&gt;
+Onde cada propriedade rural se encaixa no abastecimento de água de uma cidade?
+&lt;/strong&gt;
+&lt;p class="project-abstract"&gt;
+Mapeamento e modelagem hidrológica para o primeiro programa de pagamento por serviços ambientais (PSA) da CORSAN no Rio Grande do Sul, um piloto voluntário com a UNISC no Arroio Grande, uma pequena cabeceira do arroio que abastece Venâncio Aires. Construí o diagnóstico hidroambiental da bacia e de cada imóvel rural, amostrando saturação, recarga, perda de solo e qualidade de habitat propriedade por propriedade, e produzi os croquis das áreas de proteção em escala de propriedade que cada produtor participante revisou antes de assinar o contrato.
 &lt;/p&gt;</description></item><item><title>Inventário de açudes emergenciais para Encruzilhada do Sul</title><link>https://www.possantti.net/pt-br/projects/psaz-encruzilhada/</link><pubDate>Fri, 21 Feb 2025 00:00:00 +0000</pubDate><guid>https://www.possantti.net/pt-br/projects/psaz-encruzilhada/</guid><description>&lt;header class="project-header"&gt;
 &lt;strong class="project-motivation"&gt;
 Quando a estiagem seca o manancial de uma cidade, quais dos açudes no seu entorno poderiam ajudar primeiro?
