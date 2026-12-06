@@ -1,7 +1,7 @@
 ---
 author: "Iporã Possantti"
 title: "Avaliação do capital natural para o plano diretor de Canela"
-date: 2024-09-01
+date: 2024-03-27
 featured_image: "https://photos.possantti.net/covers/canela-rodrigo-menezes-pexels.jpeg"
 gallery_src: "https://images.possantti.net/story/A015/gallery_canela_pt.jpeg"
 gallery_title: "Avaliação do capital natural em Canela"

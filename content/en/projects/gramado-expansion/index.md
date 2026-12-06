@@ -1,7 +1,7 @@
 ---
 author: "Iporã Possantti"
 title: "Environmental planning for Gramado's new urban hub"
-date: 2024-06-28
+date: 2024-04-30
 featured_image: "https://photos.possantti.net/covers/gramado-1.JPG"
 gallery_src: "https://photos.possantti.net/covers/gramado-1.JPG"
 gallery_title: "Environmental planning for Gramado's new urban hub"

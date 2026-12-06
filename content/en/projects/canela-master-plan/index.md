@@ -1,7 +1,7 @@
 ---
 author: "Iporã Possantti"
 title: "Natural capital assessment for Canela's master plan"
-date: 2024-09-01
+date: 2024-03-27
 featured_image: "https://photos.possantti.net/covers/canela-rodrigo-menezes-pexels.jpeg"
 gallery_src: "https://images.possantti.net/story/A015/gallery_canela_en.jpeg"
 gallery_title: "Inventory of natural capital in Canela"
