@@ -2,8 +2,8 @@
 author: "Iporã Possantti"
 title: "Pagamento por serviços ambientais nas cabeceiras de Venâncio Aires"
 date: 2025-05-01
-featured_image: "/images/ignored/pes-venancio-aires/photos/pes-cover.jpg"
-gallery_src: "/images/ignored/pes-venancio-aires/photos/pes-cover.jpg"
+featured_image: "https://photos.possantti.net/A006/pes-cover.jpg"
+gallery_src: "https://photos.possantti.net/A006/pes-cover.jpg"
 gallery_title: "Pagamento por serviços ambientais nas cabeceiras de Venâncio Aires"
 gallery_caption: "Mapeando onde cada propriedade se encaixa no abastecimento de uma cidade, para um programa voluntário de pagamento."
 gallery_show: false
@@ -24,7 +24,7 @@ tags: ["payment for ecosystem services", "water security", "rural hydrology", "T
 
 {{< project_header >}}
 
-{{< img src="/images/ignored/pes-venancio-aires/photos/pes-cover.jpg" width=100 caption="Propriedades rurais nas encostas íngremes da bacia do Arroio Grande, a montante de Venâncio Aires." credit="Iporã Possantti">}}
+{{< img src="https://photos.possantti.net/A006/pes-cover.jpg" width=100 caption="Propriedades rurais nas encostas íngremes da bacia do Arroio Grande, a montante de Venâncio Aires." credit="Iporã Possantti">}}
 
 ---
 
@@ -61,13 +61,13 @@ Para as propriedades que aderiram, os mesmos dados alimentaram os Projetos Indiv
 
 O primeiro ano fechou em outubro de 2024 com **46,8 ha sob contrato** e cerca de R$11.300 em pagamentos contratados, além de um inventário das propriedades participantes e dos seus croquis. Por trás desses números está um fluxo de trabalho que transforma um diagnóstico em escala de bacia num mapa que o produtor consegue ler e assinar. O meu trabalho terminou em maio de 2025, e o programa seguiu para as suas próximas etapas com a UNISC e a CORSAN.
 
-{{< img src="/images/ignored/pes-venancio-aires/photos/pes-lecture.jpg" width=80 align="center" caption="Apresentando o projeto piloto no Arroio Grande no 1º Seminário Gaúcho de Pagamento por Serviços Ambientais, na UNISC. Sou o segundo da direita para a esquerda." credit="Iporã Possantti">}}
+{{< img src="https://photos.possantti.net/A006/pes-lecture.jpg" width=80 align="center" caption="Apresentando o projeto piloto no Arroio Grande no 1º Seminário Gaúcho de Pagamento por Serviços Ambientais, na UNISC. Sou o segundo da direita para a esquerda." credit="Iporã Possantti">}}
 
 Os mapas funcionam na escala do planejamento e da negociação, e as visitas de campo verificaram cada propriedade antes de o seu croqui chegar ao produtor.
 
-{{< img src="/images/ignored/pes-venancio-aires/photos/pes-field.jpg" width=60 align="center" caption="Levantamento de campo nas encostas da bacia do Arroio Grande: avaliação de uma drenagem apta a receber uma faixa de proteção ciliar, com Marcelo Kronbauer (à esquerda) e eu (à direita)." credit="Iporã Possantti">}}
+{{< img src="https://photos.possantti.net/A006/pes-field.jpg" width=60 align="center" caption="Levantamento de campo nas encostas da bacia do Arroio Grande: avaliação de uma drenagem apta a receber uma faixa de proteção ciliar, com Marcelo Kronbauer (à esquerda) e eu (à direita)." credit="Iporã Possantti">}}
 
-{{< img src="/images/ignored/pes-venancio-aires/photos/pes-locals.jpg" width=60 align="center" caption="Um produtor local e eu (ao fundo) durante o levantamento de campo. Ele ajudou a aproximar o projeto da comunidade, já que também fala o dialeto alemão local." credit="Iporã Possantti">}}
+{{< img src="https://photos.possantti.net/A006/pes-locals.jpg" width=60 align="center" caption="Um produtor local e eu (ao fundo) durante o levantamento de campo. Ele ajudou a aproximar o projeto da comunidade, já que também fala o dialeto alemão local." credit="Iporã Possantti">}}
 
 **Referências do método:**
 

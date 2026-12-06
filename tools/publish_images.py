@@ -196,8 +196,16 @@ def main():
             continue
 
         if upload:
+            from boto3.exceptions import S3UploadFailedError
+
             ctype = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
-            client.upload_file(str(f), bucket, key, ExtraArgs={"ContentType": ctype})
+            try:
+                client.upload_file(str(f), bucket, key, ExtraArgs={"ContentType": ctype})
+            except S3UploadFailedError as e:
+                hint = " (the API token needs Object Read & Write)" if "AccessDenied" in str(e) else ""
+                print(f"  ERROR: upload failed{hint}; links left unchanged")
+                errors += 1
+                continue
         status = public_status(url)
         if status != 200:
             print(f"  ERROR: {url} answered {status}; links left unchanged")

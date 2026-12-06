@@ -2,8 +2,8 @@
 author: "Iporã Possantti"
 title: "Payment for ecosystem services in the headwaters of Venâncio Aires"
 date: 2025-05-01
-featured_image: "/images/ignored/pes-venancio-aires/photos/pes-cover.jpg"
-gallery_src: "/images/ignored/pes-venancio-aires/photos/pes-cover.jpg"
+featured_image: "https://photos.possantti.net/A006/pes-cover.jpg"
+gallery_src: "https://photos.possantti.net/A006/pes-cover.jpg"
 gallery_title: "Payment for ecosystem services in the headwaters of Venâncio Aires"
 gallery_caption: "Mapping where each farm sits in the water supply of a city, for a voluntary payment programme."
 gallery_show: false
@@ -24,7 +24,7 @@ tags: ["payment for ecosystem services", "water security", "rural hydrology", "T
 
 {{< project_header >}}
 
-{{< img src="/images/ignored/pes-venancio-aires/photos/pes-cover.jpg" width=100 caption="Farms on the steep slopes of the Arroio Grande catchment, upstream of Venâncio Aires." credit="Iporã Possantti">}}
+{{< img src="https://photos.possantti.net/A006/pes-cover.jpg" width=100 caption="Farms on the steep slopes of the Arroio Grande catchment, upstream of Venâncio Aires." credit="Iporã Possantti">}}
 
 ---
 
@@ -61,13 +61,13 @@ For the farms that joined, the same data fed the individual property projects (P
 
 The first year closed in October 2024 with **46.8 ha under contract** and around R$11,300 in contracted payments, alongside an inventory of the participating farms and their layouts. Behind those numbers is a workflow that turns a basin-scale diagnosis into a map a farmer can read and sign. My work ended in May 2025, and the programme moved on to its next stages with UNISC and CORSAN.
 
-{{< img src="/images/ignored/pes-venancio-aires/photos/pes-lecture.jpg" width=80 align="center" caption="Presenting the Arroio Grande pilot at the 1st Rio Grande do Sul Seminar on Payment for Environmental Services, at UNISC. I am second from the right." credit="Iporã Possantti">}}
+{{< img src="https://photos.possantti.net/A006/pes-lecture.jpg" width=80 align="center" caption="Presenting the Arroio Grande pilot at the 1st Rio Grande do Sul Seminar on Payment for Environmental Services, at UNISC. I am second from the right." credit="Iporã Possantti">}}
 
 The maps work at the scale of planning and negotiation, and field visits checked each property before its layout went to the farmer.
 
-{{< img src="/images/ignored/pes-venancio-aires/photos/pes-field.jpg" width=60 align="center" caption="Field survey on the slopes of the Arroio Grande catchment: assessing a drainage line suitable for a riparian buffer, with Marcelo Kronbauer (left) and me (right)." credit="Iporã Possantti">}}
+{{< img src="https://photos.possantti.net/A006/pes-field.jpg" width=60 align="center" caption="Field survey on the slopes of the Arroio Grande catchment: assessing a drainage line suitable for a riparian buffer, with Marcelo Kronbauer (left) and me (right)." credit="Iporã Possantti">}}
 
-{{< img src="/images/ignored/pes-venancio-aires/photos/pes-locals.jpg" width=60 align="center" caption="A local farmer and me (in the background) during the field survey. He helped bring the project closer to the community, since he also speaks the local German dialect." credit="Iporã Possantti">}}
+{{< img src="https://photos.possantti.net/A006/pes-locals.jpg" width=60 align="center" caption="A local farmer and me (in the background) during the field survey. He helped bring the project closer to the community, since he also speaks the local German dialect." credit="Iporã Possantti">}}
 
 **Method references:**
 
