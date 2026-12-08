@@ -16,6 +16,7 @@ project_role: "Ilustrador Científico"
 project_abstract: "Trabalho de ilustração técnica para um livro didático abrangente de hidrologia escrito por Günter Blöschl, Murugesu Sivapalan e Peter Troch, a ser publicado pela Wiley. O livro abrange 15 capítulos e requer mais de 500 figuras, de esquemas 2D a paisagens renderizadas em 3D, todas produzidas com um conjunto de ferramentas inteiramente de código aberto: Inkscape, Blender, QGIS e Python."
 project_domain: "Hidrologia"
 project_category: "Ilustração Científica"
+project_status: "on-going"
 project_tools: ["Inkscape", "Blender", "Python", "QGIS", "LaTeX", "Cloudflare"]
 project_team: ["Günter Blöschl, Murugesu Sivapalan, Peter Troch (autores)", "Pedro Chaffe, Alberto Viglione, Ralf Merz (revisores)", "Carolina Rezende Fachin (desenvolvedora de software)", "Mariana Froner (ilustradora, suporte técnico, fase inicial do projeto)"]
 categories: ["projects"]
@@ -52,15 +53,17 @@ A escala do projeto exigiu um sistema de produção num patamar além da minha h
 
 Todas as figuras seguem um sistema de design unificado (fontes consistentes, espaçamento, espessuras de linha e um conjunto controlado de paletas de cores), o que faz com que as mais de 500 figuras pareçam pertencer ao mesmo livro.
 
-Um dos aspectos mais difíceis é interpretar os próprios rascunhos. Alguns são claros; outros exigem conhecimento hidrológico real para decodificar: um esboço bruto de um processo de encosta pode implicar três ou quatro mecanismos interagindo que precisam ser visualmente separados e tornados legíveis. Preciso entender a hidrologia antes de desenhar a figura. Por isso passei uma semana de retiro com os autores na TU Wien, em trabalho próximo e profundo sobre o livro: revisamos os rascunhos juntos e acertamos os conceitos por trás das figuras antes de eu desenhá-las.
+Um dos aspectos mais difíceis é interpretar os próprios rascunhos. Alguns são claros; outros exigem conhecimento hidrológico real para decodificar: um esboço bruto de um processo de encosta pode implicar três ou quatro mecanismos interagindo que precisam ser visualmente separados e tornados legíveis. Preciso entender a hidrologia antes de desenhar a figura. Em outros casos não há rascunho algum, apenas a indicação de uma figura numa publicação antiga, e redesenho o conceito do zero com base no entendimento atual. Por isso passei uma semana de retiro com os autores na TU Wien, em trabalho próximo e profundo sobre o livro: revisamos os rascunhos juntos e acertamos os conceitos por trás das figuras antes de eu desenhá-las.
 
 ---
 
 ## Resultados
 
+A produção está em andamento e gera conjuntos de arquivos editáveis (SVG), imagens (JPEG, PNG) e vetores (PDF), de modo que a editora possa incorporá-los diretamente na editoração do livro.
+
 {{< before_after before="https://images.possantti.net/story/B005/final-example-2.jpeg" after="https://images.possantti.net/story/B005/draft-example-2.jpeg" before_label="Final" after_label="Rascunho" position="33" width="100%" caption="Traduzindo conceitos de múltiplos painéis numa figura limpa e legível, preservando o conteúdo científico." credit="Iporã Possantti" ruler="before">}}
 
-{{< before_after before="https://images.possantti.net/story/B005/final-example-3.jpeg" after="https://images.possantti.net/story/B005/draft-example-3.jpeg" before_label="Final" after_label="Rascunho" position="33" width="100%" caption="De esboços simples à linguagem visual unificada" credit="Iporã Possantti" ruler="before">}}
+{{< before_after before="https://images.possantti.net/story/B005/deltas_after.jpeg" after="https://images.possantti.net/story/B005/deltas_before.jpeg" before_label="Final" after_label="Referência" position="50" width="100%" caption="De uma referência solta a uma figura desenhada do zero: os autores indicaram apenas um esquema clássico (modificado de Fairbridge, 1980), então redesenhei os principais tipos morfológicos de deltas e estuários com base em conceitos claros e modernos." credit="Iporã Possantti" ruler="before">}}
 
 Além das figuras, o projeto produziu diversas ferramentas e produtos complementares.
 

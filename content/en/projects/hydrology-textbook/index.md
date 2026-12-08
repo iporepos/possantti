@@ -16,6 +16,7 @@ project_role: "Scientific Illustrator"
 project_abstract: "Technical illustration work for a comprehensive hydrology textbook authored by Günter Blöschl, Murugesu Sivapalan, and Peter Troch, to be published by Wiley. The book spans 15 chapters and requires more than 500 figures, ranging from 2D schematics to 3D rendered landscapes, all produced with an entirely open-source toolchain: Inkscape, Blender, QGIS, and Python."
 project_domain: "Hydrology"
 project_category: "Scientific Illustration"
+project_status: "on-going"
 project_tools: ["Inkscape", "Blender", "Python", "QGIS", "LaTeX", "Cloudflare"]
 project_team: ["Günter Blöschl, Murugesu Sivapalan, Peter Troch (authors)", "Pedro Chaffe, Alberto Viglione, Ralf Merz (reviewers)", "Carolina Rezende Fachin (software developer)", "Mariana Froner (illustrator, technical support, early project phase)"]
 categories: ["projects"]
@@ -52,15 +53,17 @@ The scale of the project demanded a production system beyond my drawing skills, 
 
 All figures follow a unified design system (consistent fonts, spacing, line weights, and a controlled set of color palettes), which makes the 500+ figures look like they belong to the same book.
 
-One of the harder aspects is interpreting the drafts themselves. Some are clear; others require real hydrological knowledge to decode: a rough sketch of a hillslope process might imply three or four interacting mechanisms that need to be visually separated and made legible. I have to understand the hydrology before drawing the figure. That is why I spent a retreat week with the authors at TU Wien, in close, deep work on the book: we went through the drafts together and settled the concepts behind the figures before I drew them.
+One of the harder aspects is interpreting the drafts themselves. Some are clear; others require real hydrological knowledge to decode: a rough sketch of a hillslope process might imply three or four interacting mechanisms that need to be visually separated and made legible. I have to understand the hydrology before drawing the figure. Other times there is no draft at all, only a pointer to a figure in an older publication, and I redraw the concept from scratch on current understanding. That is why I spent a retreat week with the authors at TU Wien, in close, deep work on the book: we went through the drafts together and settled the concepts behind the figures before I drew them.
 
 ---
 
 ## Outcomes
 
+Production is ongoing, delivering sets of editable files (SVG), images (JPEG, PNG), and vector files (PDF), so the publisher can bring them directly into the typesetting of the book.
+
 {{< before_after before="https://images.possantti.net/story/B005/final-example-2.jpeg" after="https://images.possantti.net/story/B005/draft-example-2.jpeg" before_label="Final" after_label="Draft" position="33" width="100%" caption="Translating multi-panel concepts into a clean, readable figure while preserving the scientific content." credit="Iporã Possantti" ruler="before">}}
 
-{{< before_after before="https://images.possantti.net/story/B005/final-example-3.jpeg" after="https://images.possantti.net/story/B005/draft-example-3.jpeg" before_label="Final" after_label="Draft" position="33" width="100%" caption="From simple sketches to unified visual language" credit="Iporã Possantti" ruler="before">}}
+{{< before_after before="https://images.possantti.net/story/B005/deltas_after.jpeg" after="https://images.possantti.net/story/B005/deltas_before.jpeg" before_label="Final" after_label="Reference" position="50" width="100%" caption="From a loose reference to a figure drawn from scratch: the authors pointed only to a classic schematic (modified from Fairbridge, 1980), so I redrew the major morphological types of deltas and estuaries on clear, modern concepts." credit="Iporã Possantti" ruler="before">}}
 
 Beyond the figures, the project produced several companion tools and deliverables. 
 
