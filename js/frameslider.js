@@ -27,7 +27,9 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
   // Labels sit centred on their tick; one that would spill past the track
   // (the end labels) is nudged back inside just enough, so it keeps as much
   // room from its neighbour as it can. Then hide labels that would overlap
-  // the previous visible one; the first and last always show.
+  // the previous visible one; the first and last always show. labels="ends"
+  // keeps only the first and last, labels="none" hides them all.
+  const labelMode = fig.dataset.fsLabels || 'auto';
   const fitLabels = () => {
     let lastRight = -Infinity;
     const boxes = ticks.map(t => t.querySelector('.fs-tick-label'));
@@ -43,7 +45,8 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
     boxes.forEach((b, i) => {
       const r = rects[i];
       const edge = i === 0 || i === n - 1;
-      if (!edge && (r.left < lastRight + 6 || r.right > lastLeft - 6)) {
+      if (labelMode === 'none'
+        || (!edge && (labelMode === 'ends' || r.left < lastRight + 6 || r.right > lastLeft - 6))) {
         b.classList.add('is-hidden');
       } else {
         lastRight = r.right;

@@ -459,6 +459,10 @@ html.dark .baf-handle::after {
   touch-action: none;
 }
 
+.frameslider[data-fs-labels="none"] .fs-track {
+  padding-bottom: 16px;   /* no labels: just clear the grip */
+}
+
 .fs-track.is-dragging {
   cursor: grabbing;
 }
