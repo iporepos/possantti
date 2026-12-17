@@ -181,6 +181,7 @@ Frames go in the shortcode body, one per line: `label | image`. The image is a `
 | `spacing`       | `time`          | Tick placement: `time` \| `even`. `time` spaces ticks by the real gap between dates, so jumps in the series show as gaps. Needs labels as `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; any other label falls back to `even`. |
 | `play`          | `true`          | Show the play button. Playback loops; any manual interaction stops it.                                          |
 | `tag`           | `true`          | Show the current label on the top-left of the image. `false` when the image already carries it (e.g. in its title). |
+| `labels`        | `auto`          | Tick labels under the track: `auto` shows all that fit without overlapping (first and last always); `ends` only the first and last, for long series (30+ frames); `none` hides them all. |
 | `autoplay`      | `false`         | Start playing like a GIF when the figure scrolls into view (pauses off-screen). Stays stopped once the reader pauses or uses the track. Ignored under the reader's reduced-motion setting. |
 | `interval`      | `1000`          | Play speed, milliseconds per frame.                                                                              |
 | `start`         | `1`             | Frame shown on load, 1-based.                                                                                    |
@@ -251,6 +252,49 @@ Same months picked with gaps (as with skipped satellite passes). With the defaul
 2024-06 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-06-en.jpg
 2024-09 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-09-en.jpg
 2024-12 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-12-en.jpg
+{{< /timeseries >}}
+
+<p class="sg-subheading"><code>labels="ends"</code> — long series, 28 days</p>
+
+For long series (30-odd frames) the in-between tick labels would be a random-looking subset; `labels="ends"` keeps just the first and last, so the track reads as a range. The ticks still mark every frame. Here the map title names the day, so the image tag is off too.
+
+```text
+{{</* timeseries width=60 width_caption=100 labels="ends" tag=false interval=500 */>}}
+2024-04-28 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-28-en.jpg
+...
+2024-05-25 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-25-en.jpg
+{{</* /timeseries */>}}
+```
+
+{{< timeseries width=60 width_caption=100 labels="ends" tag=false interval=500 caption="Daily rain at the gauges and water levels of the Taquari River, Guaíba Lake and Laguna dos Patos, 28 April to 25 May 2024." credit="Iporã Possantti" >}}
+2024-04-28 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-28-en.jpg
+2024-04-29 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-29-en.jpg
+2024-04-30 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-30-en.jpg
+2024-05-01 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-01-en.jpg
+2024-05-02 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-02-en.jpg
+2024-05-03 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-03-en.jpg
+2024-05-04 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-04-en.jpg
+2024-05-05 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-05-en.jpg
+2024-05-06 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-06-en.jpg
+2024-05-07 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-07-en.jpg
+2024-05-08 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-08-en.jpg
+2024-05-09 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-09-en.jpg
+2024-05-10 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-10-en.jpg
+2024-05-11 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-11-en.jpg
+2024-05-12 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-12-en.jpg
+2024-05-13 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-13-en.jpg
+2024-05-14 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-14-en.jpg
+2024-05-15 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-15-en.jpg
+2024-05-16 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-16-en.jpg
+2024-05-17 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-17-en.jpg
+2024-05-18 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-18-en.jpg
+2024-05-19 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-19-en.jpg
+2024-05-20 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-20-en.jpg
+2024-05-21 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-21-en.jpg
+2024-05-22 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-22-en.jpg
+2024-05-23 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-23-en.jpg
+2024-05-24 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-24-en.jpg
+2024-05-25 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-25-en.jpg
 {{< /timeseries >}}
 
 ## variable

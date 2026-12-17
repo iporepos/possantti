@@ -20,6 +20,8 @@
               YYYY-MM-DD; falls back to "even" otherwise). Default: "time".
     play      Show the play button — true | false. Default: true.
     tag       Show the current label on the image — true | false. Default: true.
+    labels    Tick labels under the track — "auto" (all that fit; first and last
+              always) | "ends" (first and last only) | "none". Default: "auto".
     autoplay  Start playing like a GIF when the figure scrolls into view (pauses
               off-screen); stays stopped once the reader pauses or uses the
               track. Ignored under prefers-reduced-motion. Default: false.
@@ -37,6 +39,7 @@
   "track_label" (i18n "timeseries.date" | default "Date")
   "play" (.Get "play")
   "tag" (.Get "tag")
+  "labels" (.Get "labels")
   "autoplay" (.Get "autoplay")
   "interval" (.Get "interval")
   "start" (.Get "start")

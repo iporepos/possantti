@@ -53,6 +53,7 @@
 {{ $trackLabel := .track_label }}
 {{ $play := ne (printf "%v" .play) "false" }}
 {{ $tag := ne (printf "%v" .tag) "false" }}
+{{ $labels := .labels | default "auto" }}
 {{ $autoplay := eq (printf "%v" .autoplay) "true" }}
 {{ $interval := .interval | default "1000" }}
 {{/* 1-based in the shortcode; clamped to the frame count. */}}
@@ -111,7 +112,7 @@
 {{ end }}
 
 {{ with $frames }}
-<figure class="frameslider" style="width: {{ $width }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }};" data-fs-spacing="{{ $spacing }}" data-fs-loop="{{ $loop }}" data-fs-interval="{{ $interval }}" data-fs-start="{{ sub $start 1 }}"{{ if $autoplay }} data-fs-autoplay="true"{{ end }}>
+<figure class="frameslider" style="width: {{ $width }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }};" data-fs-spacing="{{ $spacing }}" data-fs-loop="{{ $loop }}" data-fs-labels="{{ $labels }}" data-fs-interval="{{ $interval }}" data-fs-start="{{ sub $start 1 }}"{{ if $autoplay }} data-fs-autoplay="true"{{ end }}>
   <div class="fs-stage">
     {{ range $i, $f := . }}
       <img class="fs-frame{{ if eq (add $i 1) $start }} is-active{{ end }}" src="{{ $f.src }}" alt="{{ $f.alt }}" data-fs-label="{{ $f.label }}" loading="lazy" draggable="false">
