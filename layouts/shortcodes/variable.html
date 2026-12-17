@@ -1,0 +1,44 @@
+{{/*
+  variable — step through a set of same-size images along a variable (e.g. maps
+  by catchment size, by return period, by scenario), instead of an animated GIF.
+  Same figure and controls as `timeseries` (shared `frameslider` partial +
+  static/js/frameslider.js); only the defaults differ: even spacing, and play
+  runs back and forth instead of jumping back to the first frame.
+  Full behaviour docs + live examples: /styleguide/.
+
+  Frames go in the body, one per line: `label | image`. The image is a
+  data/images.yaml key or a direct URL/path. Blank lines are ignored.
+
+    {{< variable name="Catchment area" caption="..." credit="..." >}}
+    under 100 km²   | https://images.possantti.net/.../0-100-km2.jpg
+    100–1,000 km²   | catchments-100-1000-km2
+    {{< /variable >}}
+
+  Params — variable specific:
+    name      What the slider varies, read by screen readers as the slider's
+              name. Default: "Value" (i18n `variable.value`).
+    loop      Play loop — "bounce" (runs to the last frame, then back) |
+              "restart" (jumps back to the first). Default: "bounce".
+    spacing   Tick placement — "even" | "time" (see `timeseries`). Default: "even".
+    play, tag, autoplay, interval, start — same as `timeseries`.
+
+  Params — shared with `img` (same behavior/defaults as that shortcode):
+    caption, credit, width (default "100%"), align, width_caption, align_caption.
+*/}}
+{{ partial "frameslider.html" (dict
+  "frames" .Inner
+  "spacing" (.Get "spacing" | default "even")
+  "loop" (.Get "loop" | default "bounce")
+  "track_label" (.Get "name" | default (i18n "variable.value" | default "Value"))
+  "play" (.Get "play")
+  "tag" (.Get "tag")
+  "autoplay" (.Get "autoplay")
+  "interval" (.Get "interval")
+  "start" (.Get "start")
+  "caption" (.Get "caption")
+  "credit" (.Get "credit")
+  "width" (.Get "width")
+  "align" (.Get "align")
+  "width_caption" (.Get "width_caption")
+  "align_caption" (.Get "align_caption")
+) }}

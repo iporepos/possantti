@@ -1,0 +1,148 @@
+{{/*
+  layouts/partials/frameslider.html — shared engine for the `timeseries` and
+  `variable` shortcodes (static/js/frameslider.js). The wrappers only set
+  defaults: spacing ("time" | "even"), loop ("restart" | "bounce") and the
+  track label read by screen readers.
+*/}}
+{{ $lang := site.Language.Lang }}
+{{ $data := site.Data.images }}
+{{ $caption := .caption }}
+
+{{/* ---------------------------------- */}}
+{{/* Parse frames: one "label | image" per line */}}
+{{/* ---------------------------------- */}}
+
+{{ $frames := slice }}
+{{ range split (.frames | default "") "\n" }}
+  {{ $line := strings.TrimSpace . }}
+  {{ if $line }}
+    {{ $parts := split $line "|" }}
+    {{ $label := strings.TrimSpace (index $parts 0) }}
+    {{ $key := strings.TrimSpace (delimit (after 1 $parts) "|") }}
+    {{ $src := "" }}
+    {{ $alt := "" }}
+
+    {{ with index $data $key }}
+      {{ $src = .src }}
+      {{ with .alt }}
+        {{ $alt = index . $lang | default (index . "en") }}
+      {{ end }}
+    {{ end }}
+
+    {{ if not $src }}
+      {{ $src = $key }}
+    {{ end }}
+
+    {{ if not (strings.HasPrefix $src "http") }}
+      {{ $src = $src | relURL }}
+    {{ end }}
+
+    {{/* No alt in images.yaml: "<label>: <caption>", so every frame differs. */}}
+    {{ $alt = $alt | default (printf "%s: %s" $label ($caption | plainify)) }}
+
+    {{ $frames = $frames | append (dict "label" $label "src" $src "alt" $alt) }}
+  {{ end }}
+{{ end }}
+
+{{/* ---------------------------------- */}}
+{{/* Slider options (defaults come from the wrapping shortcode) */}}
+{{/* ---------------------------------- */}}
+
+{{ $spacing := .spacing | default "even" }}
+{{ $loop := .loop | default "restart" }}
+{{ $trackLabel := .track_label }}
+{{ $play := ne (printf "%v" .play) "false" }}
+{{ $tag := ne (printf "%v" .tag) "false" }}
+{{ $autoplay := eq (printf "%v" .autoplay) "true" }}
+{{ $interval := .interval | default "1000" }}
+{{/* 1-based in the shortcode; clamped to the frame count. */}}
+{{ $start := int (.start | default 1) }}
+{{ $start = math.Max 1 (math.Min $start (len $frames)) | int }}
+
+{{/* ---------------------------------- */}}
+{{/* Resolve width (bare numbers are treated as percent; any other CSS unit passes through) */}}
+{{/* ---------------------------------- */}}
+
+{{ $width := .width | default "100%" }}
+{{ $width = printf "%v" $width }}
+{{ if not (findRE "[a-zA-Z%]" $width) }}
+  {{ $width = printf "%s%%" $width }}
+{{ end }}
+
+{{/* ---------------------------------- */}}
+{{/* Resolve caption width (default: mirrors width; width_caption=100 for full text column) */}}
+{{/* ---------------------------------- */}}
+
+{{ $widthCaption := .width_caption | default $width }}
+{{ $widthCaption = printf "%v" $widthCaption }}
+{{ if not (findRE "[a-zA-Z%]" $widthCaption) }}
+  {{ $widthCaption = printf "%s%%" $widthCaption }}
+{{ end }}
+
+{{ $alignCaption := .align_caption | default "left" }}
+
+{{/* ---------------------------------- */}}
+{{/* Resolve block position (default: left/ragged-right) */}}
+{{/* ---------------------------------- */}}
+
+{{ $align := .align | default "left" }}
+
+{{ $marginLeft := "auto" }}
+{{ $marginRight := "auto" }}
+{{ if eq $align "left" }}
+  {{ $marginLeft = "0" }}
+{{ else if eq $align "right" }}
+  {{ $marginRight = "0" }}
+{{ end }}
+
+{{/* ---------------------------------- */}}
+{{/* Normalize credit: strip any existing "(c)"/"©", default to "Undefined" */}}
+{{/* ---------------------------------- */}}
+
+{{ $creditIsUndefined := false }}
+{{ $cleanCredit := .credit | default "" }}
+{{ $cleanCredit = replaceRE `(?i)\(c\)` "" $cleanCredit }}
+{{ $cleanCredit = replaceRE `©` "" $cleanCredit }}
+{{ $cleanCredit = strings.TrimSpace $cleanCredit }}
+
+{{ if eq $cleanCredit "" }}
+  {{ $creditIsUndefined = true }}
+  {{ $cleanCredit = "Undefined" }}
+{{ end }}
+
+{{ with $frames }}
+<figure class="frameslider" style="width: {{ $width }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }};" data-fs-spacing="{{ $spacing }}" data-fs-loop="{{ $loop }}" data-fs-interval="{{ $interval }}" data-fs-start="{{ sub $start 1 }}"{{ if $autoplay }} data-fs-autoplay="true"{{ end }}>
+  <div class="fs-stage">
+    {{ range $i, $f := . }}
+      <img class="fs-frame{{ if eq (add $i 1) $start }} is-active{{ end }}" src="{{ $f.src }}" alt="{{ $f.alt }}" data-fs-label="{{ $f.label }}" loading="lazy" draggable="false">
+    {{ end }}
+    {{ if $tag }}
+      <span class="fs-tag" aria-live="polite">{{ (index . (sub $start 1)).label }}</span>
+    {{ end }}
+  </div>
+
+  <div class="fs-controls">
+    {{ if $play }}
+      <button type="button" class="fs-play" aria-label="{{ i18n "frameslider.play" | default "Play" }}" aria-pressed="false"></button>
+    {{ end }}
+    <div class="fs-track" tabindex="0" role="slider" aria-label="{{ $trackLabel }}" aria-valuemin="1" aria-valuemax="{{ len . }}" aria-valuenow="{{ $start }}" aria-valuetext="{{ (index . (sub $start 1)).label }}">
+      <div class="fs-rail">
+        {{ range . }}
+          <span class="fs-tick"><span class="fs-tick-label">{{ .label }}</span></span>
+        {{ end }}
+        <span class="fs-thumb"></span>
+      </div>
+    </div>
+  </div>
+
+  <figcaption class="post-caption" style="width: {{ $widthCaption }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }}; text-align: {{ $alignCaption }};">
+    {{ with $caption }}
+      <span class="caption">{{ . }}</span>
+    {{ end }}
+    {{ if $caption }}
+      <span class="separator"> — </span>
+    {{ end }}
+    <span class="credit">©&nbsp;{{ if $creditIsUndefined }}<em>{{ $cleanCredit }}</em>{{ else }}{{ $cleanCredit }}{{ end }}</span>
+  </figcaption>
+</figure>
+{{ end }}

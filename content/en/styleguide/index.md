@@ -168,6 +168,171 @@ An empty/missing credit falls back to italic "Undefined"; an existing `(c)` or `
 
 {{< before_after before="https://images.possantti.net/story/B005/draft-example-1.jpeg" after="https://images.possantti.net/story/B005/final-example-1.jpeg" width=40 caption="Credit with a redundant (c)" credit="(c) Jane Doe" >}}
 
+## timeseries
+
+Step through a set of same-size images by date (daily rain maps, satellite scenes) instead of an animated GIF: drag or click the date track, use the arrow keys (`Home`/`End` jump to the ends), or press play. Small JS handler, no external library. `layouts/shortcodes/timeseries.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js` (shared with `variable`).
+
+Frames go in the shortcode body, one per line: `label | image`. The image is a `data/images.yaml` key or a direct URL/path. The label is shown as written, on the image tag and under the track.
+
+<p class="sg-subheading">Parameters</p>
+
+| Param           | Default         | Description                                                                                                   |
+|-----------------|-----------------|-----------------------------------------------------------------------------------------------------------------|
+| `spacing`       | `time`          | Tick placement: `time` \| `even`. `time` spaces ticks by the real gap between dates, so jumps in the series show as gaps. Needs labels as `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; any other label falls back to `even`. |
+| `play`          | `true`          | Show the play button. Playback loops; any manual interaction stops it.                                          |
+| `tag`           | `true`          | Show the current label on the top-left of the image. `false` when the image already carries it (e.g. in its title). |
+| `autoplay`      | `false`         | Start playing like a GIF when the figure scrolls into view (pauses off-screen). Stays stopped once the reader pauses or uses the track. Ignored under the reader's reduced-motion setting. |
+| `interval`      | `1000`          | Play speed, milliseconds per frame.                                                                              |
+| `start`         | `1`             | Frame shown on load, 1-based.                                                                                    |
+| `loop`          | `restart`       | Play loop: `restart` jumps back to the first frame; `bounce` runs back and forth (the `variable` default).       |
+| `caption`       | `""`            | Caption text. Same behavior as `img`.                                                                           |
+| `credit`        | `""` → italic "Undefined" | Same normalization as `img`.                                                                          |
+| `width`         | `100%`          | Same as `before_after`.                                                                                         |
+| `align`         | `left`          | Same as `img`.                                                                                                   |
+| `width_caption` | mirrors `width` | Same as `img`.                                                                                                   |
+| `align_caption` | `left`          | Same as `img`.                                                                                                   |
+
+<p class="sg-subheading"><code>autoplay=true tag=false</code> — consecutive months, playing like a GIF</p>
+
+The map title already names the month, so the image tag is off. Short tick labels (`Jan` … `Dec`) keep all twelve on the track; they aren't dates, so spacing falls back to `even`, which is what monthly steps want anyway.
+
+```text
+{{</* timeseries width=60 width_caption=100 autoplay=true tag=false caption="..." credit="..." */>}}
+Jan | https://.../chirps-rain-south-america-2024-01-en.jpg
+Feb | https://.../chirps-rain-south-america-2024-02-en.jpg
+...
+Dec | https://.../chirps-rain-south-america-2024-12-en.jpg
+{{</* /timeseries */>}}
+```
+
+{{< timeseries width=60 width_caption=100 autoplay=true tag=false caption="Monthly rainfall over South America in 2024." credit="Iporã Possantti, data: CHIRPS" >}}
+Jan | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-01-en.jpg
+Feb | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-02-en.jpg
+Mar | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-03-en.jpg
+Apr | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-04-en.jpg
+May | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-05-en.jpg
+Jun | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-06-en.jpg
+Jul | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-07-en.jpg
+Aug | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-08-en.jpg
+Sep | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-09-en.jpg
+Oct | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-10-en.jpg
+Nov | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-11-en.jpg
+Dec | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-12-en.jpg
+{{< /timeseries >}}
+
+<p class="sg-subheading">Gaps in the series — <code>spacing="time"</code> (default) vs. <code>spacing="even"</code></p>
+
+Same months picked with gaps (as with skipped satellite passes). With the default `time` spacing the ticks keep the real gaps; `even` gives every frame the same step. Labels must be dates here (`YYYY-MM`); crowded ones hide, and the first and last always show.
+
+```text
+{{</* timeseries width=60 width_caption=100 start=3 tag=false */>}}
+2024-01 | ...
+2024-04 | ...
+2024-05 | ...
+2024-06 | ...
+2024-09 | ...
+2024-12 | ...
+{{</* /timeseries */>}}
+```
+
+{{< timeseries width=60 width_caption=100 start=3 tag=false caption="SPI-3 over South America, 2024 — spacing=\"time\": the track jumps over Feb–Mar, Jul–Aug and Oct–Nov. Opens on May, the month of the Rio Grande do Sul floods." credit="Iporã Possantti, data: CHIRPS" >}}
+2024-01 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-01-en.jpg
+2024-04 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-04-en.jpg
+2024-05 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-05-en.jpg
+2024-06 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-06-en.jpg
+2024-09 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-09-en.jpg
+2024-12 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-12-en.jpg
+{{< /timeseries >}}
+
+{{< timeseries width=60 width_caption=100 start=3 tag=false spacing="even" play=false caption="spacing=\"even\" play=false — one equal step per frame, no play button." credit="Iporã Possantti, data: CHIRPS" >}}
+2024-01 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-01-en.jpg
+2024-04 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-04-en.jpg
+2024-05 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-05-en.jpg
+2024-06 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-06-en.jpg
+2024-09 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-09-en.jpg
+2024-12 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-12-en.jpg
+{{< /timeseries >}}
+
+## variable
+
+Step through a set of same-size images along a variable instead of time (maps by catchment size, return period, scenario). Same figure, controls and parameters as `timeseries`; only the defaults differ. Both shortcodes are thin wrappers over one engine: `layouts/shortcodes/variable.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js`.
+
+<p class="sg-subheading">Parameters — only where it differs from <code>timeseries</code></p>
+
+| Param     | Default  | Description                                                                                                   |
+|-----------|----------|-----------------------------------------------------------------------------------------------------------------|
+| `name`    | `Value`  | What the slider varies (e.g. `Catchment area`). Read by screen readers as the slider's name; not shown.        |
+| `loop`    | `bounce` | Play loop: `bounce` runs to the last frame and back again; `restart` jumps back to the first. `timeseries` takes the same param with `restart` as default. |
+| `spacing` | `even`   | One equal step per frame. `time` is available but only makes sense for date labels.                            |
+
+<p class="sg-subheading"><code>autoplay=true tag=false start=3 interval=600</code> — catchments by size, playing back and forth; no label tag (the map title already names the class), opens on the third class, faster play</p>
+
+`start` (1-based) picks the frame shown on load, for when the first one isn't the most telling; autoplay then runs on from there. `interval` sets the play speed in milliseconds per frame (default `1000`; lower is faster).
+
+Tick labels are the frame labels as written, and any that would overlap a neighbour are hidden (first and last always show). Keep them short, like axis labels: `10k–100k` rather than `10,000–100,000 km²`, with the unit once on the last tick.
+
+```text
+{{</* variable name="Catchment area" width=60 autoplay=true tag=false start=3 interval=600 caption="..." credit="..." */>}}
+<100      | https://.../ana-gauged-catchments-south-america-0-100-km2-en.jpg
+100–1k    | https://.../ana-gauged-catchments-south-america-100-1000-km2-en.jpg
+...
+>1M km²   | https://.../ana-gauged-catchments-south-america-1000000-plus-km2-en.jpg
+{{</* /variable */>}}
+```
+
+{{< variable name="Catchment area" width=60 autoplay=true tag=false start=3 interval=600 caption="Catchments of the ANA gauging stations in South America, by drainage area." credit="Iporã Possantti, data: ANA" >}}
+<100      | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-0-100-km2-en.jpg
+100–1k    | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-100-1000-km2-en.jpg
+1k–10k    | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-1000-10000-km2-en.jpg
+10k–100k  | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-10000-100000-km2-en.jpg
+100k–1M   | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-100000-1000000-km2-en.jpg
+>1M km²   | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-1000000-plus-km2-en.jpg
+{{< /variable >}}
+
+<p class="sg-subheading">Tall images — width and caption variants</p>
+
+Portrait maps at full width are taller than most screens, so the image and the track can't be seen together. Same frames, three layouts; none autoplay.
+
+```text
+{{</* variable width=60 width_caption=100 */>}}
+```
+
+{{< variable name="Catchment area" tag=false width=60 width_caption=100 caption="width=60 width_caption=100 — figure at 60%, left-aligned; caption spans the full text column." credit="Iporã Possantti, data: ANA" >}}
+<100      | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-0-100-km2-en.jpg
+100–1k    | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-100-1000-km2-en.jpg
+1k–10k    | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-1000-10000-km2-en.jpg
+10k–100k  | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-10000-100000-km2-en.jpg
+100k–1M   | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-100000-1000000-km2-en.jpg
+>1M km²   | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-1000000-plus-km2-en.jpg
+{{< /variable >}}
+
+```text
+{{</* variable width=60 align="center" width_caption=100 */>}}
+```
+
+{{< variable name="Catchment area" tag=false width=60 align="center" width_caption=100 caption="width=60 align=\"center\" width_caption=100 — figure centred at 60%; caption spans the full text column." credit="Iporã Possantti, data: ANA" >}}
+<100      | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-0-100-km2-en.jpg
+100–1k    | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-100-1000-km2-en.jpg
+1k–10k    | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-1000-10000-km2-en.jpg
+10k–100k  | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-10000-100000-km2-en.jpg
+100k–1M   | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-100000-1000000-km2-en.jpg
+>1M km²   | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-1000000-plus-km2-en.jpg
+{{< /variable >}}
+
+```text
+{{</* variable */>}}
+```
+
+{{< variable name="Catchment area" tag=false caption="Default width (100%) — the largest map, but the track sits below the fold on most laptop screens." credit="Iporã Possantti, data: ANA" >}}
+<100      | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-0-100-km2-en.jpg
+100–1k    | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-100-1000-km2-en.jpg
+1k–10k    | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-1000-10000-km2-en.jpg
+10k–100k  | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-10000-100000-km2-en.jpg
+100k–1M   | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-100000-1000000-km2-en.jpg
+>1M km²   | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-1000000-plus-km2-en.jpg
+{{< /variable >}}
+
+
 ## Equations
 
 Math is rendered by [KaTeX](https://katex.org/) 0.16.9, loaded from a CDN by

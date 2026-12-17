@@ -167,3 +167,13 @@
 
 - id: "svc_setting_intl_note"
   translation: "multiple currencies accepted"
+
+## FRAME SLIDERS (timeseries, variable) ##
+- id: "frameslider.play"
+  translation: "Play"
+
+- id: "timeseries.date"
+  translation: "Date"
+
+- id: "variable.value"
+  translation: "Value"
