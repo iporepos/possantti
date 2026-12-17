@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Msp on Iporã Possantti, PhD</title>
+    <link>http://localhost:1313/pt-br/tags/msp/</link>
+    <description>Recent content in Msp on Iporã Possantti, PhD</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>pt-br</language>
+    <lastBuildDate>Mon, 20 Apr 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/pt-br/tags/msp/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Planejamento espacial marinho no sul do Brasil</title>
+      <link>http://localhost:1313/pt-br/projects/pem/</link>
+      <pubDate>Mon, 20 Apr 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/pt-br/projects/pem/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     Como dividir o espaço do mar entre usos que competem entre si?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      O PEM Sul é o projeto-piloto nacional de planejamento espacial marinho no Brasil, cobrindo a região marinha sul nos estados do Paraná, Santa Catarina e Rio Grande do Sul. O trabalho desenvolve um Índice de Desempenho composto (IDUSE-Mar) que avalia cada parte do oceano pela sua distância a um ideal de alto benefício econômico, baixo risco aos habitats e baixo conflito entre usuários, para apoiar a gestão sustentável e multissetorial do oceano.
+    &lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>

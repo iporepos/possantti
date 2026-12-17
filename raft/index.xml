@@ -1,0 +1,1114 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Home on Iporã Possantti, PhD</title>
+    <link>http://localhost:1313/</link>
+    <description>Recent content in Home on Iporã Possantti, PhD</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-gb</language><atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Scientific hydrological concepts, illustrated</title>
+      <link>http://localhost:1313/projects/hydrology-textbook/</link>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/projects/hydrology-textbook/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     How do you create a single visual language for more than 500 figures in a hydrology textbook?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      Technical illustration work for a comprehensive hydrology textbook authored by Günter Blöschl, Murugesu Sivapalan, and Peter Troch, to be published by Wiley. The book spans 15 chapters and requires more than 500 figures, ranging from 2D schematics to 3D rendered landscapes, all produced with an entirely open-source toolchain: Inkscape, Blender, QGIS, and Python.
+    &lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Water conservation across the Cerrado biome</title>
+      <link>http://localhost:1313/projects/apcac/</link>
+      <pubDate>Fri, 01 May 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/projects/apcac/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     Where should action focus to conserve water in the Cerrado?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      A multi-scale hydrological assessment of the Cerrado biome identifying priority areas for water conservation, from hillslope infiltration dynamics to regional aquifer recharge, and translating the findings into a territorial planning framework to guide public policy.
+    &lt;/p&gt;
+  
+
+
+
+&lt;/header&gt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+&lt;figure class=&#34;post-figure&#34; style=&#34;margin-left: auto; margin-right: auto;&#34;&gt;
+  &lt;img src=&#34;https://photos.possantti.net/cerrado/luiz-flamarion.jpg&#34; alt=&#34;Aerial view of the Cerrado: palm groves and grassland on the plain, with isolated hills on the horizon.&#34; style=&#34;display: block; width: 100%; height: auto; margin-left: 0; margin-right: auto;&#34;&gt;
+
+  &lt;figcaption class=&#34;post-caption&#34; style=&#34;width: 100%; margin-left: 0; margin-right: auto; text-align: left;&#34;&gt;
+
+    
+      &lt;span class=&#34;caption&#34;&gt;Riparian wetland in the foreground with elevated plateaus rising in the background: the same landscape mosaic that defines where infiltration happens and where it doesn&amp;#39;t.&lt;/span&gt;
+    
+
+    
+      &lt;span class=&#34;separator&#34;&gt; — &lt;/span&gt;
+    
+
+    &lt;span class=&#34;credit&#34;&gt;©&amp;nbsp;Luiz Flamarion&lt;/span&gt;
+
+  &lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;context&#34;&gt;Context&lt;/h2&gt;
+&lt;p&gt;The Cerrado is the most biodiverse savanna on Earth and the headwater of three of South America&amp;rsquo;s largest river systems: São Francisco, Paraná, and Araguaia. Its hydrology is governed by a sharp seasonal regime: a concentrated wet season followed by a long dry period in which &lt;strong&gt;rivers depend almost entirely on groundwater discharge&lt;/strong&gt; to keep flowing. That mechanism hinges on how much rainfall actually infiltrates into the soil rather than running off, which makes &lt;strong&gt;land use the control valve of the system&lt;/strong&gt;.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Marine spatial planning in southern Brazil</title>
+      <link>http://localhost:1313/projects/pem/</link>
+      <pubDate>Mon, 20 Apr 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/projects/pem/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     How should ocean space be shared among competing uses?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      PEM Sul is the national pilot for marine spatial planning in Brazil, covering the southern marine region across Paraná, Santa Catarina, and Rio Grande do Sul. The work develops a composite Performance Index (IDUSE-Mar) that scores each part of the ocean by its distance from an ideal of high economic benefit, low habitat risk, and low conflict between users, to support sustainable, multi-sector ocean management.
+    &lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Water quality collapse in the Guaíba system</title>
+      <link>http://localhost:1313/projects/climasano/</link>
+      <pubDate>Sat, 06 Dec 2025 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/projects/climasano/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     What happens to a city&amp;#39;s water supply during an extraordinary flood?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      A FAPERGS-funded research project (internally named CLIMASANO), led by the sanitation research group at IPH/UFRGS, investigating how the unprecedented 2024 compound flood degraded raw water quality in the Guaíba system, Porto Alegre&amp;#39;s primary drinking-water source serving 1.3 million people. I joined the project as a postdoc researcher on a one-year scholarship, working as data curator: building and maintaining the project&amp;#39;s spatial database and organizing water quality records from seven monitoring campaigns into a queryable GeoPackage.
+    &lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>The era of communication</title>
+      <link>http://localhost:1313/blog/the-era-of-communication/</link>
+      <pubDate>Tue, 02 Sep 2025 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/blog/the-era-of-communication/</guid>
+      
+      <description>&lt;h2 id=&#34;the-global-risk&#34;&gt;The global risk&lt;/h2&gt;
+&lt;p&gt;Once upon a time, information was a rare resource. Newspapers, TV anchors, and a few specialists told us what was happening. Manipulated? Often. But at the very least, it was &lt;em&gt;curated&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;Then came smartphones, social media, and the algorithmic machine of chaos. Suddenly, everyone became a broadcaster—from your uncle in the family WhatsApp group to &lt;a href=&#34;https://www.youtube.com/watch?v=LJ6EYKRoUGM&#34;&gt;youtubers who just discovered the word “hydrology”&lt;/a&gt; or the &lt;a href=&#34;https://www.instagram.com/p/DLHwU43OUeL/&#34;&gt;councilwoman who believes she understands something about hydraulics&lt;/a&gt;.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>How to argue about the Guaíba</title>
+      <link>http://localhost:1313/blog/how-to-argue-about-guaiba/</link>
+      <pubDate>Wed, 28 May 2025 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/blog/how-to-argue-about-guaiba/</guid>
+      
+      <description>&lt;p&gt;In the &lt;a href=&#34;http://localhost:1313/blog/how-to-not-argue-about-guaiba/&#34;&gt;previous post&lt;/a&gt; I evaluated how not to argue about the Guaíba, in the context of the discussion on whether this water body is a river or a lake. Following up, I will now move forward with the basic principles of a rational discussion on the subject, and why I understand the Guaíba to be a &lt;em&gt;lake&lt;/em&gt;.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Read also: &lt;a href=&#34;http://localhost:1313/blog/how-to-not-argue-about-guaiba/&#34;&gt;How not to argue about the Guaíba&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&#34;deductions-gaúchos-and-controversies&#34;&gt;Deductions, Gaúchos and controversies&lt;/h2&gt;
+&lt;p&gt;The argumentative fallacies listed in the previous post are wrong because they violate the &lt;a href=&#34;https://en.wikipedia.org/wiki/Deductive_reasoning&#34;&gt;logic of deductive inference&lt;/a&gt;.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>How not to argue about the Guaíba</title>
+      <link>http://localhost:1313/blog/how-to-not-argue-about-guaiba/</link>
+      <pubDate>Sun, 25 May 2025 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/blog/how-to-not-argue-about-guaiba/</guid>
+      
+      <description>&lt;p&gt;Rio Grande do Sul is a place with a tradition of fierce polemics and divisions. This reflects the very low communication capacity of its people and should be no point of pride. These controversies have expanded even into scientific and technical aspects, such as the discussion over whether the Guaíba is a river or a lake.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;In this case, I hold the opinion that it is a lake.&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;But before bringing more consistent points regarding this, I find it necessary to prepare the ground by reviewing how not to argue about the Guaíba.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Zenith</title>
+      <link>http://localhost:1313/blog/zenith/</link>
+      <pubDate>Tue, 20 May 2025 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/blog/zenith/</guid>
+      
+      <description>&lt;h2 id=&#34;id-rather-hunt-mammoths&#34;&gt;I&amp;rsquo;d rather hunt mammoths&lt;/h2&gt;
+&lt;p&gt;If a genie in a lamp offered me a single wish, I would seriously consider transporting myself to the Neolithic. To practice hunting and gathering. To live in communion with a small tribe. Building temples for the gods in the spring, hunting mammoths in the summer, migrating to the forests in the winter.&lt;/p&gt;
+&lt;p&gt;In that era, the chance of dying torn apart by a saber-toothed tiger would be much higher. But at least it would be a life with a deeply human plot. And the fatal agony would last only a few minutes.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>The physiology of nature</title>
+      <link>http://localhost:1313/blog/the-physiology-of-nature/</link>
+      <pubDate>Fri, 16 May 2025 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/blog/the-physiology-of-nature/</guid>
+      
+      <description>&lt;h2 id=&#34;hydrological-endoscopy&#34;&gt;Hydrological endoscopy&lt;/h2&gt;
+&lt;p&gt;In the last few days, I had to visit an otolaryngologist due to a persistent and mysterious sinusitis.&lt;/p&gt;
+&lt;p&gt;During the consultation, the doctor surprised me by inserting a small tube through my nose and instructed me to look at a screen. At that moment, I clearly saw the inside of my own pharynx — a sharp image of the ongoing infection, reddened and inflamed.&lt;/p&gt;
+&lt;p&gt;It was uncomfortable, revealing, and led me to take an antibiotic.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Socio-environmental diagnostic of the Rio Pardo valley</title>
+      <link>http://localhost:1313/projects/cisvale-dsa/</link>
+      <pubDate>Thu, 01 May 2025 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/projects/cisvale-dsa/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     Which homes in 17 municipalities lie in the path of floods and landslides?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      Geospatial analyses for the Diagnóstico Socioambiental (DSA) of the 17 municipalities in the Vale do Rio Pardo consortium (CISVALE), carried out for UNISC. Alongside climate, topography, and land use, the core work mapped flood susceptibility from HAND at three drainage scales and landslide susceptibility with SHALSTAB, extended downstream to cover debris flows, both calibrated against the May 2024 disaster. Crossing these maps with IBGE&amp;#39;s address register (CNEFE) placed every occupied household in a vulnerability class, municipality by municipality.
+    &lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>I think some water&#39;s coming down</title>
+      <link>http://localhost:1313/blog/some-water-is-coming-down/</link>
+      <pubDate>Mon, 28 Apr 2025 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/blog/some-water-is-coming-down/</guid>
+      
+      <description>&lt;h2 id=&#34;cinematic-reality&#34;&gt;Cinematic reality&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;I think some water&amp;rsquo;s coming down, eh&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;That is what I wrote on 29 April 2024, a year ago, in a WhatsApp group of professors and students from the Institute of Hydraulic Research (IPH). The group had been created in September 2023, in the context of the heavy floods that inundated cities in the Taquari River Valley.&lt;/p&gt;
+&lt;p&gt;This group became active again in November 2023, when other rains caused new floods, this time hitting Porto Alegre and the metropolitan region. On that occasion, I helped create material for the press, which was released to illustrate what &lt;em&gt;would happen&lt;/em&gt; if a flood like the one in 1941 &lt;em&gt;were to occur&lt;/em&gt; again, without the dyke protection system. It was featured in G1 and Correio do Povo.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>The magic of water</title>
+      <link>http://localhost:1313/blog/the-magic-of-water/</link>
+      <pubDate>Fri, 11 Apr 2025 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/blog/the-magic-of-water/</guid>
+      
+      <description>&lt;h2 id=&#34;the-wizard&#34;&gt;The Wizard&lt;/h2&gt;
+&lt;p&gt;Studying Hydrology (and hydrological models) during my PhD had a much greater impact on my firmest perceptions of reality than I ever imagined.&lt;/p&gt;
+&lt;p&gt;The main culprit for this wasn&amp;rsquo;t my colleagues or local professors at the IPH, but the articles and books of a certain British hydrologist, &lt;a href=&#34;https://en.wikipedia.org/wiki/Keith_Beven&#34;&gt;Keith Beven&lt;/a&gt;. This fellow, besides looking like a wizard of the Merlin or Gandalf variety, manages to make Hydrology a far more interesting (and mysterious) science than I had ever even considered.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Resetting</title>
+      <link>http://localhost:1313/blog/resettings/</link>
+      <pubDate>Thu, 10 Apr 2025 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/blog/resettings/</guid>
+      
+      <description>&lt;h2 id=&#34;the-ipoverse&#34;&gt;The ipoverse&lt;/h2&gt;
+&lt;p&gt;Since 2007, I have been creating a fair number of blogs. None of them remained active for very long—perhaps three years at most.&lt;/p&gt;
+&lt;p&gt;In the beginning, some of the blogs I made were heavily focused on politics. Others were geared towards philosophies of life.&lt;/p&gt;
+&lt;p&gt;Others were thematic, such as one I wrote about Porto Alegre (which is still online &lt;a href=&#34;https://portoalegredecima.wordpress.com/&#34;&gt;here&lt;/a&gt;). In that one, every post was related to a Google Earth image.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Inventory of emergency reservoirs for Encruzilhada do Sul</title>
+      <link>http://localhost:1313/projects/psaz-encruzilhada/</link>
+      <pubDate>Fri, 21 Feb 2025 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/projects/psaz-encruzilhada/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     When drought dries up a city&amp;#39;s water source, which reservoirs can supply it first?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      Inventory and ranking of private farm reservoirs (açudes) around CORSAN&amp;#39;s water intake in Encruzilhada do Sul, as the proof of concept for a proposed programme in which Rio Grande do Sul&amp;#39;s water utility would pay reservoir owners to keep water available during droughts. I mapped 214 reservoirs within about 10 km of the intake, delineated their drainage areas, and scored each one on storage capacity, potential yield, distance to the intake, and siltation and contamination risk. A Priority Index ranks them for field visits, and a one-page register per reservoir carries each one through the programme&amp;#39;s phases.
+    &lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Mapping the 2024 Rio Grande do Sul floods as they happened</title>
+      <link>http://localhost:1313/projects/floods-2024/</link>
+      <pubDate>Fri, 31 May 2024 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/projects/floods-2024/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     What does a hydrologist do when a flood hits his own city?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      Volunteer response by researchers from IPH/UFRGS and partners during the April-May 2024 floods in southern Brazil. We mapped flood scenarios for Porto Alegre before the water arrived, then mapped the observed flood from Sentinel-2 imagery, estimated the affected population with the 2022 Census and the national address registry within ten days, and kept a database of shelters and their needs. The flood map passed 14 million views by the end of 2024, and the open Zenodo database has passed 37,000 downloads.
+    &lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Environmental planning for Gramado&#39;s new urban hub</title>
+      <link>http://localhost:1313/projects/gramado-expansion/</link>
+      <pubDate>Tue, 30 Apr 2024 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/projects/gramado-expansion/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     How can urban expansion be reconciled with the conservation of a natural park?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      Environmental assessment for Gramado&amp;#39;s planned northern urban expansion, the Nova Centralidade (PUR), a 916 ha plateau next to the Parque dos Pinheiros. Two pieces of work stood out. First, a buffer zone for the park drawn from drainage basins rather than a fixed distance, revised with the municipal technical team into a 1,795 ha zone that links the park&amp;#39;s lake to the Rio Caí valley. Second, a comparison between today&amp;#39;s land use and a conventional scenario of maximum legal occupation, which loses about 244 ha of Equivalent Biodiversity Area and 317 mm/yr of infiltration and so sets the baseline any no-net-loss design would have to offset.
+    &lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Payment for ecosystem services in the headwaters of Venâncio Aires</title>
+      <link>http://localhost:1313/projects/pes-venancio-aires/</link>
+      <pubDate>Mon, 22 Apr 2024 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/projects/pes-venancio-aires/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     What role does each farm play in a city&amp;#39;s water supply?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      Mapping and hydrological modelling for CORSAN&amp;#39;s first payment for ecosystem services (PES) programme in Rio Grande do Sul, a voluntary pilot with UNISC in the Arroio Grande, a small headwater of the stream that supplies Venâncio Aires. I built the hydro-environmental diagnosis of the basin and of every rural property in it, sampling saturation, recharge, soil loss, and habitat quality farm by farm, and produced the farm-scale layouts of protection areas that each participating farmer reviewed before signing a contract.
+    &lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Natural capital assessment for Canela&#39;s master plan</title>
+      <link>http://localhost:1313/projects/canela-master-plan/</link>
+      <pubDate>Wed, 27 Mar 2024 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/projects/canela-master-plan/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     How can a municipality&amp;#39;s natural capital be measured to guide its master plan?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      Ecosystem services and natural capital assessment for the revision of Canela&amp;#39;s Plano Diretor (urban master plan). The core deliverable was a habitat quality map using InVEST and the Equivalent Biodiversity Area (EBA) metric, providing the scientific basis for a no-net-loss compensation mechanism within the municipality. The work also covered vegetation indices, hydrological indicators, water balance modeling, soil loss estimation, geological and hydrological risk mapping, and stream carrying capacity analysis.
+    &lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>A stormwater fee for São Leopoldo</title>
+      <link>http://localhost:1313/projects/sao-leopoldo-stormwater/</link>
+      <pubDate>Fri, 31 Mar 2023 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/projects/sao-leopoldo-stormwater/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     How can each urban lot&amp;#39;s role in a city&amp;#39;s drainage be estimated?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      Financial sustainability analysis of São Leopoldo&amp;#39;s urban drainage master plan (PDDrU), whose 71 actions run from 2023 to 2036. We designed a stormwater fee charged on the city&amp;#39;s 51,631 urban lots: an equal basic share, a flood protection share, and a progressive share that grows with lot area and with a Hydrological Externality Index built from building footprints, topographic saturation, and vegetation cover, weighted by hydrological modelling. Low-income lots are exempt from the variable shares. Cash-flow simulations of four fee scenarios showed how many actions each one can fund over the plan&amp;#39;s horizon.
+    &lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>A comprehensive strategy for modeling watershed restoration priority areas under epistemic uncertainty: A case study in the Atlantic Forest, Brazil</title>
+      <link>http://localhost:1313/publications/headless/possantti_2023_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/possantti_2023_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>A modelling framework for nature-based solutions expansion planning considering the benefits to downstream urban water users</title>
+      <link>http://localhost:1313/publications/headless/possantti_2022_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/possantti_2022_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>A report on the experience of risk communication by volunteer researchers during the 2024 climate disaster in Rio Grande do Sul, Brazil</title>
+      <link>http://localhost:1313/publications/headless/possantti_2026_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/possantti_2026_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>A synthesis on fundamental principles and problems in the use of hydrological models for planning watershed conservation</title>
+      <link>http://localhost:1313/education/headless/possantti_2024_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/education/headless/possantti_2024_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>About</title>
+      <link>http://localhost:1313/about/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/about/</guid>
+      
+      <description>&lt;h2 id=&#34;motivations&#34;&gt;Motivations&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Nature&lt;/strong&gt; has always been a great source of inspiration for me. Natural environments attract me both through scientific curiosity and through personal and sublime experience. I see their elements not only as objects of study, but as systems with structure, rhythm, and beauty.&lt;/p&gt;
+&lt;p&gt;During my academic training in southern Brazil, I got involved in contexts where natural processes and human decisions intersected, such as wastewater treatment, urban development, watershed conservation, and, more recently, extreme flood events. These experiences revealed how scientific understanding can influence public debate and guide environmental planning decisions.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>An integrated hydro-finance approach towards sustainable urban stormwater and flood control management</title>
+      <link>http://localhost:1313/publications/headless/marques_2024_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/marques_2024_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>CHIRPS</title>
+      <link>http://localhost:1313/collections/datasets/chirps/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/collections/datasets/chirps/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Equivalent biodiversity area: A novel metric for No Net Loss success in Brazil’s changing biomes</title>
+      <link>http://localhost:1313/publications/headless/fontoura_2024_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/fontoura_2024_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Evaluating the effectiveness of a stormwater wetland project in improving water quality and regulating streamflow in the Arroio do Salso - Porto Alegre/RS</title>
+      <link>http://localhost:1313/education/headless/possantti_2016_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/education/headless/possantti_2016_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>How water quality under extreme floods compromises ecosystem services, sanitation and One Health</title>
+      <link>http://localhost:1313/publications/headless/albornoz_2026_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/albornoz_2026_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Integrating water charges policies and watershed plans for improved investment and financial sustainability in water resources management</title>
+      <link>http://localhost:1313/publications/headless/marques_2024_b/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/marques_2024_b/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Nature-based solutions for urban water systems: conceptualization and modelling at the planning level [Portuguese]</title>
+      <link>http://localhost:1313/publications/headless/possantti_2019_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/possantti_2019_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>On four fundamental principles to guide the use of hydrological models in mapping priority areas for watershed revitalization programmes [Portuguese]</title>
+      <link>http://localhost:1313/publications/headless/possantti_2023_b/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/possantti_2023_b/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>On how HAND can be applied to determine hydrological hazard exposure curves in Rio Grande do Sul [Portuguese]</title>
+      <link>http://localhost:1313/publications/headless/possantti_2025_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/possantti_2025_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Planning the expansion of nature-based solutions for water considering the relationship between cost and benefit</title>
+      <link>http://localhost:1313/education/headless/possantti_2020_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/education/headless/possantti_2020_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Services</title>
+      <link>http://localhost:1313/services/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/services/</guid>
+      
+      <description>&lt;style&gt;
+ 
+
+ 
+.svc-page {
+  --svc-surface: rgb(247, 247, 251);
+  --svc-surface-domain: var(--svc-surface);
+  --svc-surface-card: var(--svc-surface);
+  --svc-surface-workflow: var(--svc-surface);
+
+  --svc-border: #e0e0e0;    
+  --svc-divider: #e0e0e0;   
+
+   
+  --svc-wf-tag-fg: var(--accent);
+  --svc-wf-tag-bg: #e3edf1;
+
+   
+
+   
+  --svc-bullet-leading: 1.15;
+  --svc-bullet-gap: 0;
+}
+
+html.dark .svc-page {
+  --svc-surface: rgb(10, 10, 12);
+  --svc-border: rgba(255, 255, 255, 0.14);
+  --svc-divider: rgba(255, 255, 255, 0.10);
+  --svc-wf-tag-bg: rgba(119, 168, 253, 0.12);  
+}
+
+.svc-page {
+  max-width: calc(890px - (30px * 2));
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 30px;
+  padding-left: 30px;
+  font-family: &#39;Source Sans 3&#39;, sans-serif;
+}
+
+.svc-hero-desc,
+.svc-domain-desc,
+.svc-tagline,
+.svc-wf-desc,
+.svc-cta-desc,
+.svc-bullets li {
+  font-family: &#39;Source Serif 4&#39;, serif;
+}
+
+
+.svc-hero {
+  padding: 3rem 0 2.5rem;
+  border-bottom: 1px solid var(--svc-border);
+  margin-bottom: 0;
+}
+.svc-eyebrow {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin-bottom: 1rem;
+}
+.svc-hero-title { margin-bottom: 1.2rem; line-height: 1.2; }
+@media (max-width: 680px) {
+  .svc-hero-title { line-height: 1.15; }
+}
+.svc-hero-desc {
+  max-width: 560px;
+  margin-bottom: 2rem;
+}
+.svc-pills { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.svc-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.svc-pill::before {
+  content: &#39;&#39;;
+  display: inline-block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+.svc-label {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 3rem 0 1rem;
+}
+
+ 
+.svc-domain  { background: var(--svc-surface-domain); }
+.svc-card    { background: var(--svc-surface-card); }
+.svc-workflow,
+.svc-setting { background: var(--svc-surface-workflow); }
+
+ 
+.svc-domains {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--svc-divider);  
+  border: 1px solid var(--svc-border);
+  border-radius: 0;
+  overflow: hidden;
+}
+.svc-domain { padding: 1.4rem 1.2rem; }
+.svc-domain-title {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.svc-domain-desc { font-size: var(--fs-sm); line-height: 1.55; margin: 0; }
+
+ 
+.svc-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--svc-divider);  
+  border: 1px solid var(--svc-border);
+  border-radius: 0;
+  overflow: hidden;
+}
+.svc-card {
+  padding: 1.8rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.svc-card-header { display: flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; }
+.svc-card-name { font-weight: 600; }
+.svc-tagline { font-size: var(--fs-sm); font-style: italic; margin: 0; }
+.svc-divider { height: 1px; background: var(--svc-divider); }
+.svc-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--svc-bullet-gap); }
+.svc-bullets li {
+  font-size: var(--fs-sm);
+   
+  padding: 0 0 0 1rem;
+  position: relative;
+  line-height: var(--svc-bullet-leading);
+}
+.svc-bullets li::before {
+  content: &#39;—&#39;;
+  position: absolute;
+  left: 0;
+  opacity: 0.4;
+  font-size: var(--fs-xs);
+  top: 0;
+   
+  line-height: calc(var(--fs-sm) * var(--svc-bullet-leading));
+}
+
+ 
+.svc-workflow {
+  border: 1px solid var(--svc-border);
+  border-radius: 0;
+  padding: 1.8rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.svc-wf-item { padding: 0 1.2rem; border-right: 1px solid var(--svc-border); }
+.svc-wf-item:first-child { padding-left: 0; }
+.svc-wf-item:last-child { border-right: none; }
+.svc-wf-type {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--svc-wf-tag-fg);
+  border: 1px solid var(--svc-wf-tag-fg);
+  border-radius: 0;
+  padding: 1px 5px;
+  background: var(--svc-wf-tag-bg);
+  margin-bottom: 0.5rem;
+}
+.svc-wf-name { display: block; font-weight: 600; font-size: var(--fs-base); margin-bottom: 0.3rem; }
+.svc-wf-desc { font-size: var(--fs-sm); line-height: 1.5; margin: 0; }
+
+ 
+.svc-setting {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 1.4rem;
+  border: 1px solid var(--svc-border);
+  border-top: none;
+  border-radius: 0;
+  flex-wrap: wrap;
+}
+.svc-setting-item { display: flex; align-items: center; gap: 0.4rem; font-size: var(--fs-sm); }
+.svc-setting-item strong { font-weight: 600; }
+.svc-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.4; flex-shrink: 0; }
+
+ 
+.svc-cta {
+  border-top: 1px solid var(--svc-border);
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+}
+.svc-cta-desc { font-size: var(--fs-sm); max-width: 360px; margin-top: 0.4rem; }
+.svc-cta-actions { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; margin-top: 1.2rem; }
+ 
+.svc-page .svc-cta-email {
+  --cta-bg: #3f6b82;  
+  --cta-fg: #fff;
+  border: none;
+  border-radius: 0;
+  padding: 0.55rem 1.2rem;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  line-height: 1.4;
+  display: inline-block;
+  background-color: var(--cta-bg);
+  color: var(--cta-fg);
+  transition: opacity 0.15s;
+  text-decoration: none;
+}
+.svc-page .svc-cta-email:hover { color: var(--cta-fg); text-decoration: none; opacity: 0.85; }
+html.dark .svc-page .svc-cta-email {
+  --cta-bg: #eaeaea;
+  --cta-fg: #131418;
+}
+
+ 
+.svc-legal {
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--svc-border);
+  border-radius: 0;
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.svc-legal-item { font-size: var(--fs-xs); line-height: 1.55; }
+.svc-legal-item strong {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+}
+
+ 
+@media (max-width: 768px) {
+  .svc-page {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
+@media (max-width: 680px) {
+  .svc-domains  { grid-template-columns: 1fr; }
+  .svc-cards    { grid-template-columns: 1fr; }
+  .svc-workflow { grid-template-columns: 1fr; gap: 1.2rem; padding: 1.2rem; border-radius: 0; }
+  .svc-wf-item  { border-right: none; border-bottom: 1px solid var(--svc-border); padding: 0 0 1.2rem; }
+  .svc-wf-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .svc-cta-actions { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-cta-email { transition: none; }
+}
+&lt;/style&gt;
+
+
+&lt;div class=&#34;svc-hero&#34;&gt;
+  &lt;span class=&#34;svc-eyebrow&#34;&gt;Research &amp;amp; Consultancy&lt;/span&gt;
+  &lt;h1 class=&#34;svc-hero-title&#34;&gt;Hydrology &amp;amp; Environmental Planning, driven by data.&lt;/h1&gt;
+  &lt;p class=&#34;svc-hero-desc&#34;&gt;I operate as an independent technical unit — delivering well-scoped, documented solutions for environmental problems. Minimal coordination overhead, predictable workflow.
+&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Simulation of LID technologies in urban lots for surface runoff control [Portuguese]</title>
+      <link>http://localhost:1313/publications/headless/tejadas_2019_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/tejadas_2019_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Style Guide</title>
+      <link>http://localhost:1313/styleguide/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/styleguide/</guid>
+      
+      <description>&lt;p&gt;Internal reference for this site&amp;rsquo;s custom shortcodes and partials, plus short how-tos for the built-in features that are easiest to get wrong (equations, video embeds, code blocks) — not linked from the main navigation, listed only in the footer. Documents parameters and defaults, with live rendered examples so behaviour is visible, not just described. English only.&lt;/p&gt;
+&lt;h2 id=&#34;img&#34;&gt;img&lt;/h2&gt;
+&lt;p&gt;Figure with image, caption, and credit. &lt;code&gt;layouts/shortcodes/img.html&lt;/code&gt; → &lt;code&gt;layouts/partials/img.html&lt;/code&gt;.&lt;/p&gt;
+&lt;p class=&#34;sg-subheading&#34;&gt;Parameters&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Param&lt;/th&gt;
+          &lt;th&gt;Default&lt;/th&gt;
+          &lt;th&gt;Description&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;src&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;—&lt;/td&gt;
+          &lt;td&gt;Image URL (absolute or site-relative). Required unless &lt;code&gt;key&lt;/code&gt; is set.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;key&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;—&lt;/td&gt;
+          &lt;td&gt;Lookup into &lt;code&gt;data/images.yaml&lt;/code&gt; — supplies &lt;code&gt;src&lt;/code&gt;/&lt;code&gt;alt&lt;/code&gt;/&lt;code&gt;caption&lt;/code&gt;/&lt;code&gt;credit&lt;/code&gt;/&lt;code&gt;width&lt;/code&gt; as fallbacks. Required unless &lt;code&gt;src&lt;/code&gt; is set.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;caption&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Caption text.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;credit&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt; → italic &amp;ldquo;Undefined&amp;rdquo;&lt;/td&gt;
+          &lt;td&gt;Credit text. Any existing &lt;code&gt;(c)&lt;/code&gt;/&lt;code&gt;©&lt;/code&gt; is stripped; output is always prefixed with a single &lt;code&gt;©&lt;/code&gt;.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;alt&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Alt text.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;width&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;70%&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Image width, as a % of the text column. Bare numbers are treated as percent (&lt;code&gt;width=80&lt;/code&gt; == &lt;code&gt;&amp;quot;80%&amp;quot;&lt;/code&gt;).&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;align&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;left&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Horizontal position of the image+caption block: &lt;code&gt;left&lt;/code&gt; | &lt;code&gt;center&lt;/code&gt; | &lt;code&gt;right&lt;/code&gt;.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;width_caption&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;mirrors &lt;code&gt;width&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Caption box width, same % rules as &lt;code&gt;width&lt;/code&gt;. Pass &lt;code&gt;width_caption=100&lt;/code&gt; for the full text column regardless of image width.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;align_caption&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;code&gt;left&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;Caption text-align: &lt;code&gt;left&lt;/code&gt; (ragged-right) | &lt;code&gt;center&lt;/code&gt; | &lt;code&gt;right&lt;/code&gt;.&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p class=&#34;sg-subheading&#34;&gt;Default&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Technological Hazard Vulnerability: A GIS-Based Approach for Supporting Environmental Zoning</title>
+      <link>http://localhost:1313/publications/headless/possantti_2021_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/possantti_2021_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>The economic value of hydrometeorological information in the planning of large-scale hydropower system operations</title>
+      <link>http://localhost:1313/publications/headless/dalcin_2025_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/dalcin_2025_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>The exceptional hydrological disaster of April-May 2024 in southern Brazil</title>
+      <link>http://localhost:1313/publications/headless/collischonn_2025_a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/publications/headless/collischonn_2025_a/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+  </channel>
+</rss>

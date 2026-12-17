@@ -56,6 +56,26 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
 
   let current = Math.max(0, Math.min(n - 1, parseInt(fig.dataset.fsStart, 10) || 0));
 
+  // Frame readiness: a frame counts as ready once it is downloaded and
+  // decoded, so swapping to it can't flash a blank or half-drawn image.
+  // A frame that fails to load also counts as ready, so play never stalls.
+  const ready = frames.map(() => false);
+  const warm = (j) => {
+    const f = frames[j];
+    if (f.dataset.fsWarm) return;
+    f.dataset.fsWarm = '1';
+    f.loading = 'eager';
+    const done = () => { ready[j] = true; };
+    f.decode().then(done, done);
+  };
+  const warmAll = () => frames.forEach((_, j) => warm(j));
+
+  // Start fetching every frame shortly before the figure scrolls into view,
+  // so the first pass of play already has its frames.
+  new IntersectionObserver(([entry], obs) => {
+    if (entry.isIntersecting) { warmAll(); obs.disconnect(); }
+  }, { rootMargin: '400px 0px' }).observe(fig);
+
   const show = (i) => {
     current = (i + n) % n;
     frames.forEach((f, j) => f.classList.toggle('is-active', j === current));
@@ -65,17 +85,20 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
     track.setAttribute('aria-valuenow', current + 1);
     track.setAttribute('aria-valuetext', labels[current]);
     // Warm the next frame so playback doesn't flash an unloaded image.
-    const next = frames[(current + 1) % n];
-    if (next.loading === 'lazy') next.loading = 'eager';
+    warm((current + 1) % n);
   };
 
   // Next frame while playing. "restart" wraps from the last frame to the
   // first (time series); "bounce" reverses at either end (variable sliders).
   const bounce = fig.dataset.fsLoop === 'bounce';
   let dir = 1;
+  // A frame still loading holds the current one for another tick instead of
+  // swapping to a blank image (the first-pass glitch on a fresh page load).
   const advance = () => {
     if (bounce && (current + dir < 0 || current + dir > n - 1)) dir = -dir;
-    show(current + dir);
+    const next = (current + dir + n) % n;
+    if (!ready[next]) { warm(next); return; }
+    show(next);
   };
 
   // Play: loops through the frames; any manual interaction stops it, and a
@@ -90,7 +113,7 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
   };
   const start = (fromStart = true) => {
     if (timer) return;
-    frames.forEach(f => { f.loading = 'eager'; });
+    warmAll();
     if (fromStart && !bounce && current === n - 1) show(0);
     timer = setInterval(advance, parseInt(fig.dataset.fsInterval, 10) || 1000);
     if (playBtn) playBtn.setAttribute('aria-pressed', 'true');

@@ -1,0 +1,900 @@
+.project-motivation {
+    font-size: var(--fs-lg);
+    line-height: 1.33; /* ~20% tighter than the site's base 1.665 line-height */
+}
+
+.project-footer-rule {
+    margin: 5.4rem 0 3.6rem;
+}
+
+.project-footer {
+    margin-top: 20px;
+    margin-bottom: 0px;
+    line-height: 1.5;
+    border: 0.5px solid var(--color-border-tertiary, #e0e0e0);
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.project-footer-sep {
+    color: var(--color-text-tertiary, #aaa) !important;
+    font-weight: 400 !important;
+}
+
+.project-footer-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.project-footer-table tr {
+    border-bottom: 0.5px solid var(--color-border-tertiary, #e0e0e0);
+}
+
+.project-footer-table tr:last-child {
+    border-bottom: none;
+}
+
+.project-footer-label {
+    padding: 8px 16px;
+    font-size: var(--fs-xs);
+    width: 120px;
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+.project-footer-value {
+    padding: 8px 16px;
+    font-size: var(--fs-xs);
+
+}
+
+.project-footer-team .project-footer-value,
+.project-footer-team .project-footer-label {
+    font-size: var(--fs-xs);
+    opacity: 0.75;
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.gallery-nav.prev { left: 0; }
+.gallery-nav.next { right: 0; }
+
+
+.carousel-wrapper {
+    /* Wide width, shared with the navbar and the projects/blog grids:
+       1200px, or the window minus a 30px margin each side. (100vw includes a
+       desktop scrollbar, so on mid-size windows this runs ~8px wider each
+       side than the grids; at full width they match exactly.) */
+    width: min(1200px, calc(100vw - 60px));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%); /* The 'magic' to center an absolute/relative width element */
+    overflow: hidden;
+    margin-top: 0px;
+    margin-bottom: 2rem;
+}
+
+.carousel {
+    display: flex;
+    gap: 3mm; /* fixed, even spacing between items */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding-left: 0; /* or remove entirely — it causes misalignment inside a fixed-width wrapper */
+    padding-right: 0;
+    padding-bottom: 8mm; /* same as the lateral gap, so the scrollbar never sits flush against the cards */
+}
+
+/* Every item's total height is identical: fixed image height + two fixed
+   gaps + fixed title height + fixed caption height — none of it content-
+   driven, so items never drift out of rhythm regardless of text length. */
+
+.carousel-item {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /* the image's natural width dictates the item's width; title/caption stretch to match it */
+    gap: 0.0rem; /* hardcoded: title -> caption */
+    scroll-snap-align: start;
+    text-align: center;
+    box-sizing: border-box; /* so the border below doesn't push items wider than their declared width */
+    border: 1px solid var(--color-border-tertiary, #e0e0e0);
+    border-radius: 0;
+    background-color: rgb(247, 247, 251);
+    padding: 2mm;
+}
+
+html.dark .carousel-item {
+    background-color: rgb(10, 10, 12); /* darker than the page's dark background (#1a1a1a), near-black */
+    border-color: transparent;
+}
+
+.carousel-item a {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0; /* image -> title spacing is the title's own margin */
+}
+
+.carousel-item img {
+    width: auto;
+    height: 250px; /* fixed height; aspect ratio preserved, so width follows naturally and sets the item's width */
+    display: block;
+    border-radius: 0px;
+}
+
+.carousel-title {
+    width: 0; /* don't let this text contribute to .carousel-item's own (max-content) width... */
+    min-width: 100%; /* ...then stretch to match it once the image has set it */
+    /* Room for exactly 2 lines, with the title centred in it, and the same
+       margin above (image) and below (caption): a 1-line title sits midway
+       between image and caption, a 2-line one fills the box, and every card
+       keeps the same rhythm. */
+    height: 2.6em;
+    line-height: 1.3;
+    margin: 0.25rem 0; /* 0.5rem, then -30% twice */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.carousel-caption {
+    width: 0;
+    min-width: 100%;
+    height: 2.6rem; /* hardcoded: 3 lines at line-height 1.2, reserved even when a project has no caption */
+    overflow: hidden;
+    text-align: center;
+}
+
+.carousel-caption p {
+    margin: 0;
+    line-height: 1.2;
+    text-decoration: none !important;
+}
+
+@keyframes scrollHint {
+    0% { transform: translateX(0); }
+    15% { transform: translateX(-20px); }
+    30% { transform: translateX(0); }
+}
+
+.carousel {
+    animation: scrollHint 1.5s ease-out;
+}
+
+@media (max-width: 768px) {
+  .carousel-wrapper {
+    width: 100%;
+    left: auto;
+    transform: none;
+    overflow: visible;
+  }
+
+  .carousel {
+    flex-direction: column;
+    align-items: center; /* centers items now that they're narrower than the row */
+    overflow-x: visible;
+    scroll-snap-type: none;
+    animation: none;
+    gap: 1rem; /* vertical gap between stacked items */
+  }
+
+  .carousel-item {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    scroll-snap-align: none;
+  }
+
+  .carousel-item img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* On mobile, text wraps to more lines than the desktop fixed heights
+     allow for, so let title/caption grow with their content instead
+     of clipping it. */
+  .carousel-title,
+  .carousel-caption {
+    height: auto;
+    min-height: 0;
+  }
+
+  .carousel-wrapper .gallery-nav {
+    display: none;
+  }
+}
+
+.carousel-wrapper {
+    position: relative; /* Essential for the absolute arrow to stay inside */
+}
+
+/* Hide the arrow once the user scrolls slightly */
+.carousel-scrolled .scroll-hint-arrow {
+    opacity: 0;
+}
+
+/* ytvideo shortcode — YouTube embed in an img-style figure.
+   The box carries the width and the aspect ratio (as a padding-bottom
+   percentage set inline by the partial, from its `ratio` param); the iframe
+   just fills it. */
+.ytvideo-box {
+  position: relative;
+  height: 0;            /* height comes entirely from padding-bottom */
+  overflow: hidden;
+  border-radius: 0;   /* matches .baf-stage */
+}
+
+.ytvideo-box iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Before/after comparison slider */
+.before-after {
+  margin: 2rem auto;
+}
+
+.baf-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  cursor: ew-resize;
+  touch-action: none;
+  aspect-ratio: 3 / 2; /* fallback until JS measures the ruler image and overrides this */
+}
+
+.baf-stage img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.baf-after {
+  z-index: 1;
+}
+
+.baf-before {
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--baf-pos, 50%)) 0 0);
+}
+
+.baf-stage.baf-vertical .baf-before {
+  clip-path: inset(0 0 calc(100% - var(--baf-pos, 50%)) 0);
+}
+
+.baf-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--baf-pos, 50%);
+  width: 3px;
+  background: rgba(255, 255, 255, 0.9);
+  z-index: 3;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.baf-stage.baf-vertical .baf-handle {
+  top: var(--baf-pos, 50%);
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: 3px;
+  transform: translateY(-50%);
+}
+
+.baf-handle::after {
+  content: "\2194";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  text-align: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #333;
+  font-size: var(--fs-base);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.baf-stage.baf-vertical .baf-handle::after {
+  content: "\2195";
+}
+
+.baf-stage.baf-vertical {
+  cursor: ns-resize;
+}
+
+.baf-tag {
+  position: absolute;
+  top: 10px;
+  padding: 2px 10px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.baf-tag-before { left: 10px; }
+.baf-tag-after { right: 10px; }
+
+.baf-stage.baf-vertical .baf-tag {
+  left: 10px;
+  right: auto;
+}
+
+.baf-stage.baf-vertical .baf-tag-before { top: 10px; bottom: auto; }
+.baf-stage.baf-vertical .baf-tag-after { top: auto; bottom: 10px; }
+
+html.dark .baf-handle::after {
+  background: #1b1d25;
+  color: #eaeaea;
+}
+
+/* Frame slider (`timeseries`, `variable`). The first frame sits in flow and sizes the stage (all
+   frames are the same size); the rest stack on top of it, and only the active
+   one is visible. */
+.frameslider {
+  margin: 2rem auto;
+}
+
+.fs-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.fs-frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  visibility: hidden;
+  user-select: none;
+}
+
+.fs-frame + .fs-frame {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fs-frame.is-active {
+  visibility: visible;
+}
+
+.fs-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 10px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.fs-controls {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.fs-play {
+  flex: none;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Play triangle, drawn with borders so it doesn't depend on a font glyph. */
+.fs-play::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 52%;
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent var(--accent);
+  transform: translate(-50%, -50%);
+}
+
+/* Pause: two bars. */
+.fs-play[aria-pressed="true"]::before {
+  left: 50%;
+  width: 3px;
+  height: 12px;
+  border: 0;
+  background: var(--accent);
+  box-shadow: 6px 0 0 var(--accent);
+  transform: translate(-150%, -50%);
+}
+
+.fs-track {
+  flex: 1;
+  padding: 0 10px 28px;   /* side room for the end thumbs; bottom for labels */
+  cursor: grab;
+  touch-action: none;
+}
+
+.frameslider[data-fs-labels="none"] .fs-track {
+  padding-bottom: 16px;   /* no labels: just clear the grip */
+}
+
+.fs-track.is-dragging {
+  cursor: grabbing;
+}
+
+.fs-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.fs-rail {
+  position: relative;
+  height: 2px;
+  margin-top: 14px;       /* centres the rail on the 30px play button */
+  background: currentColor;
+  opacity: 0.85;
+}
+
+.fs-tick {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 10px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.fs-tick-label {
+  position: absolute;
+  top: 20px;              /* clears the grip, which hangs 13px below the rail */
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+
+.fs-tick-label.is-hidden { visibility: hidden; }
+
+.fs-tick.is-active .fs-tick-label {
+  opacity: 1;
+  color: var(--accent);
+}
+
+/* Grip: upright light tab with accent outline and a 2×3 accent dot texture.
+   The dots are one radial gradient tiled on a 6px grid over a 12×18 content
+   box (border + padding keep them off the edges), so there are exactly
+   2 columns × 3 rows. */
+.fs-thumb {
+  --fs-grip-fill: #fff;
+  position: absolute;
+  top: 50%;
+  box-sizing: border-box;
+  width: 16px;
+  height: 26px;
+  padding: 3px 1px;
+  border: 1px solid var(--accent);
+  background:
+    radial-gradient(circle, var(--accent) 1.2px, transparent 1.7px)
+    content-box 0 0 / 6px 6px,
+    var(--fs-grip-fill);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Dark mode: dark tab, the accent (light blue there) carries the dots. */
+html.dark .fs-thumb { --fs-grip-fill: #131418; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .fs-thumb { --fs-grip-fill: #131418; }
+}
+
+/* Mobile: `img`, `before_after`, `timeseries`, `variable` and `ytvideo` always span the full text
+   column. The `width` / `width_caption` / `align` params are a desktop-only
+   affordance, so the inline styles the partials emit are overridden here
+   (!important is required to beat an inline style). */
+@media (max-width: 768px) {
+  .post-figure > img,
+  .post-figure > figcaption.post-caption,
+  .post-figure > .ytvideo-box,
+  figure.before-after,
+  figure.before-after > figcaption.post-caption,
+  figure.frameslider,
+  figure.frameslider > figcaption.post-caption {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+.edu-header {
+  line-height: 1.5;   /* tighter lines (default is ~1.5–1.6) */
+  margin-bottom: 1.5rem; /* more space below */
+}
+
+.about-hero-inner {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.about-photo img {
+  width: 150px;
+  height: 200px;
+  object-fit: cover;
+}
+
+.about-content {
+  margin: 0 auto; /* post width: fills the 660px .wrapper like project pages and posts */
+}
+
+.about-hero {
+  margin: 0 auto;
+  margin-top: 50px;
+  text-align: left;
+}
+
+.about-cta {
+  margin-top: 1rem;
+  font-size: var(--fs-base);
+  opacity: 0.8;
+}
+
+.post-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #ddd;
+  font-size: var(--fs-sm);
+}
+
+.post-footer a {
+  margin-right: 0.8rem;
+  text-decoration: none;
+  color: #555;
+}
+
+.post-footer a:hover {
+  text-decoration: underline;
+}
+
+.author-avatar {
+  width: 1.6em;   /* matches text line height */
+  height: 1.6em;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post-meta {
+   margin-top: 20px;
+   margin-bottom: 25px;
+}
+
+.post-meta a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.post-meta a:hover {
+  color: #000;
+}
+
+.meta-text {
+  line-height: 1.2;
+}
+
+.author-intro {
+  text-align: left;
+  margin-top: 50px;
+    /* keeps it visually aligned with centered content */
+}
+
+.figure {
+  margin: 1.5rem 0;
+}
+
+.figcaption {
+  font-size: var(--fs-sm);
+  text-align: center;
+  margin-top: 0.5rem;
+  font-style: normal !important;
+}
+
+.copy-code-button {
+  background: rgba(0,0,0,0.2);
+  border: none;
+  color: white;
+  padding: 0.3rem;
+  border-radius: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.copy-code-button:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+.copy-code-button svg {
+  display: block;
+}
+
+/* Space above "Recent projects": the same whether the logo wall or the
+   carousel sits above it (vertical margins collapse to the larger one). */
+.home-section {
+  margin-top: 4rem;
+}
+
+.home-section + .home-section {
+  margin-top: 50px !important;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* or 4 if you want */
+  gap: 1rem;
+  max-width: 1200px;   /* constrain width */
+  margin: 0 auto;      /* center horizontally */
+  padding: 1rem 0;     /* no side padding: card edges sit on the 1200px line */
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 40 / 25;   /* forces 4:3 box */
+  object-fit: cover;     /* crops image */
+  object-position: center; /* center crop */
+  display: block;
+}
+
+.gallery-meta {
+  position: static;       /* remove overlay */
+  background: none;       /* remove dark layer */
+  color: inherit;         /* normal text color */
+  padding: 0 0 0.5rem;
+}
+
+.gallery-meta h3 {
+  margin-bottom: 0;
+  line-height: 1.1;
+  font-size: var(--fs-md);
+}
+
+.gallery-meta small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-base);
+}
+
+.post-caption {
+  font-style: normal !important;
+  font-size: var(--fs-sm);
+  line-height: 1.45 !important; /* up from 1.08 (peer feedback: too tight); still tighter than base 1.665, so captions read as a block */
+}
+
+/* Force caption to NOT be italic (override theme) */
+.wrapper.post .post-featured figcaption.post-caption {
+  font-style: normal !important;
+  font-size: var(--fs-sm);
+  color: #666;
+  margin-top: 0.4rem;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.wrapper.post {
+  padding-top: 0.0rem; /* reduce from theme default, adjust as needed */
+}
+
+.wrapper.post .page-content {
+  margin-top: 0.1rem; /* optional: reduces spacing between header and content */
+}
+/* Credit styling */
+.wrapper.post .post-featured figcaption.post-caption .credit {
+  color: #888;
+}
+
+.credit {
+  color: #888;
+}
+
+/* Separator spacing */
+.wrapper.post .post-featured figcaption.post-caption .separator {
+  margin: 0 0.2rem;
+}
+
+.wrapper.blog {
+    max-width: 1400px;   /* your custom width */
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20px
+  }
+
+/* Make the container centered and constrain width */
+.blog-container {
+  max-width: 1200px;   /* wide width, shared with the navbar and the home carousel */
+  margin: 0 auto;
+  padding: 1rem 0;     /* no side padding: card edges sit on the 1200px line */
+}
+
+/* Mobile: the gallery grid on the blog/projects list pages drops its own
+   horizontal padding, so its edge is the .wrapper's 20px side padding --
+   exactly the landing page's gap. Must stay AFTER the .blog-container and
+   .gallery base rules above: a media query adds no specificity, so a base
+   rule declared later in the file would win over it (which is the bug this
+   had -- the override used to sit higher up and never applied). */
+@media (max-width: 768px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+  .blog-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Optional: intro spacing */
+.blog-intro {
+  text-align: center; /* center text above gallery */
+  max-width: 660px;   /* post width (.wrapper), not the wide grid width */
+  margin: 0 auto;
+}
+
+.blog-intro h2 {
+  margin-bottom: 0.5rem;
+
+}
+
+.blog-intro p {
+  font-size: var(--fs-base);
+  line-height: 1.6;
+}
+
+.pagination {
+  text-align: center;
+  margin: 2rem 0;
+  font-size: var(--fs-sm);
+}
+
+.pagination a {
+  margin: 0 0.3rem;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.pagination a:hover {
+  text-decoration: underline;
+}
+
+.pagination .current {
+  margin: 0 0.3rem;
+  font-weight: bold;
+}
+
+.blog-filters a {
+  display: inline-block;
+  margin: 0 0.5rem;
+  padding: 0.3rem 0.6rem;
+  background: var(--color-bg-alt, #eee); /* fallback to #eee if variable not defined */
+  border-radius: 0;
+  text-decoration: none;
+  color: var(--color-text, #333);
+  transition: background 0.2s, color 0.2s;
+}
+
+.blog-filters a:hover {
+  background: var(--color-bg-hover, #ddd);
+}
+
+.category-toc-wrapper {
+  text-align: left;
+  margin: 2rem 0;
+}
+
+/* Code block margins at mobile width.
+
+   The theme sets `pre { margin: 0 calc(51% - 51vw) }` at <= 768px (_code.scss),
+   which does two unwanted things at once. The negative horizontal margins
+   full-bleed the block to the screen edges, so code ignored the side gutter
+   that text, images and everything else inside `.wrapper` respect (20px). And
+   because it is a margin SHORTHAND it also zeroed the margin-top/bottom: 10px
+   the theme gives every block element (_base.scss), so consecutive code blocks
+   ran flush into each other.
+
+   Replace both axes: 10px vertical to match desktop, and no horizontal offset
+   so the block aligns to the content column like any other element. Note the
+   bleed only ever applied to plain blocks anyway -- a `linenos` block's inner
+   cells are pinned by `.highlight table pre { margin: 0 }` at a higher
+   specificity, so those were already inside the column. This makes the two
+   kinds of code block agree. */
+@media (max-width: 768px) {
+  pre {
+    margin: 10px 0;
+  }
+}
+
+/* `linenos` blocks: give them the same box as plain ones.
+
+   A plain highlighted block is `.highlight > pre.chroma`, so the single `pre`
+   IS the visual box and the theme's `pre` rule works: background, 0.3rem
+   corners, and overflow-x: auto for long lines, all on one element.
+
+   A `linenos` block is `.highlight > div.chroma > table.lntable`, with a `pre`
+   inside each of the two cells. The box is now the wrapper -- that is the
+   element `.chroma` paints the background on -- while the theme's `pre` rule
+   lands on the two inner cells instead, where each property misses:
+
+     - border-radius draws rounded corners *inside* the box, invisible against
+       the identical background, while the box itself stays square;
+     - overflow-x: auto can never trigger, because a table cell is sized to its
+       own content, so a long line widened the table and pushed it past the
+       page edge rather than scrolling within the block;
+     - margin is pinned to 0 by the theme's own `.highlight table pre`, which
+       is why nothing carried the vertical gap between blocks.
+
+   So move all three to the wrapper and flatten the inner corners. `div.chroma`
+   as a child selector only ever matches table mode, so plain blocks keep using
+   their `pre` and are untouched. */
+.highlight > div.chroma {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-radius: 0;
+  overflow-x: auto; /* scrolls the table inside the block, and clips the corners */
+}
+
+.highlight table pre {
+  border-radius: 0; /* no rounded box drawn inside the rounded box */
+}

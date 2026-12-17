@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  
+  <sitemap>
+    <loc>http://localhost:1313/en-gb/sitemap.xml</loc>
+    
+      <lastmod>2026-12-17T11:00:03-03:00</lastmod>
+    
+  </sitemap>
+  
+  <sitemap>
+    <loc>http://localhost:1313/pt-br/sitemap.xml</loc>
+    
+      <lastmod>2026-12-08T16:04:16-03:00</lastmod>
+    
+  </sitemap>
+  
+</sitemapindex>

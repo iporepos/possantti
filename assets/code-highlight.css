@@ -4,6 +4,9 @@
   Light (default): hugo gen chromastyles --style=catppuccin-latte
   Dark:            hugo gen chromastyles --style=catppuccin-frappe
   Regenerate with those commands if the color set ever needs to change.
+  Light surface changed from latte #eff1f5 (pale blue) to #e8e5de, a slightly
+  darker shade of the warm page background $page-bg-light #f2f0ec (line
+  highlight #bcc0cc -> #d8d4ca to match). Re-apply after regenerating.
 */
 
 /* Punctuation (.p: commas, parens, colons, brackets) and Name (.n: plain
@@ -17,15 +20,15 @@
    8.1:1 dark); soften punctuation to latte overlay2 #7c7f93 / frappe
    overlay2 #949cbb if it should recede from the identifiers. */
 /* Light (default) */
-/* Background */ .bg { color:#4c4f69;background-color:#eff1f5 }
-/* PreWrapper */ .chroma { color:#4c4f69;background-color:#eff1f5 }
+/* Background */ .bg { color:#4c4f69;background-color:#e8e5de }
+/* PreWrapper */ .chroma { color:#4c4f69;background-color:#e8e5de }
 /* Error */ .chroma .err { color:#d20f39 }
 /* Punctuation */ .chroma .p { color:#4c4f69 }
 /* Name */ .chroma .n { color:#4c4f69 }
 /* LineLink */ .chroma .lnlinks { outline:none;text-decoration:none;color:inherit }
 /* LineTableTD */ .chroma .lntd { vertical-align:top;padding:0;margin:0;border:0 }
 /* LineTable */ .chroma .lntable { border-spacing:0;padding:0;margin:0;border:0 }
-/* LineHighlight */ .chroma .hl { background-color:#bcc0cc }
+/* LineHighlight */ .chroma .hl { background-color:#d8d4ca }
 /* LineNumbersTable */ .chroma .lnt { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#8c8fa1 }
 /* LineNumbers */ .chroma .ln { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#8c8fa1 }
 /* Line */ .chroma .line { display:flex }
@@ -261,7 +264,7 @@
    text, i.e. dark on dark in light mode. Give those blocks the same surface
    as the highlighted ones so an untagged fence is merely unhighlighted,
    not unreadable. */
-pre:not(.chroma) { color:#4c4f69;background-color:#eff1f5 }
+pre:not(.chroma) { color:#4c4f69;background-color:#e8e5de }
 @media (prefers-color-scheme: dark) {
   html:not(.light) pre:not(.chroma) { color:#c6d0f5;background-color:#303446 }
 }

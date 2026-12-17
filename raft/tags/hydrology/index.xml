@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Hydrology on Iporã Possantti, PhD</title>
+    <link>http://localhost:1313/tags/hydrology/</link>
+    <description>Recent content in Hydrology on Iporã Possantti, PhD</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-gb</language>
+    <lastBuildDate>Thu, 01 Oct 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/tags/hydrology/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Scientific hydrological concepts, illustrated</title>
+      <link>http://localhost:1313/projects/hydrology-textbook/</link>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/projects/hydrology-textbook/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     How do you create a single visual language for more than 500 figures in a hydrology textbook?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      Technical illustration work for a comprehensive hydrology textbook authored by Günter Blöschl, Murugesu Sivapalan, and Peter Troch, to be published by Wiley. The book spans 15 chapters and requires more than 500 figures, ranging from 2D schematics to 3D rendered landscapes, all produced with an entirely open-source toolchain: Inkscape, Blender, QGIS, and Python.
+    &lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>I think some water&#39;s coming down</title>
+      <link>http://localhost:1313/blog/some-water-is-coming-down/</link>
+      <pubDate>Mon, 28 Apr 2025 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/blog/some-water-is-coming-down/</guid>
+      
+      <description>&lt;h2 id=&#34;cinematic-reality&#34;&gt;Cinematic reality&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;I think some water&amp;rsquo;s coming down, eh&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;That is what I wrote on 29 April 2024, a year ago, in a WhatsApp group of professors and students from the Institute of Hydraulic Research (IPH). The group had been created in September 2023, in the context of the heavy floods that inundated cities in the Taquari River Valley.&lt;/p&gt;
+&lt;p&gt;This group became active again in November 2023, when other rains caused new floods, this time hitting Porto Alegre and the metropolitan region. On that occasion, I helped create material for the press, which was released to illustrate what &lt;em&gt;would happen&lt;/em&gt; if a flood like the one in 1941 &lt;em&gt;were to occur&lt;/em&gt; again, without the dyke protection system. It was featured in G1 and Correio do Povo.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>The magic of water</title>
+      <link>http://localhost:1313/blog/the-magic-of-water/</link>
+      <pubDate>Fri, 11 Apr 2025 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/blog/the-magic-of-water/</guid>
+      
+      <description>&lt;h2 id=&#34;the-wizard&#34;&gt;The Wizard&lt;/h2&gt;
+&lt;p&gt;Studying Hydrology (and hydrological models) during my PhD had a much greater impact on my firmest perceptions of reality than I ever imagined.&lt;/p&gt;
+&lt;p&gt;The main culprit for this wasn&amp;rsquo;t my colleagues or local professors at the IPH, but the articles and books of a certain British hydrologist, &lt;a href=&#34;https://en.wikipedia.org/wiki/Keith_Beven&#34;&gt;Keith Beven&lt;/a&gt;. This fellow, besides looking like a wizard of the Merlin or Gandalf variety, manages to make Hydrology a far more interesting (and mysterious) science than I had ever even considered.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Environmental planning for Gramado&#39;s new urban hub</title>
+      <link>http://localhost:1313/projects/gramado-expansion/</link>
+      <pubDate>Tue, 30 Apr 2024 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/projects/gramado-expansion/</guid>
+      
+      <description>&lt;header class=&#34;project-header&#34;&gt;
+
+  
+  
+    &lt;strong class=&#34;project-motivation&#34;&gt;
+     How can urban expansion be reconciled with the conservation of a natural park?
+    &lt;/strong&gt;
+  
+
+
+  
+  
+    &lt;p class=&#34;project-abstract&#34;&gt;
+      Environmental assessment for Gramado&amp;#39;s planned northern urban expansion, the Nova Centralidade (PUR), a 916 ha plateau next to the Parque dos Pinheiros. Two pieces of work stood out. First, a buffer zone for the park drawn from drainage basins rather than a fixed distance, revised with the municipal technical team into a 1,795 ha zone that links the park&amp;#39;s lake to the Rio Caí valley. Second, a comparison between today&amp;#39;s land use and a conventional scenario of maximum legal occupation, which loses about 244 ha of Equivalent Biodiversity Area and 317 mm/yr of infiltration and so sets the baseline any no-net-loss design would have to offset.
+    &lt;/p&gt;</description>
+      
+    </item>
+    
+  </channel>
+</rss>
