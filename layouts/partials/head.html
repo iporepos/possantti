@@ -25,7 +25,6 @@
     {{- $code_syntax_highlight_css := resources.Get "code-highlight.css" | minify | fingerprint }}
     <link href="{{ $code_syntax_highlight_css.RelPermalink }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ partial "static-url.html" "css/custom.css" }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide/dist/css/glide.core.min.css">
 
     {{/* Favicons: all generated from the logo into assets/icons/, which overrides
          the theme's book icons. Fingerprinted URLs, so a new icon gets a new URL
