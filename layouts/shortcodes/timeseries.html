@@ -1,0 +1,128 @@
+{{/*
+  timeseries — interactive chart of one record (streamflow, stage, rainfall) from a JSON
+  file of [date, value] pairs, drawn with ECharts. Hover readout; optional zoom with
+  presets; optional inverted rain panel on top; Lin | Log switch and CSV download
+  (visible window only) under the chart. Colours follow the site theme, dark mode
+  included. Shared code: layouts/partials/chart-assets.html (loaded in the head by custom-head.html; also used by `ensemble`)
+  and layouts/partials/chart-figure.html. Full docs + live examples: /styleguide/.
+
+    {{< timeseries src="flow.json" rain="rain.json" ytitle="Streamflow" units="m³/s" zoom=true presets="all,1y,90d" caption="..." credit="..." >}}
+
+  Params — chart:
+    src          Page-bundle file or URL, [[date, value], ...]. Required.
+    rain         Same format; adds an inverted rainfall panel on top.
+    ytitle, units  Y-axis title, shown as "ytitle (units)".
+    zoom         Slider + wheel/pinch zoom on every panel — true | false. Default: false.
+    presets      With zoom: comma list of all | <n>d | <n>m | <n>y, counted back from the last date.
+    scale        Starting Y axis — linear | log (streamflow only). Default: linear.
+    scaleswitch  Show the Lin | Log switch — true | false. Default: true.
+    download     Show the CSV download — true | false. Default: true.
+    logmin       Bottom of the Y axis in log scale (e.g. 0.1). Default: the power of ten
+                 under the smallest positive value, so zero flows don't break the axis.
+    color        Line colour, plain hex or rgb. Default: the site accent (--chart-line).
+    fill         Area opacity under the line. Default: 0.12.
+    height       Chart height. Default: 380px.
+    name         CSV file name. Default: series.
+
+  Params — shared with `img` (same behaviour/defaults as that shortcode):
+    caption, credit, width (default "100%"), align, width_caption, align_caption.
+*/}}
+{{ $id   := printf "ts-%d" .Ordinal }}
+{{ $zoom := eq (printf "%v" (.Get "zoom")) "true" }}
+{{ $dl   := ne (printf "%v" (.Get "download")) "false" }}
+{{ $sw   := ne (printf "%v" (.Get "scaleswitch")) "false" }}
+{{ $log  := eq (printf "%v" (.Get "scale")) "log" }}
+{{ $src  := .Get "src" }}{{ with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end }}
+{{ $rain := .Get "rain" }}{{ with $rain }}{{ with $.Page.Resources.Get . }}{{ $rain = .RelPermalink }}{{ end }}{{ end }}
+{{ $ytitle := .Get "ytitle" | default "" }}{{ with .Get "units" }}{{ $ytitle = printf "%s (%s)" $ytitle . }}{{ end }}
+
+{{ partial "chart-figure.html" (dict "part" "open" "ctx" .) }}
+<div id="{{ $id }}" role="img" aria-label="{{ .Get "caption" | default $ytitle | plainify }}" style="width:100%;height:{{ .Get "height" | default "380px" }}"></div>
+<script>
+(async () => {
+  const get = async u => (await fetch(u)).json();
+  const d = await get("{{ $src }}");
+  const r = {{ with $rain }}await get("{{ . }}"){{ else }}null{{ end }};
+  const color = "{{ .Get "color" }}";
+  let log = {{ $log }};
+  const el = document.getElementById("{{ $id }}"), logmin = tsLogMin({{ .Get "logmin" | default 0 | float }}, d);
+  let ctl = null;
+
+  // the whole option from the current palette and width, so theme flips, the scale switch and
+  // crossing the narrow (phone) breakpoint can rebuild it
+  const build = () => {
+    const narrow = tsNarrow(el), p = tsPal(), { left, right, panel, axis, ylabel, yname, text, tip, zoom } = tsLook(p, narrow);
+    ctl?.row.classList.toggle("narrow", narrow);
+
+    // base: hydrograph + hover tooltip
+    const opt = {
+      textStyle: text,
+      tooltip: { trigger: "axis", ...tip },
+      grid:  [{ left, right, top: 20, bottom: {{ if $zoom }}62{{ else }}36{{ end }}, ...panel }],
+      xAxis: [{ type: "time", gridIndex: 0, ...axis }],
+      yAxis: [{ type: log ? "log" : "value", gridIndex: 0, name: "{{ $ytitle }}", ...yname, ...axis, axisLabel: ylabel,
+                ...(log && { min: logmin }) }],
+      series: [{ type: "line", data: d, showSymbol: false, sampling: "lttb", color: color || p.line,
+                 areaStyle: { opacity: {{ .Get "fill" | default 0.12 | float }} } }]
+    };
+
+    // + rain panel on top, inverted axis (always linear)
+    if (r) {
+      opt.grid[0].top = "40%";
+      opt.grid.push({ left, right, top: 20, height: "25%", ...panel });
+      opt.xAxis.push({ type: "time", gridIndex: 1, ...axis, axisLabel: { show: false } });
+      opt.yAxis.push({ type: "value", gridIndex: 1, inverse: true, name: tsT.rain, ...yname, ...axis, axisLabel: ylabel });
+      opt.series.push({ type: "bar", xAxisIndex: 1, yAxisIndex: 1, data: r, color: p.rain, large: true, barMaxWidth: 6 });
+      opt.axisPointer = { link: [{ xAxisIndex: "all" }] };
+    }
+
+    {{ if $zoom }}
+    // + zoom handles, bound to every x axis (the slider preview draws series 0, the hydrograph)
+    const ax = opt.xAxis.map((_, i) => i);
+    opt.dataZoom = [{ type: "slider", xAxisIndex: ax, bottom: 6, ...zoom }, { type: "inside", xAxisIndex: ax }];
+    {{ end }}
+    return opt;
+  };
+
+  // control corner: the switch changes only the streamflow axis (rain stays linear)
+  ctl = tsControls("{{ $id }}", { download: {{ $dl }}, scale: {{ $sw }}, log });
+
+  await tsReady;
+  const c = echarts.init(el, null, { locale: tsLocale });
+  c.setOption(build());
+  tsFit(c, el, () => tsReplace(c, build()));
+  tsOnTheme(() => tsReplace(c, build()));
+
+  ctl.onScale = v => { log = v; tsReplace(c, build()); };
+  const t = row => +new Date(row[0]), first = t(d[0]), last = t(d.at(-1));
+
+  {{ with and $zoom (.Get "presets") }}
+  // + presets in the lower left: "all" or <n><d|m|y>, counted back from the last date
+  const unit = { d: 864e5, m: 30.44 * 864e5, y: 365.25 * 864e5 };
+  for (const k of "{{ . }}".split(",").map(s => s.trim())) {
+    const m = k.match(/^(\d+)([dmy])$/), b = document.createElement("button");
+    b.textContent = m ? `${m[1]} ${tsT.unit[m[2]]}` : tsT.all;
+    b.onclick = () => {
+      c.dispatchAction({ type: "dataZoom", endValue: last,
+                         startValue: m ? Math.max(first, last - m[1] * unit[m[2]]) : first });
+      ctl.left.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    };
+    ctl.left.append(b);
+  }
+  const clear = () => ctl.left.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+  c.getZr().on("mousedown", clear);
+  c.getZr().on("mousewheel", clear);
+  {{ end }}
+
+  // download: the visible window only (the slider keeps it as start/end percent)
+  ctl.download = () => {
+    const z = c.getOption().dataZoom?.[0];
+    const lo = z ? first + (last - first) * z.start / 100 : first, hi = z ? first + (last - first) * z.end / 100 : last;
+    const rain = r ? new Map(r.map(([tt, v]) => [+new Date(tt), v])) : null;
+    const rows = d.filter(x => t(x) >= lo && t(x) <= hi)
+                  .map(x => rain ? [tsDate(t(x)), x[1], rain.get(t(x))] : [tsDate(t(x)), x[1]]);
+    tsCSV("{{ .Get "name" | default "series" }}", rain ? ["date", "value", "rain"] : ["date", "value"], rows);
+  };
+})();
+</script>
+{{ partial "chart-figure.html" (dict "part" "close" "ctx" .) }}

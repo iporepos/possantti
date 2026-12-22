@@ -1,2 +1,4 @@
 <!-- layouts/partials/custom-head.html -->
 {{ partial "og-image.html" . }}
+{{/* ECharts + shared helpers for the `timeseries` / `ensemble` chart shortcodes, only where used. */}}
+{{ if or (.HasShortcode "timeseries") (.HasShortcode "ensemble") }}{{ partial "chart-assets.html" . }}{{ end }}

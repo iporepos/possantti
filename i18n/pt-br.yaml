@@ -176,3 +176,49 @@
 
 - id: "variable.value"
   translation: "Valor"
+
+## CHARTS (timeseries, ensemble) ##
+- id: "chart.lin"
+  translation: "Lin"
+
+- id: "chart.log"
+  translation: "Log"
+
+- id: "chart.all"
+  translation: "Tudo"
+
+- id: "chart.reset"
+  translation: "Restaurar"
+
+- id: "chart.highlight"
+  translation: "Destaque"
+
+- id: "chart.median"
+  translation: "Mediana"
+
+- id: "chart.rain"
+  translation: "Chuva (mm)"
+
+- id: "chart.download"
+  translation: "Baixar CSV"
+
+- id: "chart.unit_d"
+  translation: "d"
+
+- id: "chart.unit_m"
+  translation: "m"
+
+- id: "chart.unit_y"
+  translation: "a"
+
+- id: "chart.months"
+  translation: "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro"
+
+- id: "chart.months_abbr"
+  translation: "jan,fev,mar,abr,mai,jun,jul,ago,set,out,nov,dez"
+
+- id: "chart.weekdays"
+  translation: "domingo,segunda,terça,quarta,quinta,sexta,sábado"
+
+- id: "chart.weekdays_abbr"
+  translation: "dom,seg,ter,qua,qui,sex,sáb"

@@ -1,0 +1,158 @@
+{{/*
+  ensemble — many records on one chart, compared: every series in grey, one highlighted
+  in colour. Hover a line to light it up and read its nearest value; click to make it the
+  highlight (Reset brings back the default). No zoom: the message is the full picture.
+  Lin | Log switch and CSV download (wide table) under the chart. Colours follow the site
+  theme, dark mode included. Shared code: layouts/partials/chart-assets.html (loaded in the head by custom-head.html; also used by
+  `timeseries`) and layouts/partials/chart-figure.html. Full docs + examples: /styleguide/.
+
+    {{< ensemble src="rivers.json" highlight="Station 17" caption="..." credit="..." >}}
+    {{< ensemble src="flow.json" fold=year smooth=7 median=true ytitle="7-day mean streamflow" units="m³/s" >}}
+
+  Params — chart:
+    src          Named series { "meta": { "ytitle", "units" }, "series": { name: [[date, value], ...] } },
+                 or a plain [[date, value], ...] array with fold=year. Required.
+    fold         year: cut one record into calendar years on a common year (29 Feb dropped).
+    smooth       Trailing mean over this many points, applied before folding. Default: 1.
+    highlight    Series drawn in colour. Default: the last one (with fold=year, the latest year).
+    median       Dashed point-by-point median of the complete series, without the default
+                 highlight — true | false. Default: false.
+    ytitle, units  Y-axis title, "ytitle (units)"; the call wins over meta.
+    scale, scaleswitch, download, logmin  As `timeseries`.
+    color        Highlight colour, plain hex or rgb. Default: the site accent (--chart-line).
+    height       Chart height. Default: 440px.
+    name         CSV file name. Default: ensemble.
+
+  Params — shared with `img` (same behaviour/defaults as that shortcode):
+    caption, credit, width (default "100%"), align, width_caption, align_caption.
+*/}}
+{{ $id     := printf "ens-%d" .Ordinal }}
+{{ $fold   := eq (printf "%v" (.Get "fold")) "year" }}
+{{ $median := eq (printf "%v" (.Get "median")) "true" }}
+{{ $dl     := ne (printf "%v" (.Get "download")) "false" }}
+{{ $sw     := ne (printf "%v" (.Get "scaleswitch")) "false" }}
+{{ $log    := eq (printf "%v" (.Get "scale")) "log" }}
+{{ $src    := .Get "src" }}{{ with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end }}
+{{ $ytitle := .Get "ytitle" | default "" }}{{ with .Get "units" }}{{ $ytitle = printf "%s (%s)" $ytitle . }}{{ end }}
+
+{{ partial "chart-figure.html" (dict "part" "open" "ctx" .) }}
+<div id="{{ $id }}" role="img" aria-label="{{ .Get "caption" | default $ytitle | plainify }}" style="width:100%;height:{{ .Get "height" | default "440px" }}"></div>
+<script>
+(async () => {
+  const raw = await (await fetch("{{ $src }}")).json();
+  const t = x => +new Date(x);
+  let series = {}, meta = {};
+
+  {{ if $fold }}
+  // fold=year: one [date, value] array cut into calendar years on a common year (2001)
+  const smooth = {{ .Get "smooth" | default 1 | int }}, win = [];
+  for (const [d, v] of raw) {
+    if (v != null) { win.push(v); if (win.length > smooth) win.shift(); }
+    const day = new Date(t(d)), y = day.getUTCFullYear(), m = day.getUTCMonth(), dd = day.getUTCDate();
+    if (m === 1 && dd === 29) continue;                       // 29 Feb has no slot on the common year
+    const val = win.length ? +(win.reduce((a, b) => a + b, 0) / win.length).toFixed(3) : null;
+    (series[y] ||= []).push([Date.UTC(2001, m, dd), v == null ? null : val]);
+  }
+  {{ else }}
+  // named series: { meta, series: { name: [[date, value], ...] } }
+  series = raw.series; meta = raw.meta || {};
+  {{ end }}
+
+  const names = Object.keys(series), MED = tsT.median;
+  const deflt = "{{ .Get "highlight" }}" || names.at(-1);
+  let pick = deflt, hover = null, log = {{ $log }};
+  const ytitle = "{{ $ytitle }}" || [meta.ytitle, meta.units && `(${meta.units})`].filter(Boolean).join(" ");
+  const full = Math.max(...names.map(n => series[n].length));
+
+  {{ if $median }}
+  // median, point by point, of every complete series except the default highlight
+  const past = names.filter(n => n !== deflt && series[n].length === full);
+  const median = series[past[0]].map(([x], i) => {
+    const v = past.map(n => series[n][i][1]).filter(z => z != null).sort((a, b) => a - b);
+    return [x, v.length ? v[v.length >> 1] : null];
+  });
+  {{ end }}
+
+  const color = "{{ .Get "color" }}";
+  const el = document.getElementById("{{ $id }}"), logmin = tsLogMin({{ .Get "logmin" | default 0 | float }}, ...Object.values(series));
+  let ctl = null;
+  // the whole option from the current palette, width and state (highlight, hover, scale)
+  const build = () => {
+    const narrow = tsNarrow(el), p = tsPal(), { left, right, panel, axis, ylabel, yname, text } = tsLook(p, narrow), hi = color || p.line;
+    ctl?.row.classList.toggle("narrow", narrow);
+    return {
+      useUTC: true, textStyle: text, tooltip: { show: false },
+      legend: { data: [pick{{ if $median }}, MED{{ end }}], selectedMode: false, top: 26, left: left + 12,
+                itemWidth: 22, backgroundColor: p.panel, textStyle: { color: p.text } },   // legend sits inside the frame
+      grid:  { left, right, top: 20, bottom: 36, ...panel },
+      xAxis: { type: "time", ...axis{{ if $fold }}, axisLabel: { ...axis.axisLabel, formatter: "{MMM}" }{{ end }} },
+      yAxis: { type: log ? "log" : "value", name: ytitle, ...yname, ...axis, axisLabel: ylabel, ...(log && { min: logmin }) },
+      series: [
+        ...names.map(n => {
+          const on = n === pick, hv = n === hover && !on;
+          return { name: n, type: "line", data: series[n], symbol: "none", triggerLineEvent: true,
+                   emphasis: { disabled: true }, z: on ? 10 : hv ? 9 : 2,
+                   lineStyle: { color: on ? hi : hv ? p.hot : p.muted, width: on ? 2.4 : hv ? 2 : 1,
+                                opacity: on || hv ? 1 : hover ? 0.15 : 0.35 } };
+        }),
+        {{ if $median }}{ name: MED, type: "line", data: median, symbol: "none", silent: true, z: 8,
+          emphasis: { disabled: true }, lineStyle: { color: p.text, type: "dashed", width: 1.4, opacity: 0.75 } }{{ end }}
+      ]
+    };
+  };
+
+  // control row first, so the first draw can size it (narrow class)
+  ctl = tsControls("{{ $id }}", { download: {{ $dl }}, scale: {{ $sw }}, log });
+
+  await tsReady;
+  const c = echarts.init(el, null, { locale: tsLocale });
+  c.setOption(build());
+  tsFit(c, el, () => c.setOption(build(), true));
+  tsOnTheme(() => c.setOption(build(), true));
+
+  // hover: ECharts reports the line under the cursor but not the point, so the readout finds the nearest date itself
+  const tip = document.body.appendChild(Object.assign(document.createElement("div"), { className: "ts-tip" }));
+  const fmt = {{ if $fold }}"{dd} {MMM}"{{ else }}"{dd} {MMM} {yyyy}"{{ end }};
+  c.on("mouseover", p => { if (p.seriesName !== MED && p.seriesName !== hover) { hover = p.seriesName; c.setOption(build()); } });
+  c.on("click", p => { if (p.seriesName !== MED) { pick = p.seriesName; c.setOption(build(), true); chips(); } });
+  c.getZr().on("mousemove", e => {
+    if (!hover) return;
+    const data = series[hover], x = c.convertFromPixel({ gridIndex: 0 }, [e.offsetX, e.offsetY])[0];
+    let i = 0; while (i < data.length - 1 && data[i + 1][0] <= x) i++;
+    tip.replaceChildren(Object.assign(document.createElement("b"), { textContent: hover }), document.createElement("br"),
+                        `${echarts.time.format(data[i][0], fmt, true, tsLocale)}: ${tsNum(data[i][1])}`);
+    tip.style.display = "block";
+    tip.style.left = Math.min(e.event.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px";
+    tip.style.top = (e.event.clientY - tip.offsetHeight - 12) + "px";
+  });
+  c.getZr().on("globalout", () => { hover = null; tip.style.display = "none"; c.setOption(build()); });
+
+  // controls: highlight name + reset on the left; Lin / Log + download in the control corner
+  ctl.onScale = v => { log = v; c.setOption(build(), true); };
+  const chips = () => {
+    ctl.left.replaceChildren();
+    const s = document.createElement("span");
+    s.append(tsT.highlight + ": ", Object.assign(document.createElement("b"), { textContent: pick }));
+    ctl.left.append(s);
+    if (pick !== deflt) {
+      const b = Object.assign(document.createElement("button"), { textContent: tsT.reset });
+      b.onclick = () => { pick = deflt; c.setOption(build(), true); chips(); };
+      ctl.left.append(b);
+    }
+  };
+  chips();
+
+  // download: wide CSV, one row per date, one column per series
+  ctl.download = () => {
+    const rows = new Map();
+    names.forEach((n, j) => series[n].forEach(([x, v]) => {
+      if (!rows.has(x)) rows.set(x, Array(names.length).fill(null));
+      rows.get(x)[j] = v;
+    }));
+    const key = x => {{ if $fold }}tsDate(x).slice(5){{ else }}tsDate(x){{ end }};
+    tsCSV("{{ .Get "name" | default "ensemble" }}", [{{ if $fold }}"day"{{ else }}"date"{{ end }}, ...names],
+          [...rows].sort((a, b) => a[0] - b[0]).map(([x, v]) => [key(x), ...v]));
+  };
+})();
+</script>
+{{ partial "chart-figure.html" (dict "part" "close" "ctx" .) }}

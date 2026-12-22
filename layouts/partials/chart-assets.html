@@ -1,0 +1,172 @@
+{{/*
+  layouts/partials/chart-assets.html — shared by the `timeseries` and `ensemble` chart
+  shortcodes. Loaded in the <head> by layouts/partials/custom-head.html on pages that use
+  either shortcode (.HasShortcode; a .Page.Store flag set from the shortcodes survives
+  `hugo server` rebuilds, so the assets went missing after the first edit).
+
+  ECharts (pinned, deferred so it doesn't block the first paint) from jsDelivr, the page
+  language's labels and month names (i18n `chart.*`), and helpers on window:
+    tsReady    promise: resolves once ECharts has loaded (await it before echarts.init)
+    tsPal      site colours, read from the --chart-* variables in static/css/custom.css
+               on every call, so a redraw picks up dark mode
+    tsLook     axis / panel / tooltip / zoom-slider styling from a palette; tsLook(p, narrow)
+               gives the tighter margins and smaller axis text of a narrow chart
+    tsNarrow   true when a chart is narrower than 520px (phones): tighter plot margins
+    tsFit      resize handler: rebuilds the option when a chart crosses the narrow breakpoint
+    tsNum      number formatter in the page language (pt-br: 1.234,5), for axes and readouts
+    tsLogMin   bottom of a log axis: a `logmin` param, else the power of ten under the
+               smallest positive value (zeros would break the axis)
+    tsOnTheme  register a redraw for theme toggles and late font loads
+    tsControls control row under a chart (left slot; Lin | Log + download corner)
+    tsReplace  swap a chart's option but keep the reader's zoom window
+    tsCSV, tsDate  CSV download built in the browser
+*/}}
+<script defer id="echarts-js" src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+<script>
+(() => {
+  // labels in the page language
+  window.tsT = {
+    lin: {{ i18n "chart.lin" | default "Lin" }},
+    log: {{ i18n "chart.log" | default "Log" }},
+    all: {{ i18n "chart.all" | default "All" }},
+    reset: {{ i18n "chart.reset" | default "Reset" }},
+    highlight: {{ i18n "chart.highlight" | default "Highlight" }},
+    median: {{ i18n "chart.median" | default "Median" }},
+    rain: {{ i18n "chart.rain" | default "Rainfall (mm)" }},
+    download: {{ i18n "chart.download" | default "Download CSV" }},
+    unit: { d: {{ i18n "chart.unit_d" | default "d" }}, m: {{ i18n "chart.unit_m" | default "mo" }}, y: {{ i18n "chart.unit_y" | default "yr" }} }
+  };
+
+  // month and weekday names for the time axes and readouts: echarts.init(el, null, { locale: tsLocale })
+  window.tsLocale = {{ upper site.Language.Lang }};
+  const locale = { time: {
+    month: {{ split (i18n "chart.months" | default "January,February,March,April,May,June,July,August,September,October,November,December") "," }},
+    monthAbbr: {{ split (i18n "chart.months_abbr" | default "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec") "," }},
+    dayOfWeek: {{ split (i18n "chart.weekdays" | default "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday") "," }},
+    dayOfWeekAbbr: {{ split (i18n "chart.weekdays_abbr" | default "Sun,Mon,Tue,Wed,Thu,Fri,Sat") "," }}
+  } };
+
+  // ECharts is deferred: charts await this before drawing
+  window.tsReady = new Promise((ok, fail) => {
+    const go = () => { echarts.registerLocale(tsLocale, locale); ok(); };
+    if (window.echarts) return go();
+    const s = document.getElementById("echarts-js");
+    s.addEventListener("load", go);
+    s.addEventListener("error", fail);
+  });
+
+  // site colours: ECharts draws on a canvas and can't read CSS (nor light-dark()), so read the
+  // resolved --chart-* values at draw time
+  window.tsPal = () => {
+    const s = getComputedStyle(document.documentElement), v = n => s.getPropertyValue("--chart-" + n).trim();
+    return { panel: v("panel"), grid: v("grid"), axis: v("axis"), text: v("text"), line: v("line"), rain: v("rain"),
+             muted: v("muted"), hot: v("hot"), tip: v("tip-bg"), edge: v("tip-border"), font: v("font") };
+  };
+  // numbers in the page language (en-gb 1,234.5; pt-br 1.234,5); CSV downloads keep plain dots
+  const nf = new Intl.NumberFormat(document.documentElement.lang || undefined, { maximumFractionDigits: 3 });
+  window.tsNum = v => v == null || v === "" || isNaN(v) ? "–" : nf.format(v);
+
+  // log axis floor: the given minimum, else the power of ten under the smallest positive value
+  window.tsLogMin = (given, ...arrays) => {
+    if (given > 0) return given;
+    let lo = Infinity;
+    for (const a of arrays) for (const r of a) if (r[1] > 0 && r[1] < lo) lo = r[1];
+    return Number.isFinite(lo) ? Math.pow(10, Math.floor(Math.log10(lo))) : undefined;
+  };
+
+  // narrow charts (phones): the plot keeps more of the width
+  window.tsNarrow = el => el.clientWidth < 520;
+  window.tsFit = (c, el, rebuild) => {
+    let was = tsNarrow(el);
+    addEventListener("resize", () => {
+      const now = tsNarrow(el);
+      if (now !== was) { was = now; rebuild(); }
+      c.resize();
+    });
+  };
+
+  const fade = (c, a) => /^#[0-9a-f]{6}$/i.test(c) ? c + Math.round(a * 255).toString(16).padStart(2, "0") : c;
+
+  // shared look: axis lines, inward ticks, pale panel, vertical Y titles, site font.
+  // narrow: plot margins 54 / 10 instead of 72 / 18 (room for 5-digit labels like 10.000), axis labels 11px, Y title 12px and closer
+  window.tsLook = (p, narrow = false) => ({
+    left:  narrow ? 54 : 72,
+    right: narrow ? 10 : 18,
+    panel: { show: true, borderWidth: 0, backgroundColor: p.panel },
+    axis:  { axisLine: { show: true, lineStyle: { color: p.axis } },
+             axisTick: { show: true, inside: true, lineStyle: { color: p.axis } },
+             axisLabel: { color: p.axis, ...(narrow && { fontSize: 11 }) },
+             splitLine: { lineStyle: { color: p.grid } } },
+    // Y tick labels in the page's number format (goes after ...axis)
+    ylabel: { color: p.axis, ...(narrow && { fontSize: 11 }), formatter: v => tsNum(v) },
+    yname: { nameLocation: "middle", nameRotate: 90, nameGap: narrow ? 40 : 50,
+             nameTextStyle: { color: p.text, ...(narrow && { fontSize: 12 }) } },
+    text:  { fontFamily: p.font, color: p.text },
+    tip:   { backgroundColor: p.tip, borderColor: p.edge, textStyle: { color: p.text, fontFamily: p.font },
+             valueFormatter: v => tsNum(v), axisPointer: { lineStyle: { color: p.axis } } },
+    zoom:  { borderRadius: 0, borderColor: p.grid, backgroundColor: "transparent", fillerColor: fade(p.line, 0.15),
+             textStyle: { color: p.axis },
+             dataBackground: { lineStyle: { color: p.axis, opacity: 0.6 }, areaStyle: { color: p.axis, opacity: 0.15 } },
+             selectedDataBackground: { lineStyle: { color: p.line }, areaStyle: { color: p.line, opacity: 0.25 } },
+             handleStyle: { color: p.tip, borderColor: p.axis }, moveHandleStyle: { color: p.axis, opacity: 0.4 },
+             emphasis: { handleStyle: { borderColor: p.line }, moveHandleStyle: { color: p.line, opacity: 0.6 } } }
+  });
+
+  // redraw every chart when the theme flips (html.dark / html.light from the theme's toggle, or the
+  // OS setting in auto mode) and once the web fonts are in, so canvas text uses Source Sans 3
+  const redraws = new Set(), root = document.documentElement;
+  window.tsOnTheme = fn => redraws.add(fn);
+  const redrawAll = () => redraws.forEach(fn => fn());
+  let mode = root.className;
+  new MutationObserver(() => { if (root.className !== mode) { mode = root.className; redrawAll(); } })
+    .observe(root, { attributes: true, attributeFilter: ["class"] });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll);
+  document.fonts?.ready.then(redrawAll);
+
+  // control row under a chart: left slot for presets or chips;
+  // the lower-right corner is the universal control corner: Lin / Log switch + download
+  window.tsControls = (id, { download = true, scale = true, log = false } = {}) => {
+    const row = document.createElement("div");
+    row.className = "ts-ctl";
+    row.innerHTML = '<div class="l"></div>' +
+      (scale ? '<button data-s="lin"></button><button data-s="log"></button>' : "") +
+      (download ? '<button data-dl><svg width="17" height="17" ' +
+        'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+        '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>' : "");
+    row.querySelector('[data-s="lin"]')?.append(tsT.lin);
+    row.querySelector('[data-s="log"]')?.append(tsT.log);
+    const dl = row.querySelector("[data-dl]");
+    if (dl) { dl.title = tsT.download; dl.setAttribute("aria-label", tsT.download); }
+    document.getElementById(id).after(row);
+    const ctl = { left: row.firstChild, row };
+    const mark = v => row.querySelectorAll("[data-s]").forEach(b => b.classList.toggle("on", (b.dataset.s === "log") === v));
+    mark(log);
+    row.onclick = e => {
+      const b = e.target.closest("button");
+      if (!b || b.parentNode !== row) return;                 // presets and chips handle their own clicks
+      if (b.dataset.s) { const v = b.dataset.s === "log"; mark(v); ctl.onScale?.(v); }
+      if ("dl" in b.dataset) ctl.download?.();
+    };
+    return ctl;
+  };
+
+  // swap a chart's option but keep the zoom window the reader chose
+  window.tsReplace = (c, opt) => {
+    const z = c.getOption()?.dataZoom?.[0];
+    c.setOption(opt, true);
+    if (z) c.dispatchAction({ type: "dataZoom", start: z.start, end: z.end });
+  };
+
+  // write rows as a CSV file (a Blob URL is same-origin, so this works even when the data came from R2)
+  window.tsCSV = (name, header, rows) => {
+    const csv = [header, ...rows].map(r => r.map(v => v ?? "").join(",")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = name + ".csv";
+    a.click();
+  };
+
+  // ISO date for CSV cells
+  window.tsDate = t => new Date(t).toISOString().slice(0, 10);
+})();
+</script>

@@ -1,0 +1,43 @@
+{{/*
+  layouts/partials/chart-figure.html — figure frame for the `timeseries` and `ensemble`
+  chart shortcodes, with the same width / align / caption / credit behaviour as `img`
+  and the frame sliders (see layouts/partials/frameslider.html).
+
+  Called twice around the chart, with the shortcode as ctx:
+    {{ partial "chart-figure.html" (dict "part" "open"  "ctx" .) }}   → <figure><div class="chart-body">
+    ... chart div + script (the control row lands inside .chart-body) ...
+    {{ partial "chart-figure.html" (dict "part" "close" "ctx" .) }}   → </div><figcaption> + </figure>
+*/}}
+{{ $c := .ctx }}
+
+{{/* Width: bare numbers are percent; any other CSS unit passes through. */}}
+{{ $width := printf "%v" ($c.Get "width" | default "100%") }}
+{{ if not (findRE "[a-zA-Z%]" $width) }}{{ $width = printf "%s%%" $width }}{{ end }}
+
+{{/* Caption width mirrors width by default; width_caption=100 for the full text column. */}}
+{{ $widthCaption := printf "%v" ($c.Get "width_caption" | default $width) }}
+{{ if not (findRE "[a-zA-Z%]" $widthCaption) }}{{ $widthCaption = printf "%s%%" $widthCaption }}{{ end }}
+{{ $alignCaption := $c.Get "align_caption" | default "left" }}
+
+{{/* Block position, default left (ragged right). */}}
+{{ $align := $c.Get "align" | default "left" }}
+{{ $marginLeft := "auto" }}{{ $marginRight := "auto" }}
+{{ if eq $align "left" }}{{ $marginLeft = "0" }}{{ else if eq $align "right" }}{{ $marginRight = "0" }}{{ end }}
+
+{{ if eq .part "open" }}
+{{/* As in `img`: the figure spans the text column and only the chart body takes `width`, so
+     caption percentages stay relative to the column (width_caption=100 = full column). */}}
+<figure class="chart">
+<div class="chart-body" style="width: {{ $width }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }};">
+{{ else }}
+</div>
+  {{/* Credit: strip any "(c)"/"©", default to an italic "Undefined", as in `img`. */}}
+  {{ $caption := $c.Get "caption" }}
+  {{ $credit := $c.Get "credit" | default "" }}
+  {{ $credit = replaceRE `(?i)\(c\)` "" $credit | replaceRE `©` "" | strings.TrimSpace }}
+  <figcaption class="post-caption" style="width: {{ $widthCaption }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }}; text-align: {{ $alignCaption }};">
+    {{ with $caption }}<span class="caption">{{ . }}</span><span class="separator"> — </span>{{ end }}
+    <span class="credit">©&nbsp;{{ with $credit }}{{ . }}{{ else }}<em>Undefined</em>{{ end }}</span>
+  </figcaption>
+</figure>
+{{ end }}
