@@ -9,10 +9,10 @@
         {{- block "main" . }}{{- end }}
         {{- partial "footer.html" . -}}
         {{- partial "scriptsBodyEnd.html" . -}}
-    <script src="{{ "js/copy-code.js" | relURL }}" ></script>
-    <script src="{{ "js/carousel.js" | relURL }}"></script>
-    <script src="{{ "js/before-after.js" | relURL }}"></script>
-    <script src="{{ "js/frameslider.js" | relURL }}"></script>
-    <script src="{{ "js/mode-toggle.js" | relURL }}"></script>
+    <script src="{{ partial "static-url.html" "js/copy-code.js" }}" ></script>
+    <script src="{{ partial "static-url.html" "js/carousel.js" }}"></script>
+    <script src="{{ partial "static-url.html" "js/before-after.js" }}"></script>
+    <script src="{{ partial "static-url.html" "js/frameslider.js" }}"></script>
+    <script src="{{ partial "static-url.html" "js/mode-toggle.js" }}"></script>
     </body>
 </html>
