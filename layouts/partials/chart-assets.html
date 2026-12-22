@@ -33,7 +33,6 @@
     log: {{ i18n "chart.log" | default "Log" }},
     all: {{ i18n "chart.all" | default "All" }},
     reset: {{ i18n "chart.reset" | default "Reset" }},
-    highlight: {{ i18n "chart.highlight" | default "Highlight" }},
     median: {{ i18n "chart.median" | default "Median" }},
     rain: {{ i18n "chart.rain" | default "Rainfall (mm)" }},
     download: {{ i18n "chart.download" | default "Download CSV" }},
@@ -96,20 +95,21 @@
   //   stay >= 44px apart (reads the zoomed extent, so zooming in brings the years back);
   //   the other ticks stay, unlabelled;
   // - shorter spans: month names, the year on January, day numbers in between;
-  //   months: true always labels months (fold=year runs on a common year);
+  // - months: true (fold=year, a common year): a tick and a label for every month, the
+  //   month's initial (J F M ...) when a month gets under 30px (phones), so December shows;
   // - every label in regular weight (ECharts bolds year labels by default) and no labels
   //   at the raw data edges (they printed "02:00", "29" or a doubled year).
   // o: { chart: () => echarts instance, width: () => plot width in px, utc, months }
   const YEAR = 365.25 * 864e5;
   window.tsTime = (p, narrow, o) => ({
-    maxInterval: YEAR,
+    maxInterval: o.months ? 31 * 864e5 : YEAR,
     axisLabel: {
       color: p.axis, ...(narrow && { fontSize: 11 }), showMinLabel: false, showMaxLabel: false, hideOverlap: true,
       formatter: v => {
         const d = new Date(v), Y = o.utc ? d.getUTCFullYear() : d.getFullYear(),
               M = o.utc ? d.getUTCMonth() : d.getMonth(), D = o.utc ? d.getUTCDate() : d.getDate();
         const fmt = f => echarts.time.format(v, f, o.utc, tsLocale);
-        if (o.months) return D === 1 ? fmt("{MMM}") : "";
+        if (o.months) return D !== 1 ? "" : o.width() / 12 >= 30 ? fmt("{MMM}") : fmt("{MMM}").charAt(0).toUpperCase();
         const ext = o.chart()?.getModel().getComponent("xAxis", 0)?.axis.scale.getExtent();
         const years = ext ? (ext[1] - ext[0]) / YEAR : 0;
         if (years >= 2) {

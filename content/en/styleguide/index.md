@@ -497,7 +497,7 @@ Data is either a named-series object, `{ "meta": { "ytitle", "units" }, "series"
 {{</* ensemble src="flow-long.json" fold=year smooth=7 median=true ytitle="7-day mean streamflow" units="m³/s" name="seasonal" caption="..." credit="..." */>}}
 ```
 
-{{< ensemble src="flow-long.json" fold=year smooth=7 median=true ytitle="7-day mean streamflow" units="m³/s" name="seasonal" caption="31 years of streamflow, one curve per year; the latest year against the median." credit="Synthetic sample data" >}}
+{{< ensemble src="flow-long.json" fold=year smooth=7 median=true ytitle="7-day mean streamflow" units="m³/s" name="seasonal" caption="31 years of streamflow, one curve per year; the latest year, 2026, highlighted against the median." credit="Synthetic sample data" >}}
 
 
 ## Equations

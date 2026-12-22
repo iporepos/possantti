@@ -191,9 +191,6 @@
 - id: "chart.reset"
   translation: "Reset"
 
-- id: "chart.highlight"
-  translation: "Highlight"
-
 - id: "chart.median"
   translation: "Median"
 

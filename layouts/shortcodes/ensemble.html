@@ -131,13 +131,11 @@
   });
   c.getZr().on("globalout", () => { hover = null; tip.style.display = "none"; c.setOption(build()); });
 
-  // controls: highlight name + reset on the left; Lin / Log + download in the control corner
+  // controls: Reset on the left once the reader picks another series (the legend names the
+  // highlight); Lin / Log + download in the control corner
   ctl.onScale = v => { log = v; c.setOption(build(), true); };
   const chips = () => {
     ctl.left.replaceChildren();
-    const s = document.createElement("span");
-    s.append(tsT.highlight + ": ", Object.assign(document.createElement("b"), { textContent: pick }));
-    ctl.left.append(s);
     if (pick !== deflt) {
       const b = Object.assign(document.createElement("button"), { textContent: tsT.reset });
       b.onclick = () => { pick = deflt; c.setOption(build(), true); chips(); };

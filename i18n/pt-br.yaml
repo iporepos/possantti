@@ -190,9 +190,6 @@
 - id: "chart.reset"
   translation: "Restaurar"
 
-- id: "chart.highlight"
-  translation: "Destaque"
-
 - id: "chart.median"
   translation: "Mediana"
 
