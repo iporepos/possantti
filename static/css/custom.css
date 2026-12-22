@@ -287,13 +287,18 @@ html.dark .carousel-item {
   clip-path: inset(0 0 calc(100% - var(--baf-pos, 50%)) 0);
 }
 
+/* Handle in the chart look (as the frame-slider thumb and the chart zoom handle): a hairline
+   divider with a slim rounded tab, grey outline on the tooltip background, the outline in
+   the accent on hover, drag and keyboard focus. The line stays light in both themes so it
+   reads over any photo. */
 .baf-handle {
   position: absolute;
   top: 0;
   bottom: 0;
   left: var(--baf-pos, 50%);
-  width: 3px;
+  width: 2px;
   background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.35);
   z-index: 3;
   transform: translateX(-50%);
   pointer-events: none;
@@ -305,29 +310,39 @@ html.dark .carousel-item {
   left: 0;
   right: 0;
   width: auto;
-  height: 3px;
+  height: 2px;
   transform: translateY(-50%);
 }
 
 .baf-handle::after {
-  content: "\2194";
+  content: "";
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 36px;
-  height: 36px;
-  line-height: 36px;
-  text-align: center;
-  border-radius: 50%;
-  background: #fff;
-  color: #333;
-  font-size: var(--fs-base);
+  box-sizing: border-box;
+  width: 12px;
+  height: 40px;
+  border: 1px solid var(--chart-axis);
+  border-radius: 2px;
+  background: var(--chart-tip-bg);
   transform: translate(-50%, -50%);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .baf-stage.baf-vertical .baf-handle::after {
-  content: "\2195";
+  width: 40px;
+  height: 12px;
+}
+
+.baf-stage:hover .baf-handle::after,
+.baf-stage.is-dragging .baf-handle::after,
+.baf-stage:focus-visible .baf-handle::after {
+  border-color: var(--chart-line);
+}
+
+.baf-stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .baf-stage.baf-vertical {
@@ -360,12 +375,7 @@ html.dark .carousel-item {
 .baf-stage.baf-vertical .baf-tag-before { top: 10px; bottom: auto; }
 .baf-stage.baf-vertical .baf-tag-after { top: auto; bottom: 10px; }
 
-html.dark .baf-handle::after {
-  background: #1b1d25;
-  color: #eaeaea;
-}
-
-/* Frame slider (`timeseries`, `variable`). The first frame sits in flow and sizes the stage (all
+/* Frame slider (`timelapse`, `variable`). The first frame sits in flow and sizes the stage (all
    frames are the same size); the rest stack on top of it, and only the active
    one is visible. */
 .frameslider {
@@ -396,37 +406,49 @@ html.dark .baf-handle::after {
   visibility: visible;
 }
 
+/* Controls follow the chart look (`timeseries`, `ensemble`; --chart-* vars in the charts block
+   below): frame label like the chart tooltip, control row in axis grey that turns to the
+   accent when active, rail drawn as an axis line with ticks, thumb like the chart zoom handle. */
 .fs-tag {
   position: absolute;
   top: 10px;
   left: 10px;
-  padding: 2px 10px;
-  font-family: 'Source Sans 3', sans-serif;
-  font-size: var(--fs-xs);
-  letter-spacing: 0.03em;
+  padding: 4px 9px;
+  font-family: var(--chart-font);
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.55);
+  color: var(--chart-text);
+  background: var(--chart-tip-bg);
+  border: 1px solid var(--chart-tip-border);
   pointer-events: none;
 }
 
 .fs-controls {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 8px;
   margin-top: 10px;
+  font-family: var(--chart-font);
+  color: var(--chart-axis);
 }
 
+/* Play / pause: a bare icon button like the chart's Lin / Log / download. */
 .fs-play {
   flex: none;
   position: relative;
   width: 30px;
   height: 30px;
   padding: 0;
-  border: 1px solid var(--accent);
-  border-radius: 0;
-  background: transparent;
+  border: 0;
+  background: none;
+  color: inherit;
   cursor: pointer;
+}
+.fs-play:hover { color: var(--chart-text); }
+.fs-play[aria-pressed="true"] { color: var(--chart-line); }
+.fs-play:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 /* Play triangle, drawn with borders so it doesn't depend on a font glyph. */
@@ -434,10 +456,10 @@ html.dark .baf-handle::after {
   content: "";
   position: absolute;
   top: 50%;
-  left: 52%;
+  left: 54%;
   border-style: solid;
   border-width: 6px 0 6px 10px;
-  border-color: transparent transparent transparent var(--accent);
+  border-color: transparent transparent transparent currentColor;
   transform: translate(-50%, -50%);
 }
 
@@ -447,8 +469,8 @@ html.dark .baf-handle::after {
   width: 3px;
   height: 12px;
   border: 0;
-  background: var(--accent);
-  box-shadow: 6px 0 0 var(--accent);
+  background: currentColor;
+  box-shadow: 6px 0 0 currentColor;
   transform: translate(-150%, -50%);
 }
 
@@ -460,7 +482,7 @@ html.dark .baf-handle::after {
 }
 
 .frameslider[data-fs-labels="none"] .fs-track {
-  padding-bottom: 16px;   /* no labels: just clear the grip */
+  padding-bottom: 16px;   /* no labels: just clear the thumb */
 }
 
 .fs-track.is-dragging {
@@ -472,71 +494,185 @@ html.dark .baf-handle::after {
   outline-offset: 2px;
 }
 
+/* Rail = an axis line; ticks point up into it, like the charts' inward ticks. */
 .fs-rail {
   position: relative;
-  height: 2px;
-  margin-top: 14px;       /* centres the rail on the 30px play button */
+  height: 1px;
+  margin-top: 15px;       /* centres the rail on the 30px play button */
   background: currentColor;
-  opacity: 0.85;
 }
 
 .fs-tick {
   position: absolute;
-  top: 50%;
-  width: 2px;
-  height: 10px;
+  bottom: 0;
+  width: 1px;
+  height: 6px;
   background: currentColor;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
 }
 
 .fs-tick-label {
   position: absolute;
-  top: 20px;              /* clears the grip, which hangs 13px below the rail */
+  top: 18px;              /* clears the thumb, which hangs 11px below the rail */
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  font-family: 'Source Sans 3', sans-serif;
   font-size: var(--fs-xs);
   font-variant-numeric: tabular-nums;
-  opacity: 0.6;
 }
 
 .fs-tick-label.is-hidden { visibility: hidden; }
 
 .fs-tick.is-active .fs-tick-label {
-  opacity: 1;
-  color: var(--accent);
+  color: var(--chart-line);
 }
 
-/* Grip: upright light tab with accent outline and a 2×3 accent dot texture.
-   The dots are one radial gradient tiled on a 6px grid over a 12×18 content
-   box (border + padding keep them off the edges), so there are exactly
-   2 columns × 3 rows. */
+/* Calendar axis (axis="month" | "year"): regular ticks hang below the rail, each
+   month or year centred in its span; the frame ticks keep pointing up, in the accent,
+   marking where there is data. The current frame's date shares the label row. */
+.fs-axis-tick {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 5px;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+.fs-axis-label {
+  position: absolute;
+  top: 18px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: var(--fs-xs);
+}
+
+.fs-axis-label.is-hidden,
+.fs-axis-label.is-crowded { visibility: hidden; }
+
+.frameslider.has-axis .fs-tick { background: var(--chart-line); }
+
+.frameslider.has-axis .fs-track { padding-bottom: 28px; }   /* axis labels, even with labels="none" */
+
+/* Thumb: the chart zoom handle, a slim rounded tab with a grey outline on the tooltip
+   background; the outline turns to the accent on hover, drag and keyboard focus. */
 .fs-thumb {
-  --fs-grip-fill: #fff;
   position: absolute;
   top: 50%;
   box-sizing: border-box;
-  width: 16px;
-  height: 26px;
-  padding: 3px 1px;
-  border: 1px solid var(--accent);
-  background:
-    radial-gradient(circle, var(--accent) 1.2px, transparent 1.7px)
-    content-box 0 0 / 6px 6px,
-    var(--fs-grip-fill);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  width: 9px;
+  height: 22px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: var(--chart-tip-bg);
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
-
-/* Dark mode: dark tab, the accent (light blue there) carries the dots. */
-html.dark .fs-thumb { --fs-grip-fill: #131418; }
-@media (prefers-color-scheme: dark) {
-  html:not(.light) .fs-thumb { --fs-grip-fill: #131418; }
+.fs-track:hover .fs-thumb,
+.fs-track.is-dragging .fs-thumb,
+.fs-track:focus-visible .fs-thumb {
+  border-color: var(--chart-line);
 }
 
-/* Mobile: `img`, `before_after`, `timeseries`, `variable` and `ytvideo` always span the full text
+/* Charts (`timeseries`, `ensemble`; layouts/partials/chart-assets.html). ECharts draws on a
+   canvas and can't read CSS, so the chart script reads these --chart-* variables
+   (plain hex, never light-dark()) on every draw and redraws when the theme flips.
+   Light: warm panel matching the code blocks (#e8e5de on the #f2f0ec page), data in
+   the brand accent. Dark: panel in the theme's $dark-light. */
+:root {
+  --chart-panel: #e8e5de;
+  --chart-grid: #f2f0ec;       /* gridlines, lighter than the panel */
+  --chart-axis: #6b7886;       /* axis lines, ticks, tick labels, control row */
+  --chart-text: #434648;       /* axis titles, tooltips, median line */
+  --chart-line: var(--accent); /* single record, ensemble highlight */
+  --chart-rain: #8a8f96;
+  --chart-muted: #7b8794;      /* ensemble background series */
+  --chart-hot: #c2571a;        /* ensemble series under the cursor */
+  --chart-tip-bg: #fff;
+  --chart-tip-border: #d9d5cc;
+  --chart-font: 'Source Sans 3', sans-serif;
+}
+html.dark {
+  --chart-panel: #1b1d25;
+  --chart-grid: #262935;
+  --chart-axis: #767f87;
+  --chart-text: #babdc4;
+  --chart-rain: #6c7280;
+  --chart-muted: #8a929b;
+  --chart-hot: #ff9a5c;
+  --chart-tip-bg: #1b1d25;
+  --chart-tip-border: #4a4d56;
+}
+@media (prefers-color-scheme: dark) {
+  html:not(.light) {
+    --chart-panel: #1b1d25;
+    --chart-grid: #262935;
+    --chart-axis: #767f87;
+    --chart-text: #babdc4;
+    --chart-rain: #6c7280;
+    --chart-muted: #8a929b;
+    --chart-hot: #ff9a5c;
+    --chart-tip-bg: #1b1d25;
+    --chart-tip-border: #4a4d56;
+    }
+}
+
+.chart {
+  margin: 2rem auto;
+}
+
+/* Control row under every chart; left margin lines up with the plot (grid left: 72px). */
+.ts-ctl {
+  display: flex;
+  align-items: center;
+  margin: -4px 18px 0 72px;
+  font-family: var(--chart-font);
+  font-size: 13px;
+  color: var(--chart-axis);
+}
+.ts-ctl .l {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ts-ctl button {
+  font: inherit;
+  padding: 12px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-underline-offset: 4px;
+}
+.ts-ctl.narrow { margin: -4px 10px 0 54px; }   /* matches the narrow plot (tsLook) */
+.ts-ctl.narrow button { padding: 12px 6px; }
+.ts-ctl button:hover { color: var(--chart-text); }
+.ts-ctl button.on {
+  color: var(--chart-line);
+  text-decoration: underline;
+}
+.ts-ctl button:focus-visible {   /* same focus ring as the frame-slider track */
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Ensemble hover readout (the series under the cursor and its nearest value). */
+.ts-tip {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  display: none;
+  background: var(--chart-tip-bg);
+  border: 1px solid var(--chart-tip-border);
+  color: var(--chart-text);
+  font-family: var(--chart-font);
+  padding: 6px 9px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Mobile: `img`, `before_after`, `timelapse`, `variable` and `ytvideo` always span the full text
    column. The `width` / `width_caption` / `align` params are a desktop-only
    affordance, so the inline styles the partials emit are overridden here
    (!important is required to beat an inline style). */
@@ -544,10 +680,12 @@ html.dark .fs-thumb { --fs-grip-fill: #131418; }
   .post-figure > img,
   .post-figure > figcaption.post-caption,
   .post-figure > .ytvideo-box,
-  figure.before-after,
+  figure.before-after > .baf-stage,
   figure.before-after > figcaption.post-caption,
-  figure.frameslider,
-  figure.frameslider > figcaption.post-caption {
+  figure.frameslider > .fs-body,
+  figure.frameslider > figcaption.post-caption,
+  figure.chart > .chart-body,
+  figure.chart > figcaption.post-caption {
     width: 100% !important;
     max-width: 100% !important;
     margin-left: 0 !important;
