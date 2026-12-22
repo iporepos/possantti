@@ -23,6 +23,8 @@
     tsControls control row under a chart (left slot; Lin | Log + download corner)
     tsReplace  swap a chart's option but keep the reader's zoom window
     tsCSV, tsDate  CSV download built in the browser
+    tsPNG      PNG download of a chart (2x, page background, no zoom slider); tsBg, tsSave its parts
+    tsVal      readout value: page number format plus units, when the chart has any
 */}}
 <script defer id="echarts-js" src="{{ "js/vendor/echarts-5.6.0/echarts.min.js" | relURL }}"></script>
 <script>
@@ -34,8 +36,8 @@
     all: {{ i18n "chart.all" | default "All" }},
     reset: {{ i18n "chart.reset" | default "Reset" }},
     median: {{ i18n "chart.median" | default "Median" }},
-    rain: {{ i18n "chart.rain" | default "Rainfall (mm)" }},
     download: {{ i18n "chart.download" | default "Download CSV" }},
+    png: {{ i18n "chart.png" | default "Download PNG" }},
     unit: { d: {{ i18n "chart.unit_d" | default "d" }}, m: {{ i18n "chart.unit_m" | default "mo" }}, y: {{ i18n "chart.unit_y" | default "yr" }} }
   };
 
@@ -61,7 +63,7 @@
   // resolved --chart-* values at draw time
   window.tsPal = () => {
     const s = getComputedStyle(document.documentElement), v = n => s.getPropertyValue("--chart-" + n).trim();
-    return { panel: v("panel"), grid: v("grid"), axis: v("axis"), text: v("text"), line: v("line"), rain: v("rain"),
+    return { panel: v("panel"), grid: v("grid"), axis: v("axis"), text: v("text"), line: v("line"), bar: v("bar"),
              muted: v("muted"), hot: v("hot"), tip: v("tip-bg"), edge: v("tip-border"), font: v("font") };
   };
   // numbers in the page language (en-gb 1,234.5; pt-br 1.234,5); CSV downloads keep plain dots
@@ -160,18 +162,24 @@
 
   // control row under a chart: left slot for presets or chips;
   // the lower-right corner is the universal control corner: Lin / Log switch + download
-  window.tsControls = (id, { download = true, scale = true, log = false } = {}) => {
+  window.tsControls = (id, { download = true, png = true, scale = true, log = false } = {}) => {
     const row = document.createElement("div");
     row.className = "ts-ctl";
     row.innerHTML = '<div class="l"></div>' +
       (scale ? '<button data-s="lin"></button><button data-s="log"></button>' : "") +
       (download ? '<button data-dl><svg width="17" height="17" ' +
         'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
-        '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>' : "");
+        '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>' : "") +
+      // image download: a framed picture (sun + hill), same stroke as the CSV arrow
+      (png ? '<button data-png><svg width="17" height="17" ' +
+        'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg></button>' : "");
     row.querySelector('[data-s="lin"]')?.append(tsT.lin);
     row.querySelector('[data-s="log"]')?.append(tsT.log);
     const dl = row.querySelector("[data-dl]");
     if (dl) { dl.title = tsT.download; dl.setAttribute("aria-label", tsT.download); }
+    const im = row.querySelector("[data-png]");
+    if (im) { im.title = tsT.png; im.setAttribute("aria-label", tsT.png); }
     document.getElementById(id).after(row);
     const ctl = { left: row.firstChild, row };
     const mark = v => row.querySelectorAll("[data-s]").forEach(b => b.classList.toggle("on", (b.dataset.s === "log") === v));
@@ -181,6 +189,7 @@
       if (!b || b.parentNode !== row) return;                 // presets and chips handle their own clicks
       if (b.dataset.s) { const v = b.dataset.s === "log"; mark(v); ctl.onScale?.(v); }
       if ("dl" in b.dataset) ctl.download?.();
+      if ("png" in b.dataset) ctl.png?.();
     };
     return ctl;
   };
@@ -200,6 +209,17 @@
     a.download = name + ".csv";
     a.click();
   };
+
+  // save the chart as a PNG: 2x for sharp text, on the page background (the canvas is
+  // transparent outside the plot panel), without the zoom slider
+  window.tsBg = () => [document.body, document.documentElement].map(e => getComputedStyle(e).backgroundColor)
+                 .find(v => v && v !== "transparent" && !/rgba\(.*,\s*0\)$/.test(v)) || "#fff";
+  window.tsSave = (href, file) => Object.assign(document.createElement("a"), { href, download: file }).click();
+  window.tsPNG = (c, name) =>
+    tsSave(c.getDataURL({ type: "png", pixelRatio: 2, backgroundColor: tsBg(), excludeComponents: ["dataZoom"] }), name + ".png");
+
+  // readout value: page number format, plus units when given ("12,3 m³/s")
+  window.tsVal = (v, u) => v == null ? "–" : tsNum(v) + (u ? " " + u : "");
 
   // ISO date for CSV cells
   window.tsDate = t => new Date(t).toISOString().slice(0, 10);

@@ -1,0 +1,26 @@
+{{/*
+  stack — several time series stacked top to bottom on one shared time axis (rainfall over
+  streamflow over stage; any records compared in parallel): one zoom, one hover box with
+  every panel's value and units, date labels under each panel. One `panel` per record inside
+  (params in layouts/shortcodes/panel.html). Same chart code as `timeseries`
+  (layouts/partials/timeseries-chart.html). Full docs + live examples: /styleguide/.
+
+    {{< stack zoom=true presets="all,1y,90d" name="flow_rain" caption="..." >}}
+      {{< panel src="rain.json" type=bar height=70 ytitle="Rainfall" units="mm" >}}
+      {{< panel src="flow.json" height=220 ytitle="Streamflow" units="m³/s" >}}
+    {{< /stack >}}
+
+  Height: panels have fixed heights in px; the chart is their sum + 20px at the top, 30px between
+  panels (their date labels sit there) and the bottom labels / zoom slider. If that is taller
+  than 85% of the screen, every panel shrinks in proportion, down to 60px each. Titles sit inside
+  the panels, top left, so they read at any height.
+
+  Params: zoom, presets, scale, scaleswitch, download, png, name, caption, credit, width, align,
+  width_caption, align_caption — as `timeseries`. The CSV has one column per panel (its ytitle).
+  (A separate shortcode, not inner panels in `timeseries`: Hugo would then demand every plain
+  `timeseries` call be closed or self-closed.)
+*/}}
+{{ $_ := .Inner }}{{/* renders the panels first: each adds itself to .Store "panels" */}}
+{{ $panels := .Store.Get "panels" }}
+{{ if not $panels }}{{ errorf "stack: needs at least one {{< panel >}} inside (%s)" .Position }}{{ end }}
+{{ partial "timeseries-chart.html" (dict "ctx" . "panels" $panels "stack" true) }}

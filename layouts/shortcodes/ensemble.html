@@ -1,6 +1,6 @@
 {{/*
   ensemble — many records on one chart, compared: every series in grey, one highlighted
-  in colour. Hover a line to light it up and read its nearest value; click to make it the
+  in colour. Hover a line to light it up and see its name; click to make it the
   highlight (Reset brings back the default). No zoom: the message is the full picture.
   Lin | Log switch and CSV download (wide table) under the chart. Colours follow the site
   theme, dark mode included. Shared code: layouts/partials/chart-assets.html (loaded in the head by custom-head.html; also used by
@@ -18,7 +18,7 @@
     median       Dashed point-by-point median of the complete series, without the default
                  highlight — true | false. Default: false.
     ytitle, units  Y-axis title, "ytitle (units)"; the call wins over meta.
-    scale, scaleswitch, download, logmin  As `timeseries`.
+    scale, scaleswitch, download, png, logmin  As `timeseries`.
     color        Highlight colour, plain hex or rgb. Default: the site accent (--chart-line).
     height       Chart height. Default: 440px.
     name         CSV file name. Default: ensemble.
@@ -30,6 +30,7 @@
 {{ $fold   := eq (printf "%v" (.Get "fold")) "year" }}
 {{ $median := eq (printf "%v" (.Get "median")) "true" }}
 {{ $dl     := ne (printf "%v" (.Get "download")) "false" }}
+{{ $png    := ne (printf "%v" (.Get "png")) "false" }}
 {{ $sw     := ne (printf "%v" (.Get "scaleswitch")) "false" }}
 {{ $log    := eq (printf "%v" (.Get "scale")) "log" }}
 {{ $src    := .Get "src" }}{{ with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end }}
@@ -85,7 +86,7 @@
       legend: { data: [pick{{ if $median }}, MED{{ end }}], selectedMode: false, top: 26, left: left + 12,
                 itemWidth: 22, backgroundColor: p.panel, textStyle: { color: p.text },     // legend sits inside the frame
                 itemStyle: { opacity: 0 } },   // marker = the line alone (solid / dashed, from lineStyle), no dot: the lines have no symbols
-      grid:  { left, right, top: 20, bottom: 36, ...panel },
+      grid:  { left, right, top: 20, bottom: 22, ...panel },   // just room for the date labels
       xAxis: { type: "time", ...axis,
                ...tsTime(p, narrow, { chart: () => c, width: () => el.clientWidth - left - right, utc: true, months: {{ $fold }} }) },
       yAxis: { type: log ? "log" : "value", name: ytitle, ...yname, ...axis, axisLabel: ylabel, ...(log && { min: logmin }) },
@@ -106,7 +107,7 @@
   };
 
   // control row first, so the first draw can size it (narrow class)
-  ctl = tsControls("{{ $id }}", { download: {{ $dl }}, scale: {{ $sw }}, log });
+  ctl = tsControls("{{ $id }}", { download: {{ $dl }}, png: {{ $png }}, scale: {{ $sw }}, log });
 
   await tsReady;
   c = echarts.init(el, null, { locale: tsLocale });
@@ -114,17 +115,14 @@
   tsFit(c, el, () => c.setOption(build(), true));
   tsOnTheme(() => c.setOption(build(), true));
 
-  // hover: ECharts reports the line under the cursor but not the point, so the readout finds the nearest date itself
+  // hover: the readout names the series under the cursor (e.g. the year), no value: in a bundle
+  // of lines the reader is after which one it is, not the number at one point
   const tip = document.body.appendChild(Object.assign(document.createElement("div"), { className: "ts-tip" }));
-  const fmt = {{ if $fold }}"{dd} {MMM}"{{ else }}"{dd} {MMM} {yyyy}"{{ end }};
   c.on("mouseover", p => { if (p.seriesName !== MED && p.seriesName !== hover) { hover = p.seriesName; c.setOption(build()); } });
   c.on("click", p => { if (p.seriesName !== MED) { pick = p.seriesName; c.setOption(build(), true); chips(); } });
   c.getZr().on("mousemove", e => {
     if (!hover) return;
-    const data = series[hover], x = c.convertFromPixel({ gridIndex: 0 }, [e.offsetX, e.offsetY])[0];
-    let i = 0; while (i < data.length - 1 && data[i + 1][0] <= x) i++;
-    tip.replaceChildren(Object.assign(document.createElement("b"), { textContent: hover }), document.createElement("br"),
-                        `${echarts.time.format(data[i][0], fmt, true, tsLocale)}: ${tsNum(data[i][1])}`);
+    tip.replaceChildren(Object.assign(document.createElement("b"), { textContent: hover }));
     tip.style.display = "block";
     tip.style.left = Math.min(e.event.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px";
     tip.style.top = (e.event.clientY - tip.offsetHeight - 12) + "px";
@@ -143,6 +141,8 @@
     }
   };
   chips();
+
+  ctl.png = () => tsPNG(c, "{{ .Get "name" | default "ensemble" }}");
 
   // download: wide CSV, one row per date, one column per series
   ctl.download = () => {

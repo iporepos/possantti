@@ -1,0 +1,36 @@
+{{/*
+  panel — one panel of a `stack` chart. Only valid inside {{< stack >}} … {{< /stack >}}:
+  it draws nothing itself, it hands its settings to the enclosing chart, which stacks the
+  panels top to bottom on one shared time axis (one zoom, one hover box). Full docs: /styleguide/.
+
+    {{< panel src="rain.json" type=bar height=70 ytitle="Rainfall" units="mm" >}}
+
+  Params:
+    src          Page-bundle file or URL, [[date, value], ...]. Required.
+    type         line | bar. Default: line.
+    height       Panel height in px (the plot area, without labels). Default: 200 (line), 70 (bar).
+                 The chart's height is the sum; on short screens all panels shrink in proportion
+                 (never below 60px) so the stack fits in 85% of the screen.
+    ytitle, units  Panel title, shown as "ytitle (units)"; the units also follow the value in
+                 the hover box. units=false or absent: none.
+    scale        linear | log: fixes this panel's axis. Absent: line panels follow the chart's
+                 Lin | Log switch, bar panels stay linear.
+    logmin       Bottom of the axis in log scale. Default: auto (as `timeseries`).
+    color        Plain hex or rgb. Default: the accent (line) or --chart-bar (bars).
+    fill         Area opacity under a line. Default: 0.12.
+*/}}
+{{ with .Parent }}{{ else }}{{ errorf "panel: use it inside {{< stack >}} … {{< /stack >}} (%s)" .Position }}{{ end }}
+{{ $src := .Get "src" }}{{ with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end }}
+{{ $units := printf "%v" (.Get "units" | default "") }}{{ if eq $units "false" }}{{ $units = "" }}{{ end }}
+{{ $scale := printf "%v" (.Get "scale" | default "") }}
+{{ .Parent.Store.Add "panels" (slice (dict
+    "src" $src
+    "type" (.Get "type" | default "line")
+    "h" (int (replace (printf "%v" (.Get "height" | default 0)) "px" ""))
+    "ytitle" (.Get "ytitle" | default "")
+    "units" $units
+    "scale" (cond (eq $scale "log") "log" (cond (eq $scale "") "" "lin"))
+    "logmin" (.Get "logmin" | default 0 | float)
+    "color" (.Get "color" | default "")
+    "fill" (.Get "fill" | default 0.12 | float)
+)) }}

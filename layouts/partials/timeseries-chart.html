@@ -1,0 +1,262 @@
+{{/*
+  layouts/partials/timeseries-chart.html — the chart behind `timeseries` (one record) and
+  `stack` (panels on one time axis). Called with
+    (dict "ctx" <the shortcode> "panels" <slice of panel dicts> "stack" <bool>)
+  Panel dict: src, type (line|bar), h (px, 0 = default / fill), ytitle, units, scale ("" | lin | log),
+  logmin, color, fill — built by layouts/shortcodes/timeseries.html or layouts/shortcodes/panel.html.
+  Chart params (zoom, presets, scale, scaleswitch, download, png, name, caption…) come from ctx.
+  Bare mode, for a chart inside a timelapse figure (layouts/partials/frameslider.html):
+    + "bare" true "id" <chart id> "follow" <figure id> "height" <css height>
+  no figure / caption of its own, dates left to the slider's calendar axis (the plot area is
+  lined up with the slider rail), title rotated if it fits the plot height (else inside, top left), control row moved under the slider.
+*/}}
+{{ $c := .ctx }}{{ $panels := .panels }}{{ $stack := .stack }}{{ $bare := .bare | default false }}
+{{ $id    := .id | default (printf "ts-%d" $c.Ordinal) }}
+{{ $follow := .follow | default ($c.Get "follow") }}
+{{ $zoom  := eq (printf "%v" ($c.Get "zoom")) "true" }}
+{{ $dl    := ne (printf "%v" ($c.Get "download")) "false" }}
+{{ $png   := ne (printf "%v" ($c.Get "png")) "false" }}
+{{ $sw    := ne (printf "%v" ($c.Get "scaleswitch")) "false" }}
+{{ $log   := eq (printf "%v" ($c.Get "scale")) "log" }}
+{{ $label := slice }}{{ range $panels }}{{ $label = $label | append .ytitle }}{{ end }}
+
+{{ if not $bare }}{{ partial "chart-figure.html" (dict "part" "open" "ctx" $c) }}{{ end }}
+<div id="{{ $id }}"{{ if $bare }} class="fs-chart"{{ end }} role="img" aria-label="{{ $c.Get "caption" | default (delimit $label ", ") | plainify }}" style="width:100%;height:{{ if $stack }}400px{{ else if $bare }}{{ .height }}{{ else }}{{ $c.Get "height" | default "380px" }}{{ end }}"></div>
+<script>
+(async () => {
+  const P = {{ $panels }}, stack = {{ $stack }}, bare = {{ $bare }};
+  const get = async u => (await fetch(u)).json();
+  const D = await Promise.all(P.map(q => get(q.src)));
+  const el = document.getElementById("{{ $id }}");
+  const title = q => [q.ytitle, q.units && `(${q.units})`].filter(Boolean).join(" ");
+  const t = row => +new Date(row[0]);
+  // one time window for every panel, so the zoom (kept in percent) lines them all up
+  let first = Math.min(...D.map(d => t(d[0]))), last = Math.max(...D.map(d => t(d.at(-1))));
+  // which panels the Lin | Log switch moves: lines without a scale of their own
+  const follows = P.map(q => q.type !== "bar" && !q.scale);
+  const logmins = P.map((q, i) => tsLogMin(q.logmin, D[i]));
+  let log = {{ $log }}, ctl = null, c = null;
+
+  {{ with $follow }}
+  // follow a timelapse (its `id`): a marker on the first line panel sits at the date of the
+  // frame shown and jumps with the slider; small hollow dots mark every frame's date
+  const fsFig = document.getElementById("{{ . }}");
+  {{ else }}
+  const fsFig = null;
+  {{ end }}
+  const L = Math.max(0, P.findIndex(q => q.type !== "bar"));   // the panel that carries the marker
+  let shots = [], cur = 0;
+  const follow = () => {          // after tsReady: it parses dates the way ECharts does
+    const day = new Map(D[L].map(row => [String(row[0]).slice(0, 10), row]));
+    const pt = s => echarts.number.parseDate(s);                // same date parsing as the series
+    shots = [...fsFig.querySelectorAll(".fs-frame")].map(f => f.dataset.fsLabel).map(lab => {
+      // the record's value on the photo's day; otherwise the nearest date (labels like 2024-04)
+      const row = day.get(lab.slice(0, 10)) ||
+        D[L].reduce((a, b) => Math.abs(pt(b[0]) - pt(lab)) < Math.abs(pt(a[0]) - pt(lab)) ? b : a);
+      return [row[0], row[1]];
+    });
+    cur = +fsFig.dataset.fsIndex || 0;
+    // inside the timelapse: the same window as the slider track, so the marker sits right above the handle
+    if (bare && fsFig.dataset.fsT0) { first = +fsFig.dataset.fsT0; last = +fsFig.dataset.fsT1; }
+  };
+
+  // vertical layout: fixed px panels, 30px gaps (the date labels sit in them), shrunk to fit 85% of the screen
+  // bottom: just room for the date labels (+ slider); none in a timelapse, whose calendar axis sits just below
+  const TOP = 20, GAP = 30, BOTTOM = bare ? 6 : {{ if $zoom }}64{{ else }}22{{ end }}, MIN = 60;
+  const layout = () => {
+    const over = TOP + GAP * (P.length - 1) + BOTTOM;
+    let hs = P.map(q => q.h || (q.type === "bar" ? 70 : 200));
+    if (!stack) hs = [el.clientHeight - TOP - BOTTOM];       // one record: the panel fills the chart's height
+    else {
+      const room = 0.85 * innerHeight - over, sum = hs.reduce((a, b) => a + b, 0);
+      if (sum > room) hs = hs.map(h => Math.max(MIN, Math.round(h * room / sum)));
+    }
+    const tops = hs.map((_, i) => TOP + hs.slice(0, i).reduce((a, b) => a + b, 0) + GAP * i);
+    return { hs, tops, total: over + hs.reduce((a, b) => a + b, 0) };
+  };
+  const fit = () => { if (stack) el.style.height = layout().total + "px"; };
+
+  // the marker: filled dot with its value, dashed line down the panel (no animation: it jumps, as the photos do)
+  const markSeries = p => {
+    const col = P[L].color || p.line, s = shots[cur];
+    return { id: "fs-mark", type: "scatter", xAxisIndex: L, yAxisIndex: L, data: s ? [s] : [], z: 20,
+             symbolSize: 10, itemStyle: { color: col, borderColor: p.panel, borderWidth: 2 }, animation: false, silent: true,
+             label: { show: true, position: "top", distance: 8, color: p.text, fontFamily: p.font, fontWeight: "bold",
+                      backgroundColor: p.panel, padding: [2, 4], formatter: q => tsVal(q.value[1], P[L].units) },
+             markLine: { silent: true, symbol: "none", animation: false, label: { show: false },
+                         lineStyle: { color: col, type: "dashed", width: 1, opacity: 0.7 },
+                         data: s ? [{ xAxis: s[0] }] : [] } };
+  };
+
+  // the whole option from the current palette and width, so theme flips, the scale switch and
+  // crossing the narrow (phone) breakpoint can rebuild it
+  const build = () => {
+    const narrow = tsNarrow(el), p = tsPal(), { left, right, panel, axis, ylabel, yname, text, tip, zoom } = tsLook(p, narrow);
+    const { hs, tops } = layout(), width = () => el.clientWidth - left - right;
+    // a timelapse chart is short: its title goes rotated beside the axis when it fits the plot height
+    // (12px, ECharts' axis-name size), else inside the plot, top left
+    const tw = s => { const g = (tw.g ||= document.createElement("canvas").getContext("2d")); g.font = `12px ${p.font}`; return g.measureText(s).width; };
+    const rotated = i => !stack && (!bare || tw(title(P[i])) <= hs[i]);
+    ctl?.row.classList.toggle("narrow", narrow);
+    // in a timelapse, the slider rail follows the plot margins (CSS .fs-narrow); re-fit its labels on a change
+    if (bare && fsFig && fsFig.classList.contains("fs-narrow") !== narrow) {
+      fsFig.classList.toggle("fs-narrow", narrow);
+      requestAnimationFrame(() => dispatchEvent(new Event("resize")));
+    }
+    const opt = {
+      textStyle: text,
+      // one date header for all panels; values carry their units
+      // (the frame dots and marker of a followed timelapse stay out of it)
+      tooltip: { trigger: "axis", ...tip, formatter: ps => (ps = ps.filter(q => q.seriesIndex < P.length)).length ? [ps[0].axisValueLabel, ...ps.map(q =>
+        `${q.marker}${P[q.seriesIndex].ytitle}<b style="float:right;margin-left:20px">${tsVal(q.value[1], P[q.seriesIndex].units)}</b>`)].join("<br>") : "" },
+      axisPointer: { link: [{ xAxisIndex: "all" }] },
+      grid: [], xAxis: [], yAxis: [], series: [], graphic: []
+    };
+    P.forEach((q, i) => {
+      const lg = q.scale ? q.scale === "log" : follows[i] && log, bar = q.type === "bar", col = q.color || (bar ? p.bar : p.line);
+      opt.grid.push({ left, right, top: tops[i], height: hs[i], ...panel });
+      // every panel gets its own date labels underneath, on the same window
+      opt.xAxis.push({ type: "time", gridIndex: i, min: first, max: last, ...axis, position: "bottom",
+                       axisLine: { ...axis.axisLine, onZero: false }, ...tsTime(p, narrow, { chart: () => c, width }),
+                       ...(bare && { axisLabel: { show: false } }) });
+      opt.yAxis.push({ type: lg ? "log" : "value", gridIndex: i, ...axis, axisLabel: ylabel,
+                       ...(hs[i] < 100 && { splitNumber: 2 }),           // 2-3 ticks fit a short panel
+                       ...(lg && { min: logmins[i] }),
+                       // one record: the usual rotated title; a stack (or a title too long for a timelapse chart): inside the panel (below)
+                       ...(rotated(i) && { name: title(q), ...yname }) });
+      opt.series.push(bar
+        ? { type: "bar", xAxisIndex: i, yAxisIndex: i, data: D[i], color: col, large: true, barMaxWidth: 6 }
+        : { type: "line", xAxisIndex: i, yAxisIndex: i, data: D[i], showSymbol: false, sampling: "lttb", color: col,
+            areaStyle: { opacity: q.fill } });
+      // stacked panels (and a timelapse chart whose title is too long): the title reads across, inside the top-left corner, at any height
+      if (!rotated(i) && title(q)) opt.graphic.push({ type: "text", left: left + 8, top: tops[i] + 6, z: 100, silent: true,
+        style: { text: title(q), fill: p.text, font: `${narrow ? 11 : 12}px ${p.font}`, backgroundColor: p.panel, padding: [2, 4] } });
+    });
+
+    // + the followed timelapse: every frame's date as a small hollow dot, then the marker
+    if (fsFig) opt.series.push(
+      { type: "scatter", xAxisIndex: L, yAxisIndex: L, data: shots, z: 15, symbolSize: 6, silent: true, animation: false,
+        itemStyle: { color: p.panel, borderColor: P[L].color || p.line, borderWidth: 1.5 } },
+      markSeries(p));
+
+    {{ if $zoom }}
+    // + zoom handles, bound to every x axis; the slider preview draws the first series on the
+    // first listed axis, so list the first line panel first
+    const lead = Math.max(0, P.findIndex(q => q.type !== "bar"));
+    const ax = [lead, ...P.map((_, i) => i).filter(i => i !== lead)];
+    // slider: 30px box plus the 7px move handle ECharts draws above it; bottom 8 keeps all of it on the canvas
+    opt.dataZoom = [{ type: "slider", xAxisIndex: ax, bottom: 8, ...zoom }, { type: "inside", xAxisIndex: ax }];
+    {{ end }}
+    return opt;
+  };
+
+  // control corner: the switch moves the line panels that follow it (see `follows`)
+  ctl = tsControls("{{ $id }}", { download: {{ $dl }}, png: {{ $png }}, scale: {{ $sw }} && follows.some(Boolean), log });
+
+  await tsReady;
+  if (fsFig) follow();
+  // inside a timelapse the control row goes under the slider: photos, chart, slider, buttons, caption
+  if (bare) fsFig.querySelector(".fs-controls").after(ctl.row);
+  fit();
+  c = echarts.init(el, null, { locale: tsLocale });
+  c.setOption(build());
+  tsFit(c, el, () => tsReplace(c, build()));
+  tsOnTheme(() => tsReplace(c, build()));
+  // a stack's height follows the screen: re-fit when the window changes width (window resize,
+  // phone rotation) or a lot of height, but not on the small height changes phones make while
+  // scrolling (address bar)
+  if (stack) {
+    let w = innerWidth, h = innerHeight;
+    addEventListener("resize", () => {
+      if (innerWidth === w && Math.abs(innerHeight - h) < 150) return;
+      w = innerWidth; h = innerHeight; fit(); c.resize(); tsReplace(c, build());
+    });
+  }
+
+  ctl.onScale = v => { log = v; tsReplace(c, build()); };
+
+  if (fsFig) {
+    // the slider moves the marker...
+    fsFig.addEventListener("fs:change", e => { cur = e.detail.index; c.setOption({ series: [markSeries(tsPal())] }); });
+    // ...and a click on the marked panel jumps the slider to the nearest photo
+    c.getZr().on("click", e => {
+      if (!c.containPixel({ gridIndex: L }, [e.offsetX, e.offsetY])) return;
+      const x = c.convertFromPixel({ gridIndex: L }, [e.offsetX, e.offsetY])[0], pt = s => echarts.number.parseDate(s);
+      let i = 0; shots.forEach((s, j) => { if (Math.abs(pt(s[0]) - x) < Math.abs(pt(shots[i][0]) - x)) i = j; });
+      fsFig.dispatchEvent(new CustomEvent("fs:goto", { detail: { index: i } }));
+    });
+  }
+
+  {{ with and $zoom ($c.Get "presets") }}
+  // + presets in the lower left: "all" or <n><d|m|y>, counted back from the last date
+  const unit = { d: 864e5, m: 30.44 * 864e5, y: 365.25 * 864e5 };
+  for (const k of "{{ . }}".split(",").map(s => s.trim())) {
+    const m = k.match(/^(\d+)([dmy])$/), b = document.createElement("button");
+    b.textContent = m ? `${m[1]} ${tsT.unit[m[2]]}` : tsT.all;
+    b.onclick = () => {
+      c.dispatchAction({ type: "dataZoom", endValue: last,
+                         startValue: m ? Math.max(first, last - m[1] * unit[m[2]]) : first });
+      ctl.left.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    };
+    ctl.left.append(b);
+  }
+  const clear = () => ctl.left.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+  c.getZr().on("mousedown", clear);
+  c.getZr().on("mousewheel", clear);
+  {{ end }}
+
+  ctl.png = () => tsPNG(c, "{{ $c.Get "name" | default "series" }}");
+
+  // inside a timelapse the PNG is what the reader sees: the photo shown with its date tag, the chart
+  // under it (marker on that date), a credit line. A photo on another host must allow it (a CORS rule
+  // there, e.g. R2); without one the browser won't let the page read it, and the button saves the chart alone.
+  if (bare) ctl.png = async () => {
+    const name = "{{ $c.Get "name" | default "series" }}";
+    try {
+      const shown = fsFig.querySelector(".fs-frame.is-active"), im = new Image();
+      if (new URL(shown.src, location.href).origin !== location.origin) {
+        im.crossOrigin = "anonymous";                                 // fresh copy, asked for with CORS
+        im.src = shown.src + (shown.src.includes("?") ? "&" : "?") + "export";
+      } else im.src = shown.src;
+      await im.decode();
+      const k = 2, p = tsPal(), bg = tsBg(), W = el.clientWidth * k, ph = Math.round(W * im.naturalHeight / im.naturalWidth);
+      const chart = c.getRenderedCanvas({ pixelRatio: k, backgroundColor: bg });
+      const gap = 10 * k, foot = 28 * k;
+      const cv = Object.assign(document.createElement("canvas"), { width: W, height: ph + gap + chart.height + foot });
+      const g = cv.getContext("2d");
+      g.fillStyle = bg; g.fillRect(0, 0, cv.width, cv.height);
+      g.drawImage(im, 0, 0, W, ph);
+      // the date tag, as on the page (.fs-tag: white caps on 55% black)
+      const tag = fsFig.querySelector(".fs-tag");
+      if (tag) {
+        const t = tag.textContent.trim().toUpperCase();
+        g.font = `${12 * k}px ${p.font}`; g.letterSpacing = `${0.36 * k}px`; g.textBaseline = "middle";
+        g.fillStyle = "rgba(0, 0, 0, 0.55)"; g.fillRect(10 * k, 10 * k, g.measureText(t).width + 20 * k, 20 * k);
+        g.fillStyle = "#fff"; g.fillText(t, 20 * k, 20 * k);
+      }
+      g.drawImage(chart, 0, ph + gap);
+      const credit = fsFig.querySelector("figcaption .credit")?.textContent.replace(/\s+/g, " ").trim();
+      if (credit) {
+        g.font = `${12 * k}px ${p.font}`; g.letterSpacing = "0px"; g.textBaseline = "middle"; g.fillStyle = p.axis;
+        g.fillText(credit, 10 * k, cv.height - foot / 2);
+      }
+      tsSave(cv.toDataURL("image/png"), name + ".png");               // throws if the photo wasn't readable
+    } catch (err) {
+      console.warn("timelapse PNG: the photo can't be read (no CORS rule on its host?); saving the chart alone.", err);
+      tsPNG(c, name);
+    }
+  };
+
+  // download: the visible window only (the slider keeps it as start/end percent); one column per
+  // panel, named after its title ("value" for a single record)
+  ctl.download = () => {
+    const z = c.getOption().dataZoom?.[0];
+    const lo = z ? first + (last - first) * z.start / 100 : first, hi = z ? first + (last - first) * z.end / 100 : last;
+    const cols = D.map(d => new Map(d.map(x => [t(x), x[1]])));
+    const dates = [...new Set(D.flatMap(d => d.map(t)))].filter(x => x >= lo && x <= hi).sort((a, b) => a - b);
+    const head = stack ? P.map((q, i) => (q.ytitle || `value${i + 1}`).replace(/[,"\n]/g, " ")) : ["value"];
+    tsCSV("{{ $c.Get "name" | default "series" }}", ["date", ...head], dates.map(x => [tsDate(x), ...cols.map(m => m.get(x))]));
+  };
+})();
+</script>
+{{ if not $bare }}{{ partial "chart-figure.html" (dict "part" "close" "ctx" $c) }}{{ end }}

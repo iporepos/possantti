@@ -194,11 +194,11 @@
 - id: "chart.median"
   translation: "Median"
 
-- id: "chart.rain"
-  translation: "Rainfall (mm)"
-
 - id: "chart.download"
   translation: "Download CSV"
+
+- id: "chart.png"
+  translation: "Download PNG"
 
 - id: "chart.unit_d"
   translation: "d"
