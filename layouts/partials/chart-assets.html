@@ -90,6 +90,38 @@
 
   const fade = (c, a) => /^#[0-9a-f]{6}$/i.test(c) ? c + Math.round(a * 255).toString(16).padStart(2, "0") : c;
 
+  // time X axis that thins its labels instead of crowding (goes after ...axis):
+  // - a tick at every year at most (maxInterval), so long records keep one tick per year;
+  // - spans of 2+ years label only 1 January ticks, every 1, 2, 5, 10... years so labels
+  //   stay >= 44px apart (reads the zoomed extent, so zooming in brings the years back);
+  //   the other ticks stay, unlabelled;
+  // - shorter spans: month names, the year on January, day numbers in between;
+  //   months: true always labels months (fold=year runs on a common year);
+  // - every label in regular weight (ECharts bolds year labels by default) and no labels
+  //   at the raw data edges (they printed "02:00", "29" or a doubled year).
+  // o: { chart: () => echarts instance, width: () => plot width in px, utc, months }
+  const YEAR = 365.25 * 864e5;
+  window.tsTime = (p, narrow, o) => ({
+    maxInterval: YEAR,
+    axisLabel: {
+      color: p.axis, ...(narrow && { fontSize: 11 }), showMinLabel: false, showMaxLabel: false, hideOverlap: true,
+      formatter: v => {
+        const d = new Date(v), Y = o.utc ? d.getUTCFullYear() : d.getFullYear(),
+              M = o.utc ? d.getUTCMonth() : d.getMonth(), D = o.utc ? d.getUTCDate() : d.getDate();
+        const fmt = f => echarts.time.format(v, f, o.utc, tsLocale);
+        if (o.months) return D === 1 ? fmt("{MMM}") : "";
+        const ext = o.chart()?.getModel().getComponent("xAxis", 0)?.axis.scale.getExtent();
+        const years = ext ? (ext[1] - ext[0]) / YEAR : 0;
+        if (years >= 2) {
+          if (M !== 0 || D !== 1) return "";
+          const per = o.width() / years, step = [1, 2, 5, 10, 20, 50].find(s => per * s >= 44) || 100;
+          return Y % step ? "" : String(Y);
+        }
+        return D !== 1 ? fmt("{d}") : M === 0 ? String(Y) : fmt("{MMM}");
+      }
+    }
+  });
+
   // shared look: axis lines, inward ticks, pale panel, vertical Y titles, site font.
   // narrow: plot margins 54 / 10 instead of 72 / 18 (room for 5-digit labels like 10.000), axis labels 11px, Y title 12px and closer
   window.tsLook = (p, narrow = false) => ({

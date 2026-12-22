@@ -75,7 +75,7 @@
 
   const color = "{{ .Get "color" }}";
   const el = document.getElementById("{{ $id }}"), logmin = tsLogMin({{ .Get "logmin" | default 0 | float }}, ...Object.values(series));
-  let ctl = null;
+  let ctl = null, c = null;
   // the whole option from the current palette, width and state (highlight, hover, scale)
   const build = () => {
     const narrow = tsNarrow(el), p = tsPal(), { left, right, panel, axis, ylabel, yname, text } = tsLook(p, narrow), hi = color || p.line;
@@ -86,16 +86,17 @@
                 itemWidth: 22, backgroundColor: p.panel, textStyle: { color: p.text },     // legend sits inside the frame
                 itemStyle: { opacity: 0 } },   // marker = the line alone (solid / dashed, from lineStyle), no dot: the lines have no symbols
       grid:  { left, right, top: 20, bottom: 36, ...panel },
-      xAxis: { type: "time", ...axis{{ if $fold }}, axisLabel: { ...axis.axisLabel, formatter: "{MMM}" }{{ end }} },
+      xAxis: { type: "time", ...axis,
+               ...tsTime(p, narrow, { chart: () => c, width: () => el.clientWidth - left - right, utc: true, months: {{ $fold }} }) },
       yAxis: { type: log ? "log" : "value", name: ytitle, ...yname, ...axis, axisLabel: ylabel, ...(log && { min: logmin }) },
       series: [
         ...names.map(n => {
-          const on = n === pick, hv = n === hover && !on, c = on ? hi : hv ? p.hot : p.muted;
+          const on = n === pick, hv = n === hover && !on, col = on ? hi : hv ? p.hot : p.muted;
           // `color` too, not just lineStyle: the legend marker takes the series colour, and
           // without it ECharts falls back to its default palette (a random-looking slot)
-          return { name: n, type: "line", data: series[n], symbol: "none", triggerLineEvent: true, color: c,
+          return { name: n, type: "line", data: series[n], symbol: "none", triggerLineEvent: true, color: col,
                    emphasis: { disabled: true }, z: on ? 10 : hv ? 9 : 2,
-                   lineStyle: { color: c, width: on ? 2.4 : hv ? 2 : 1,
+                   lineStyle: { color: col, width: on ? 2.4 : hv ? 2 : 1,
                                 opacity: on || hv ? 1 : hover ? 0.15 : 0.35 } };
         }),
         {{ if $median }}{ name: MED, type: "line", data: median, symbol: "none", silent: true, z: 8, color: p.text,
@@ -108,7 +109,7 @@
   ctl = tsControls("{{ $id }}", { download: {{ $dl }}, scale: {{ $sw }}, log });
 
   await tsReady;
-  const c = echarts.init(el, null, { locale: tsLocale });
+  c = echarts.init(el, null, { locale: tsLocale });
   c.setOption(build());
   tsFit(c, el, () => c.setOption(build(), true));
   tsOnTheme(() => c.setOption(build(), true));

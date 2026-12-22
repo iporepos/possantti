@@ -46,7 +46,7 @@
   const color = "{{ .Get "color" }}";
   let log = {{ $log }};
   const el = document.getElementById("{{ $id }}"), logmin = tsLogMin({{ .Get "logmin" | default 0 | float }}, d);
-  let ctl = null;
+  let ctl = null, c = null;
 
   // the whole option from the current palette and width, so theme flips, the scale switch and
   // crossing the narrow (phone) breakpoint can rebuild it
@@ -59,7 +59,8 @@
       textStyle: text,
       tooltip: { trigger: "axis", ...tip },
       grid:  [{ left, right, top: 20, bottom: {{ if $zoom }}62{{ else }}36{{ end }}, ...panel }],
-      xAxis: [{ type: "time", gridIndex: 0, ...axis }],
+      xAxis: [{ type: "time", gridIndex: 0, ...axis,
+                ...tsTime(p, narrow, { chart: () => c, width: () => el.clientWidth - left - right }) }],
       yAxis: [{ type: log ? "log" : "value", gridIndex: 0, name: "{{ $ytitle }}", ...yname, ...axis, axisLabel: ylabel,
                 ...(log && { min: logmin }) }],
       series: [{ type: "line", data: d, showSymbol: false, sampling: "lttb", color: color || p.line,
@@ -88,7 +89,7 @@
   ctl = tsControls("{{ $id }}", { download: {{ $dl }}, scale: {{ $sw }}, log });
 
   await tsReady;
-  const c = echarts.init(el, null, { locale: tsLocale });
+  c = echarts.init(el, null, { locale: tsLocale });
   c.setOption(build());
   tsFit(c, el, () => tsReplace(c, build()));
   tsOnTheme(() => tsReplace(c, build()));
