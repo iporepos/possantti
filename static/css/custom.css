@@ -349,7 +349,8 @@ html.dark .carousel-item {
   cursor: ns-resize;
 }
 
-.baf-tag {
+/* Image tags: before / after labels, and the frame sliders' date or name tag (.fs-tag below). */
+.baf-tag, .fs-tag {
   position: absolute;
   top: 10px;
   padding: 2px 10px;
@@ -409,18 +410,10 @@ html.dark .carousel-item {
 /* Controls follow the chart look (`timeseries`, `ensemble`; --chart-* vars in the charts block
    below): frame label like the chart tooltip, control row in axis grey that turns to the
    accent when active, rail drawn as an axis line with ticks, thumb like the chart zoom handle. */
+/* Same look as the before / after tags (.baf-tag above). */
 .fs-tag {
-  position: absolute;
-  top: 10px;
   left: 10px;
-  padding: 4px 9px;
-  font-family: var(--chart-font);
-  font-size: 13px;
   font-variant-numeric: tabular-nums;
-  color: var(--chart-text);
-  background: var(--chart-tip-bg);
-  border: 1px solid var(--chart-tip-border);
-  pointer-events: none;
 }
 
 .fs-controls {
@@ -473,6 +466,14 @@ html.dark .carousel-item {
   box-shadow: 6px 0 0 currentColor;
   transform: translate(-150%, -50%);
 }
+
+/* Timelapse with a chart (`series`): the slider rail lines up with the plot area above it,
+   so the handle sits right under the marker. Rail start = margin + 30px play + 8px gap + 10px
+   track padding = the chart's left margin (72px; 54px narrow, tsLook); rail end = margin + 10px
+   = its right margin (18px; 10px narrow). Tight under the chart, which draws no date labels. */
+.frameslider.has-chart .fs-controls { margin: 2px 8px 0 24px; }
+.frameslider.has-chart.fs-narrow .fs-controls { margin-left: 6px; margin-right: 0; }
+.frameslider.has-chart .fs-chart { margin-top: 10px; }
 
 .fs-track {
   flex: 1;
@@ -585,7 +586,7 @@ html.dark .carousel-item {
   --chart-axis: #6b7886;       /* axis lines, ticks, tick labels, control row */
   --chart-text: #434648;       /* axis titles, tooltips, median line */
   --chart-line: var(--accent); /* single record, ensemble highlight */
-  --chart-rain: #8a8f96;
+  --chart-bar: #9583c6;        /* bar panels (rainfall): lilac */
   --chart-muted: #7b8794;      /* ensemble background series */
   --chart-hot: #c2571a;        /* ensemble series under the cursor */
   --chart-tip-bg: #fff;
@@ -597,7 +598,7 @@ html.dark {
   --chart-grid: #262935;
   --chart-axis: #767f87;
   --chart-text: #babdc4;
-  --chart-rain: #6c7280;
+  --chart-bar: #9d90d6;
   --chart-muted: #8a929b;
   --chart-hot: #ff9a5c;
   --chart-tip-bg: #1b1d25;
@@ -609,7 +610,7 @@ html.dark {
     --chart-grid: #262935;
     --chart-axis: #767f87;
     --chart-text: #babdc4;
-    --chart-rain: #6c7280;
+    --chart-bar: #9d90d6;
     --chart-muted: #8a929b;
     --chart-hot: #ff9a5c;
     --chart-tip-bg: #1b1d25;
@@ -621,11 +622,13 @@ html.dark {
   margin: 2rem auto;
 }
 
-/* Control row under every chart; left margin lines up with the plot (grid left: 72px). */
+/* Control row under every chart; left margin lines up with the plot (grid left: 72px).
+   Tight like the frame-slider controls: the canvas ends just under the date labels (or the
+   zoom slider), and buttons keep a ~30px-tall tap target with 6px vertical padding. */
 .ts-ctl {
   display: flex;
   align-items: center;
-  margin: -4px 18px 0 72px;
+  margin: 0 18px -4px 72px;   /* -4px: the caption tucks into the buttons' bottom padding */
   font-family: var(--chart-font);
   font-size: 13px;
   color: var(--chart-axis);
@@ -638,15 +641,15 @@ html.dark {
 }
 .ts-ctl button {
   font: inherit;
-  padding: 12px 10px;
+  padding: 6px 10px;
   border: 0;
   background: none;
   color: inherit;
   cursor: pointer;
   text-underline-offset: 4px;
 }
-.ts-ctl.narrow { margin: -4px 10px 0 54px; }   /* matches the narrow plot (tsLook) */
-.ts-ctl.narrow button { padding: 12px 6px; }
+.ts-ctl.narrow { margin: 0 10px -4px 54px; }   /* matches the narrow plot (tsLook) */
+.ts-ctl.narrow button { padding: 6px 6px; }
 .ts-ctl button:hover { color: var(--chart-text); }
 .ts-ctl button.on {
   color: var(--chart-line);
