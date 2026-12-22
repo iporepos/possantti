@@ -34,6 +34,22 @@
               marking where there is data (irregular photos, satellite passes). The
               tick labels then show only the current frame's date (any `labels`
               value but "none" acts as "active"). Default: none.
+    id        Name for the figure, so a chart can follow it: {{< timeseries follow="<id>" >}}
+              moves a marker along its line to the date of the frame shown, and a click
+              on the chart jumps the slider to the nearest frame. Default: none.
+  Params — a record under the photos (one figure: photos, chart, slider, chart buttons, caption):
+    series    Page-bundle file or URL, [[date, value], ...]: draws it between the photos and
+              the slider, its time window lined up with the slider's (use spacing="time",
+              usually with from / to / axis). A marker with its value jumps to the date of
+              the frame shown; hollow dots mark every frame's date; a click on the chart jumps
+              the slider to the nearest frame. Lin | Log, CSV and PNG under the slider.
+    series_height  Chart height (bare number = px). Default: 140.
+    ytitle, units, logmin, color, fill, type, scale, scaleswitch, download, png, name
+              As `timeseries` (units=false or absent: none). The title is rotated beside the
+              axis when it fits the chart height, else it sits inside the plot, top left.
+    dates     How date labels show on the image tag, the ticks and to screen readers —
+              "readable" (2026-10-10 -> 10 Oct 2026, pt-br 10 out 2026; 2024-04 -> Apr 2024)
+              | "iso" (as written). Labels that aren't dates stay as written. Default: readable.
     autoplay  Start playing like a GIF when the figure scrolls into view (pauses
               off-screen); stays stopped once the reader pauses or uses the
               track. Ignored under prefers-reduced-motion. Default: false.
@@ -46,6 +62,9 @@
 */}}
 {{ partial "frameslider.html" (dict
   "frames" .Inner
+  "id" (.Get "id")
+  "ctx" .
+  "series" (.Get "series")
   "spacing" (.Get "spacing" | default "time")
   "loop" (.Get "loop" | default "restart")
   "track_label" (i18n "timelapse.date" | default "Date")
@@ -55,6 +74,7 @@
   "from" (.Get "from")
   "to" (.Get "to")
   "axis" (.Get "axis")
+  "dates" (.Get "dates")
   "autoplay" (.Get "autoplay")
   "interval" (.Get "interval")
   "start" (.Get "start")

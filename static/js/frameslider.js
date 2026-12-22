@@ -27,6 +27,22 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
     return m[2] ? Date.UTC(+m[1], +m[2], 1) : Date.UTC(+m[1] + 1, 0, 1);
   };
   const times = labels.map(toTime);
+
+  // Dates read as "10 Oct 2026" (pt-br "10 out 2026"), "Oct 2026" or "2026" on the tag, the tick
+  // labels and for screen readers; other labels (variable names) stay as written. dates="iso"
+  // keeps the labels as written.
+  const lang = document.documentElement.lang || undefined;
+  const mon = new Intl.DateTimeFormat(lang, { month: 'short', timeZone: 'UTC' });
+  // short month without the trailing dot (pt-br "out.") and "Sep", as the charts write it (en-gb gives "Sept")
+  const monthAbbr = (t) => mon.format(t).replace(/\.$/, '').replace(/^Sept$/, 'Sep');
+  const readable = (s) => {
+    const m = parse(s);
+    if (!m) return s;
+    const month = m[2] ? monthAbbr(Date.UTC(+m[1], +m[2] - 1, 1)) : '';
+    return [m[3] ? +m[3] : '', month, m[1]].filter(Boolean).join(' ');
+  };
+  const shown = fig.dataset.fsDates === 'iso' ? labels : labels.map(readable);
+  ticks.forEach((t, i) => { t.querySelector('.fs-tick-label').textContent = shown[i]; });
   const t0 = Math.min(times[0], toTime(fig.dataset.fsFrom) || Infinity);
   const t1 = Math.max(times[n - 1], endTime(fig.dataset.fsTo) || -Infinity);
   const useTime = fig.dataset.fsSpacing !== 'even' && n > 1
@@ -35,6 +51,8 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
     : useTime ? (times[i] - t0) / (t1 - t0) * 100
     : i / (n - 1) * 100);
   ticks.forEach((t, i) => { t.style.left = pos[i] + '%'; });
+  // the track's time window, for a chart drawn inside the figure (timelapse `series`)
+  if (useTime) { fig.dataset.fsT0 = t0; fig.dataset.fsT1 = t1; }
 
   // Calendar axis (axis="month" | "year" | "auto"; spacing="time" only): regular
   // ticks hang below the rail at each month or year start, with the month or year
@@ -47,8 +65,6 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
   if (axisMode) {
     fig.classList.add('has-axis');
     const yearly = axisMode === 'year' || (axisMode === 'auto' && t1 - t0 > 2 * 366 * 864e5);
-    const monthName = new Intl.DateTimeFormat(document.documentElement.lang || undefined,
-      { month: 'short', timeZone: 'UTC' });
     const at = (t) => (t - t0) / (t1 - t0) * 100;
     const add = (cls, left, text) => {
       const el = document.createElement('span');
@@ -67,7 +83,7 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
       const b = yearly ? Date.UTC(y + 1, 0, 1) : Date.UTC(y, m + 1, 1);
       if (a >= t0) add('fs-axis-tick', at(a));
       // January shows the year, so a multi-year month axis stays readable.
-      const text = yearly || m === 0 ? String(y) : monthName.format(a).replace(/\.$/, '');
+      const text = yearly || m === 0 ? String(y) : monthAbbr(a);
       axisLabels.push(add('fs-axis-label', (at(Math.max(a, t0)) + at(Math.min(b, t1))) / 2, text));
       if (yearly || m === 11) { y += 1; m = 0; } else { m += 1; }
       a = b;
@@ -159,11 +175,14 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
     ticks.forEach((t, j) => t.classList.toggle('is-active', j === current));
     thumb.style.left = pos[current] + '%';
     if (followsActive) onlyActive();
-    if (tag) tag.textContent = labels[current];
+    if (tag) tag.textContent = shown[current];
     track.setAttribute('aria-valuenow', current + 1);
-    track.setAttribute('aria-valuetext', labels[current]);
+    track.setAttribute('aria-valuetext', shown[current]);
     // Warm the next frame so playback doesn't flash an unloaded image.
     warm((current + 1) % n);
+    // Tell anything that follows this slider (a `timeseries follow="<id>"` chart) which frame is up.
+    fig.dataset.fsIndex = current;
+    fig.dispatchEvent(new CustomEvent('fs:change', { detail: { index: current, label: labels[current] } }));
   };
 
   // Next frame while playing. "restart" wraps from the last frame to the
@@ -247,6 +266,12 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
     else return;
     stop();
     e.preventDefault();
+  });
+
+  // ...and let it drive the slider back: a click on the chart jumps to the nearest frame.
+  fig.addEventListener('fs:goto', (e) => {
+    const i = e.detail && e.detail.index;
+    if (i >= 0 && i < n && i !== current) { stop(); show(i); }
   });
 
   show(current);

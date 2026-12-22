@@ -5,6 +5,11 @@
   track label read by screen readers.
 */}}
 {{ $lang := site.Language.Lang }}
+{{/* Optional chart between the photos and the slider (timelapse `series`): needs the shortcode
+     as .ctx for its params, and a figure id the chart can follow. */}}
+{{ $series := .series | default "" }}
+{{ $fid := .id | default "" }}
+{{ if and $series (not $fid) }}{{ $fid = printf "tl-%d" .ctx.Ordinal }}{{ end }}
 {{ $data := site.Data.images }}
 {{ $caption := .caption }}
 
@@ -59,6 +64,8 @@
 {{ $to := .to | default "" }}
 {{/* Optional calendar axis under the rail for spacing="time": "month" | "year" | "auto". */}}
 {{ $axis := .axis | default "" }}
+{{/* Date labels: "readable" (10 Oct 2026, set by the JS) | "iso" (as written). */}}
+{{ $dates := .dates | default "readable" }}
 {{ $autoplay := eq (printf "%v" .autoplay) "true" }}
 {{ $interval := .interval | default "1000" }}
 {{/* 1-based in the shortcode; clamped to the frame count. */}}
@@ -120,7 +127,7 @@
 {{/* As in `img` and the charts: the figure spans the text column and only .fs-body (image +
      controls) takes `width`, so caption percentages stay relative to the column
      (width_caption=100 = full column). */}}
-<figure class="frameslider" data-fs-spacing="{{ $spacing }}" data-fs-loop="{{ $loop }}" data-fs-labels="{{ $labels }}" data-fs-interval="{{ $interval }}" data-fs-start="{{ sub $start 1 }}"{{ with $from }} data-fs-from="{{ . }}"{{ end }}{{ with $to }} data-fs-to="{{ . }}"{{ end }}{{ with $axis }} data-fs-axis="{{ . }}"{{ end }}{{ if $autoplay }} data-fs-autoplay="true"{{ end }}>
+<figure class="frameslider{{ if $series }} has-chart{{ end }}"{{ with $fid }} id="{{ . }}"{{ end }} data-fs-spacing="{{ $spacing }}" data-fs-loop="{{ $loop }}" data-fs-labels="{{ $labels }}" data-fs-interval="{{ $interval }}" data-fs-start="{{ sub $start 1 }}"{{ with $from }} data-fs-from="{{ . }}"{{ end }}{{ with $to }} data-fs-to="{{ . }}"{{ end }}{{ with $axis }} data-fs-axis="{{ . }}"{{ end }}{{ if eq $dates "iso" }} data-fs-dates="iso"{{ end }}{{ if $autoplay }} data-fs-autoplay="true"{{ end }}>
   <div class="fs-body" style="width: {{ $width }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }};">
   <div class="fs-stage">
     {{ range $i, $f := . }}
@@ -130,6 +137,20 @@
       <span class="fs-tag" aria-live="polite">{{ (index . (sub $start 1)).label }}</span>
     {{ end }}
   </div>
+
+  {{ with $series }}
+    {{/* the record under the photos: same chart code as `timeseries`, bare (no figure of its own) */}}
+    {{ $c := $.ctx }}
+    {{ $src := . }}{{ with $c.Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end }}
+    {{ $units := printf "%v" ($c.Get "units" | default "") }}{{ if eq $units "false" }}{{ $units = "" }}{{ end }}
+    {{ $h := printf "%v" ($c.Get "series_height" | default "140") }}{{ if not (findRE "[a-zA-Z%]" $h) }}{{ $h = printf "%spx" $h }}{{ end }}
+    {{ $panel := dict "src" $src "type" ($c.Get "type" | default "line") "h" 0
+         "ytitle" ($c.Get "ytitle" | default "") "units" $units "scale" ""
+         "logmin" ($c.Get "logmin" | default 0 | float) "color" ($c.Get "color" | default "")
+         "fill" ($c.Get "fill" | default 0.12 | float) }}
+    {{ partial "timeseries-chart.html" (dict "ctx" $c "panels" (slice $panel) "stack" false
+         "bare" true "id" (printf "%s-chart" $fid) "follow" $fid "height" $h) }}
+  {{ end }}
 
   <div class="fs-controls">
     {{ if $play }}
