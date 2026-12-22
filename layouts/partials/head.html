@@ -44,12 +44,17 @@
     <meta name="color-scheme" content="light dark">
 
 
-    {{/* Katex support (enabled on specific pages). See 'helpers/katex.html' for more info.
-         A page can opt out with `math: false` in its front matter, e.g. pages quoting
-         Brazilian currency (R$), where auto-render would read `$...$` pairs as math. */}}
+    {{/* KaTeX (self-hosted, layouts/partials/helpers/katex.html), only on pages with math.
+         With params.math on, a page loads it when its content has $...$ or $$...$$: the
+         passthrough render hook (layouts/_markup/render-passthrough.html) sets the page's
+         "hasMath" flag, and .WordCount renders the content first so the flag is set before
+         this check. Front matter overrides: `math: true` forces it, `math: false` opts out,
+         e.g. pages quoting Brazilian currency (R$), where auto-render would read `$...$`
+         pairs as math. */}}
 
-    {{- $math := .Site.Params.math -}}
-    {{- if isset .Params "math" }}{{ $math = .Params.math }}{{ end -}}
+    {{- $math := false -}}
+    {{- if isset .Params "math" }}{{ $math = .Params.math -}}
+    {{- else if .Site.Params.math }}{{ $noop := .WordCount }}{{ $math = .Store.Get "hasMath" }}{{ end -}}
     {{- if $math }}{{ partial "helpers/katex.html" . -}}{{- end -}}
 
     {{/* Google analytics script. See hugo.toml to enable/disable this. */}}

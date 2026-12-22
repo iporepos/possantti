@@ -1,0 +1,5 @@
+{{- /* Passthrough math ($...$ and $$...$$, see markup.goldmark.extensions.passthrough in
+       hugo.toml): written back unchanged for KaTeX's auto-render in the browser, and the page
+       is flagged so layouts/partials/head.html loads KaTeX only where there is math. */ -}}
+{{- .Page.Store.Set "hasMath" true -}}
+{{- if eq .Type "block" }}$${{ .Inner }}$${{ else }}${{ .Inner }}${{ end -}}

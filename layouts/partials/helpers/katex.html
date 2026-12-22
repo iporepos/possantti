@@ -1,0 +1,18 @@
+{{/* Override of the theme's helpers/katex.html: same KaTeX 0.16.9 and auto-render setup, but
+     self-hosted in static/js/vendor/katex-0.16.9/ (from the npm package; the files match the
+     theme's SRI hashes; MIT LICENSE alongside). Only the woff2 fonts are kept: the CSS lists
+     woff and ttf as fallbacks that current browsers never request.
+     Loaded from layouts/partials/head.html only on pages with math (see there).
+     The delimiters must stay in sync with markup.goldmark.extensions.passthrough in hugo.toml. */}}
+<link rel="stylesheet" href="{{ "js/vendor/katex-0.16.9/katex.min.css" | relURL }}">
+
+<!-- KaTeX is deferred to speed up page rendering -->
+<script defer src="{{ "js/vendor/katex-0.16.9/katex.min.js" | relURL }}"></script>
+
+<!-- Auto-render: finds $...$ and $$...$$ in the page text and renders them -->
+<script defer src="{{ "js/vendor/katex-0.16.9/contrib/auto-render.min.js" | relURL }}" onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ]
+    });"></script>

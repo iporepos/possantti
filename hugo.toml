@@ -60,8 +60,8 @@ enableRobotsTXT = true # layouts/robots.txt: allow all crawlers (incl. AI search
   [markup.goldmark.extensions.passthrough]
     enable = true
     [markup.goldmark.extensions.passthrough.delimiters]
-      # Must stay in sync with the KaTeX auto-render delimiters in the theme's
-      # layouts/partials/helpers/katex.html, which declares only $ and $$.
+      # Must stay in sync with the KaTeX auto-render delimiters in
+      # layouts/partials/helpers/katex.html (override of the theme's), which declares only $ and $$.
       # Listing \( or \[ here would pass them through raw and print them
       # literally, since nothing would then render them.
       inline = [['$', '$']]
