@@ -4,7 +4,10 @@
   either shortcode (.HasShortcode; a .Page.Store flag set from the shortcodes survives
   `hugo server` rebuilds, so the assets went missing after the first edit).
 
-  ECharts (pinned, deferred so it doesn't block the first paint) from jsDelivr, the page
+  ECharts 5.6.0, self-hosted in static/js/vendor/echarts-5.6.0/ (from the npm package, with
+  its Apache-2.0 LICENSE and NOTICE; no third-party request), deferred so it doesn't block
+  the first paint. To update: drop the new dist/echarts.min.js in a new versioned folder and
+  change the path below. Also the page
   language's labels and month names (i18n `chart.*`), and helpers on window:
     tsReady    promise: resolves once ECharts has loaded (await it before echarts.init)
     tsPal      site colours, read from the --chart-* variables in static/css/custom.css
@@ -21,7 +24,7 @@
     tsReplace  swap a chart's option but keep the reader's zoom window
     tsCSV, tsDate  CSV download built in the browser
 */}}
-<script defer id="echarts-js" src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+<script defer id="echarts-js" src="{{ "js/vendor/echarts-5.6.0/echarts.min.js" | relURL }}"></script>
 <script>
 (() => {
   // labels in the page language
