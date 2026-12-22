@@ -126,8 +126,10 @@
      instead) — JS reads this attribute on load and sets --baf-pos itself. */}}
 {{ $position := .position | default "50" }}
 
-<figure class="before-after" style="width: {{ $width }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }};">
-  <div class="baf-stage{{ if eq $direction "vertical" }} baf-vertical{{ end }}" data-baf-ruler="{{ $ruler }}" data-baf-direction="{{ $direction }}" data-baf-position="{{ $position }}" tabindex="0" role="slider" aria-label="Before and after image comparison" aria-orientation="{{ $direction }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $position }}">
+{{/* As in `img`: the figure spans the text column and only the stage takes `width`, so
+     caption percentages stay relative to the column (width_caption=100 = full column). */}}
+<figure class="before-after">
+  <div style="width: {{ $width }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }};" class="baf-stage{{ if eq $direction "vertical" }} baf-vertical{{ end }}" data-baf-ruler="{{ $ruler }}" data-baf-direction="{{ $direction }}" data-baf-position="{{ $position }}" tabindex="0" role="slider" aria-label="Before and after image comparison" aria-orientation="{{ $direction }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $position }}">
     <img class="baf-after" src="{{ $afterSrc }}" alt="{{ $afterAlt }}" draggable="false">
     <img class="baf-before" src="{{ $beforeSrc }}" alt="{{ $beforeAlt }}" draggable="false">
     <span class="baf-tag baf-tag-before">{{ $beforeLabel }}</span>

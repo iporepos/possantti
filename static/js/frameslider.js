@@ -12,24 +12,92 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
   // Tick positions (0-100). "time" spacing places each tick by its real date,
   // so jumps in the series (e.g. missing satellite passes) show as gaps; any
   // label that isn't YYYY, YYYY-MM or YYYY-MM-DD falls back to even spacing.
+  // The track runs from the first to the last frame, or over a wider from / to
+  // range (e.g. from=2026 to=2026 for the whole year); `to` given as YYYY or
+  // YYYY-MM means the end of that year or month. Frames never fall off the track.
+  const parse = (s) => /^(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?$/.exec((s || '').trim());
   const toTime = (s) => {
-    const m = /^(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?$/.exec(s.trim());
+    const m = parse(s);
     return m ? Date.UTC(+m[1], (+m[2] || 1) - 1, +m[3] || 1) : NaN;
   };
+  const endTime = (s) => {
+    const m = parse(s);
+    if (!m) return NaN;
+    if (m[3]) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    return m[2] ? Date.UTC(+m[1], +m[2], 1) : Date.UTC(+m[1] + 1, 0, 1);
+  };
   const times = labels.map(toTime);
+  const t0 = Math.min(times[0], toTime(fig.dataset.fsFrom) || Infinity);
+  const t1 = Math.max(times[n - 1], endTime(fig.dataset.fsTo) || -Infinity);
   const useTime = fig.dataset.fsSpacing !== 'even' && n > 1
-    && times.every(Number.isFinite) && times[n - 1] > times[0];
+    && times.every(Number.isFinite) && t1 > t0;
   const pos = labels.map((_, i) => n === 1 ? 50
-    : useTime ? (times[i] - times[0]) / (times[n - 1] - times[0]) * 100
+    : useTime ? (times[i] - t0) / (t1 - t0) * 100
     : i / (n - 1) * 100);
   ticks.forEach((t, i) => { t.style.left = pos[i] + '%'; });
+
+  // Calendar axis (axis="month" | "year" | "auto"; spacing="time" only): regular
+  // ticks hang below the rail at each month or year start, with the month or year
+  // centred in its span, while the frame ticks point up, marking where there is
+  // data (irregular photos, satellite passes). Data labels then show only the
+  // current frame's full date, in the same row; axis labels under it step aside.
+  // "auto" picks months for spans up to two years, years beyond.
+  const axisMode = useTime ? (fig.dataset.fsAxis || '') : '';
+  const axisLabels = [];
+  if (axisMode) {
+    fig.classList.add('has-axis');
+    const yearly = axisMode === 'year' || (axisMode === 'auto' && t1 - t0 > 2 * 366 * 864e5);
+    const monthName = new Intl.DateTimeFormat(document.documentElement.lang || undefined,
+      { month: 'short', timeZone: 'UTC' });
+    const at = (t) => (t - t0) / (t1 - t0) * 100;
+    const add = (cls, left, text) => {
+      const el = document.createElement('span');
+      el.className = cls;
+      el.style.left = left + '%';
+      if (text !== undefined) el.textContent = text;
+      el.setAttribute('aria-hidden', 'true');
+      rail.insertBefore(el, thumb);
+      return el;
+    };
+    const d0 = new Date(t0);
+    let y = d0.getUTCFullYear();
+    let m = yearly ? 0 : d0.getUTCMonth();
+    let a = Date.UTC(y, m, 1);
+    while (a < t1) {
+      const b = yearly ? Date.UTC(y + 1, 0, 1) : Date.UTC(y, m + 1, 1);
+      if (a >= t0) add('fs-axis-tick', at(a));
+      // January shows the year, so a multi-year month axis stays readable.
+      const text = yearly || m === 0 ? String(y) : monthName.format(a).replace(/\.$/, '');
+      axisLabels.push(add('fs-axis-label', (at(Math.max(a, t0)) + at(Math.min(b, t1))) / 2, text));
+      if (yearly || m === 11) { y += 1; m = 0; } else { m += 1; }
+      a = b;
+    }
+    if (a === t1) add('fs-axis-tick', 100);
+  }
 
   // Labels sit centred on their tick; one that would spill past the track
   // (the end labels) is nudged back inside just enough, so it keeps as much
   // room from its neighbour as it can. Then hide labels that would overlap
   // the previous visible one; the first and last always show. labels="ends"
-  // keeps only the first and last, labels="none" hides them all.
+  // keeps only the first and last, labels="none" hides them all, and
+  // labels="active" shows only the current frame's label, moving with it;
+  // labels="ends-active" adds the first and last, each dropped while the
+  // active label would overlap it. With a calendar axis, any mode but "none"
+  // acts as "active".
   const labelMode = fig.dataset.fsLabels || 'auto';
+  const followsActive = axisMode ? labelMode !== 'none'
+    : labelMode === 'active' || labelMode === 'ends-active';
+  const clear = (r, a) => r.right + 6 < a.left || r.left - 6 > a.right;
+  const onlyActive = () => {
+    const boxes = ticks.map(t => t.querySelector('.fs-tick-label'));
+    boxes.forEach((b, j) => b.classList.toggle('is-hidden', j !== current));
+    const a = boxes[current].getBoundingClientRect();
+    axisLabels.forEach(l => l.classList.toggle('is-hidden', !clear(l.getBoundingClientRect(), a)));
+    if (labelMode !== 'ends-active' || axisMode) return;
+    [0, n - 1].forEach(j => {
+      if (j !== current && clear(boxes[j].getBoundingClientRect(), a)) boxes[j].classList.remove('is-hidden');
+    });
+  };
   const fitLabels = () => {
     let lastRight = -Infinity;
     const boxes = ticks.map(t => t.querySelector('.fs-tick-label'));
@@ -41,6 +109,15 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
       if (shift) b.style.transform = `translateX(calc(-50% + ${shift}px))`;
       return { left: r.left + shift, right: r.right + shift };
     });
+    // Axis labels: drop any that would overlap the previous one (narrow screens).
+    let axisRight = -Infinity;
+    axisLabels.forEach(l => {
+      const r = l.getBoundingClientRect();
+      const crowded = r.left < axisRight + 6;
+      l.classList.toggle('is-crowded', crowded);
+      if (!crowded) axisRight = r.right;
+    });
+    if (followsActive) { onlyActive(); return; }
     const lastLeft = rects[n - 1].left;
     boxes.forEach((b, i) => {
       const r = rects[i];
@@ -81,6 +158,7 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
     frames.forEach((f, j) => f.classList.toggle('is-active', j === current));
     ticks.forEach((t, j) => t.classList.toggle('is-active', j === current));
     thumb.style.left = pos[current] + '%';
+    if (followsActive) onlyActive();
     if (tag) tag.textContent = labels[current];
     track.setAttribute('aria-valuenow', current + 1);
     track.setAttribute('aria-valuetext', labels[current]);
@@ -89,7 +167,7 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
   };
 
   // Next frame while playing. "restart" wraps from the last frame to the
-  // first (time series); "bounce" reverses at either end (variable sliders).
+  // first (timelapse); "bounce" reverses at either end (variable sliders).
   const bounce = fig.dataset.fsLoop === 'bounce';
   let dir = 1;
   // A frame still loading holds the current one for another tick instead of

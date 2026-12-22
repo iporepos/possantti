@@ -1,5 +1,5 @@
 {{/*
-  layouts/partials/frameslider.html — shared engine for the `timeseries` and
+  layouts/partials/frameslider.html — shared engine for the `timelapse` and
   `variable` shortcodes (static/js/frameslider.js). The wrappers only set
   defaults: spacing ("time" | "even"), loop ("restart" | "bounce") and the
   track label read by screen readers.
@@ -54,6 +54,11 @@
 {{ $play := ne (printf "%v" .play) "false" }}
 {{ $tag := ne (printf "%v" .tag) "false" }}
 {{ $labels := .labels | default "auto" }}
+{{/* Optional track range for spacing="time" (YYYY, YYYY-MM or YYYY-MM-DD), wider than the frames. */}}
+{{ $from := .from | default "" }}
+{{ $to := .to | default "" }}
+{{/* Optional calendar axis under the rail for spacing="time": "month" | "year" | "auto". */}}
+{{ $axis := .axis | default "" }}
 {{ $autoplay := eq (printf "%v" .autoplay) "true" }}
 {{ $interval := .interval | default "1000" }}
 {{/* 1-based in the shortcode; clamped to the frame count. */}}
@@ -112,7 +117,11 @@
 {{ end }}
 
 {{ with $frames }}
-<figure class="frameslider" style="width: {{ $width }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }};" data-fs-spacing="{{ $spacing }}" data-fs-loop="{{ $loop }}" data-fs-labels="{{ $labels }}" data-fs-interval="{{ $interval }}" data-fs-start="{{ sub $start 1 }}"{{ if $autoplay }} data-fs-autoplay="true"{{ end }}>
+{{/* As in `img` and the charts: the figure spans the text column and only .fs-body (image +
+     controls) takes `width`, so caption percentages stay relative to the column
+     (width_caption=100 = full column). */}}
+<figure class="frameslider" data-fs-spacing="{{ $spacing }}" data-fs-loop="{{ $loop }}" data-fs-labels="{{ $labels }}" data-fs-interval="{{ $interval }}" data-fs-start="{{ sub $start 1 }}"{{ with $from }} data-fs-from="{{ . }}"{{ end }}{{ with $to }} data-fs-to="{{ . }}"{{ end }}{{ with $axis }} data-fs-axis="{{ . }}"{{ end }}{{ if $autoplay }} data-fs-autoplay="true"{{ end }}>
+  <div class="fs-body" style="width: {{ $width }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }};">
   <div class="fs-stage">
     {{ range $i, $f := . }}
       <img class="fs-frame{{ if eq (add $i 1) $start }} is-active{{ end }}" src="{{ $f.src }}" alt="{{ $f.alt }}" data-fs-label="{{ $f.label }}" loading="lazy" draggable="false">
@@ -134,6 +143,7 @@
         <span class="fs-thumb"></span>
       </div>
     </div>
+  </div>
   </div>
 
   <figcaption class="post-caption" style="width: {{ $widthCaption }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }}; text-align: {{ $alignCaption }};">

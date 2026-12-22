@@ -42,6 +42,7 @@ document.querySelectorAll('.baf-stage').forEach(stage => {
 
   stage.addEventListener('pointerdown', (e) => {
     dragging = true;
+    stage.classList.add('is-dragging');
     stage.setPointerCapture(e.pointerId);
     setPos(e.clientX, e.clientY);
   });
@@ -50,20 +51,20 @@ document.querySelectorAll('.baf-stage').forEach(stage => {
     if (dragging) setPos(e.clientX, e.clientY);
   });
 
-  stage.addEventListener('pointerup', () => { dragging = false; });
-  stage.addEventListener('pointercancel', () => { dragging = false; });
+  const endDrag = () => { dragging = false; stage.classList.remove('is-dragging'); };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
 
   const decKey = isVertical ? 'ArrowUp' : 'ArrowLeft';
   const incKey = isVertical ? 'ArrowDown' : 'ArrowRight';
 
   stage.addEventListener('keydown', (e) => {
     const current = parseFloat(stage.style.getPropertyValue('--baf-pos')) || 50;
-    if (e.key === decKey) {
-      stage.style.setProperty('--baf-pos', Math.max(0, current - 5) + '%');
-      e.preventDefault();
-    } else if (e.key === incKey) {
-      stage.style.setProperty('--baf-pos', Math.min(100, current + 5) + '%');
-      e.preventDefault();
-    }
+    const next = e.key === decKey ? Math.max(0, current - 5)
+      : e.key === incKey ? Math.min(100, current + 5) : null;
+    if (next === null) return;
+    stage.style.setProperty('--baf-pos', next + '%');
+    stage.setAttribute('aria-valuenow', Math.round(next));   // screen readers hear the new position
+    e.preventDefault();
   });
 });
