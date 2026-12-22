@@ -181,7 +181,9 @@ Frames go in the shortcode body, one per line: `label | image`. The image is a `
 | `spacing`       | `time`          | Tick placement: `time` \| `even`. `time` spaces ticks by the real gap between dates, so jumps in the series show as gaps. Needs labels as `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; any other label falls back to `even`. |
 | `play`          | `true`          | Show the play button. Playback loops; any manual interaction stops it.                                          |
 | `tag`           | `true`          | Show the current label on the top-left of the image. `false` when the image already carries it (e.g. in its title). |
-| `labels`        | `auto`          | Tick labels under the track: `auto` shows all that fit without overlapping (first and last always); `ends` only the first and last, for long series (30+ frames); `none` hides them all. |
+| `labels`        | `auto`          | Tick labels under the track: `auto` shows all that fit without overlapping (first and last always); `ends` only the first and last, for long series (30+ frames); `active` only the current frame's label, which moves with the thumb; `ends-active` the first and last plus the current one (an end label steps aside while the current one would overlap it); `none` hides them all. |
+| `from`, `to`    | first / last frame | Track range for `spacing="time"` when it should be wider than the frames, e.g. the whole year a plot below covers: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. `to` as `YYYY` / `YYYY-MM` means the end of that year / month, so `from=2026 to=2026` spans all of 2026. Frames outside the range widen it. |
+| `axis`          | none            | Calendar axis for `spacing="time"`: `month` \| `year` \| `auto` (months up to two years, years beyond). Regular ticks hang below the rail with the month or year centred in its span; the frame ticks point up in the accent, marking where there is data, so irregular series (field photos, satellite passes) read against a regular calendar. The tick labels then show only the current frame's date, and axis labels under it step aside. |
 | `autoplay`      | `false`         | Start playing like a GIF when the figure scrolls into view (pauses off-screen). Stays stopped once the reader pauses or uses the track. Ignored under the reader's reduced-motion setting. |
 | `interval`      | `1000`          | Play speed, milliseconds per frame.                                                                              |
 | `start`         | `1`             | Frame shown on load, 1-based.                                                                                    |
@@ -246,6 +248,27 @@ Same months picked with gaps (as with skipped satellite passes). With the defaul
 {{< /timelapse >}}
 
 {{< timelapse width=60 width_caption=100 start=3 tag=false spacing="even" play=false caption="spacing=\"even\" play=false — one equal step per frame, no play button." credit="Iporã Possantti, data: CHIRPS" >}}
+2024-01 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-01-en.jpg
+2024-04 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-04-en.jpg
+2024-05 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-05-en.jpg
+2024-06 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-06-en.jpg
+2024-09 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-09-en.jpg
+2024-12 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-12-en.jpg
+{{< /timelapse >}}
+
+<p class="sg-subheading">Calendar axis — <code>axis="month"</code> with <code>from</code> / <code>to</code></p>
+
+For irregular series (field photos, satellite passes), a regular calendar under the track. Month ticks hang below the rail with each month centred in its span; the frame ticks point up in the accent, marking where there is data. The tick labels then show only the current frame's date, in the same row, and the month under it steps aside. Here `from=2024 to=2024` stretches the track over the whole year, so the gaps before and after the frames show too. Use `axis="year"` for multi-year series, or `auto` to pick (months up to two years).
+
+```text
+{{</* timelapse width=60 width_caption=100 start=3 tag=false from=2024 to=2024 axis="month" */>}}
+2024-01 | ...
+2024-04 | ...
+...
+{{</* /timelapse */>}}
+```
+
+{{< timelapse width=60 width_caption=100 start=3 tag=false from=2024 to=2024 axis="month" caption="SPI-3 over South America, 2024 — axis=\"month\": the months stay on a regular calendar below the rail; the six frames tick above it." credit="Iporã Possantti, data: CHIRPS" >}}
 2024-01 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-01-en.jpg
 2024-04 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-04-en.jpg
 2024-05 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-05-en.jpg
@@ -375,6 +398,106 @@ Portrait maps at full width are taller than most screens, so the image and the t
 100k–1M   | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-100000-1000000-km2-en.jpg
 >1M km²   | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-1000000-plus-km2-en.jpg
 {{< /variable >}}
+
+
+## timeseries
+
+Interactive chart of one record (streamflow, stage, rainfall), drawn with [ECharts](https://echarts.apache.org/) 5.6 from a JSON file: hover readout, optional zoom with presets, optional rain panel on top. `layouts/shortcodes/timeseries.html` → `layouts/partials/chart-assets.html` (shared with `ensemble`; loaded in the head by `layouts/partials/custom-head.html`, only on pages that use a chart) + `layouts/partials/chart-figure.html` (figure and caption, as `img`).
+
+Data is a JSON array of `[date, value]` pairs, as a page-bundle file next to the page's `index.md` or a URL. A control row sits under every chart: context controls on the left (zoom presets), the Lin | Log switch and the CSV download in the lower-right corner. The download holds only the visible zoom window. The sample data on this page is synthetic.
+
+Colours come from the `--chart-*` variables in `static/css/custom.css` (data in the brand accent, warm panel like the code blocks) and follow the dark/light toggle; chart text is Source Sans 3. Control labels and month names follow the page language (i18n `chart.*`).
+
+<p class="sg-subheading">Parameters</p>
+
+| Param         | Default   | Description                                                                                         |
+|---------------|-----------|-------------------------------------------------------------------------------------------------------|
+| `src`         | required  | Page-bundle file or URL. `[[date, value], ...]`.                                                      |
+| `rain`        | none      | Same format; adds an inverted rainfall panel on top, sharing the time axis.                           |
+| `ytitle`      | none      | Y-axis title, shown as "ytitle (units)".                                                              |
+| `units`       | none      | Units for the Y-axis title.                                                                           |
+| `zoom`        | `false`   | Slider under the chart plus wheel/pinch zoom, bound to every panel.                                   |
+| `presets`     | none      | Only with `zoom`: comma list of `all` or `<n>d`, `<n>m`, `<n>y`, counted back from the last date.    |
+| `scale`       | `linear`  | Starting Y axis: `linear` \| `log`. Streamflow only; the rain panel stays linear. Log drops zeros.    |
+| `scaleswitch` | `true`    | `false` hides Lin \| Log and fixes the axis at `scale`.                                               |
+| `logmin`      | auto      | Bottom of the Y axis in log scale, e.g. `0.1`. Default: the power of ten under the smallest positive value, so zero flows don't break the axis. |
+| `download`    | `true`    | `false` hides the CSV download.                                                                       |
+| `color`       | accent    | Line colour, plain hex or rgb (ECharts can't read CSS `light-dark()`). Default: the site accent, lighter in dark mode. |
+| `fill`        | `0.12`    | Area opacity under the line.                                                                          |
+| `height`      | `380px`   | Chart height.                                                                                         |
+| `name`        | `series`  | CSV file name.                                                                                        |
+| `caption`, `credit`, `width`, `align`, `width_caption`, `align_caption` | as `img` | Same behaviour and defaults as `img` (`width` 100%). The caption is also the chart's screen-reader label. |
+
+<p class="sg-subheading">Default — hover readout only</p>
+
+```text
+{{</* timeseries src="flow.json" ytitle="Streamflow" units="m³/s" name="flow" caption="..." credit="..." */>}}
+```
+
+{{< timeseries src="flow.json" ytitle="Streamflow" units="m³/s" name="flow" caption="Daily streamflow, 2019–2024." credit="Synthetic sample data" >}}
+
+<p class="sg-subheading"><code>zoom=true presets="all,1y,90d"</code> — slider, wheel/pinch and preset windows</p>
+
+```text
+{{</* timeseries src="flow.json" ytitle="Streamflow" units="m³/s" zoom=true presets="all,1y,90d" caption="..." credit="..." */>}}
+```
+
+{{< timeseries src="flow.json" ytitle="Streamflow" units="m³/s" zoom=true presets="all,1y,90d" caption="Daily streamflow; drag the slider or pick a window." credit="Synthetic sample data" >}}
+
+<p class="sg-subheading"><code>rain="rain.json"</code> — hyetograph on top, one zoom for both panels</p>
+
+```text
+{{</* timeseries src="flow.json" rain="rain.json" ytitle="Streamflow" units="m³/s" zoom=true presets="all,2y,6m,30d" height="500px" name="flow_rain" caption="..." credit="..." */>}}
+```
+
+{{< timeseries src="flow.json" rain="rain.json" ytitle="Streamflow" units="m³/s" zoom=true presets="all,2y,6m,30d" height="500px" name="flow_rain" caption="Daily rainfall and streamflow." credit="Synthetic sample data" >}}
+
+<p class="sg-subheading"><code>scale=log scaleswitch=false</code> — fixed log axis, no switch</p>
+
+```text
+{{</* timeseries src="flow.json" ytitle="Streamflow" units="m³/s" scale=log scaleswitch=false caption="..." credit="..." */>}}
+```
+
+{{< timeseries src="flow.json" ytitle="Streamflow" units="m³/s" scale=log scaleswitch=false caption="Daily streamflow on a log axis." credit="Synthetic sample data" >}}
+
+## ensemble
+
+Many records on one chart, compared: every series in grey, one highlighted in colour. Hover a line to light it up and read its value; click to make it the highlight (Reset brings back the default). No zoom: an ensemble always shows the full picture. `layouts/shortcodes/ensemble.html` → `layouts/partials/chart-assets.html` + `chart-figure.html` (shared with `timeseries`).
+
+Data is either a named-series object, `{ "meta": { "ytitle", "units" }, "series": { "name": [[date, value], ...] } }`, or, with `fold=year`, one plain `[date, value]` array cut into calendar years. The CSV download is a wide table, one column per series.
+
+<p class="sg-subheading">Parameters</p>
+
+| Param         | Default        | Description                                                                                         |
+|---------------|----------------|-------------------------------------------------------------------------------------------------------|
+| `src`         | required       | Named-series object, or a plain array with `fold=year`.                                               |
+| `fold`        | none           | `year`: cut one record into calendar years on a common year; 29 Feb is dropped.                       |
+| `smooth`      | `1`            | Trailing mean over this many points, applied before folding.                                          |
+| `highlight`   | last series    | Series drawn in colour (with `fold=year`, the latest year).                                           |
+| `median`      | `false`        | Dashed point-by-point median of the complete series, leaving out the default highlight.              |
+| `ytitle`      | from `meta`    | Y-axis title; the call wins over `meta`.                                                              |
+| `units`       | from `meta`    | Units for the Y-axis title.                                                                           |
+| `scale`, `scaleswitch`, `download`, `logmin` | as `timeseries` |                                                                                  |
+| `color`       | accent         | Highlight colour, plain hex or rgb. Default: the site accent.                                          |
+| `height`      | `440px`        | Chart height.                                                                                         |
+| `name`        | `ensemble`     | CSV file name.                                                                                        |
+| `caption`, `credit`, `width`, …   | as `img`       | Same as `timeseries`.                                                                    |
+
+<p class="sg-subheading"><code>highlight="Station 17"</code> — 50 named monthly series</p>
+
+```text
+{{</* ensemble src="rivers.json" highlight="Station 17" name="rivers" caption="..." credit="..." */>}}
+```
+
+{{< ensemble src="rivers.json" highlight="Station 17" name="rivers" caption="Monthly runoff at 50 stations; Station 17 highlighted." credit="Synthetic sample data" >}}
+
+<p class="sg-subheading"><code>fold=year smooth=7 median=true</code> — one 31-year record as seasonal curves, current year against the median</p>
+
+```text
+{{</* ensemble src="flow-long.json" fold=year smooth=7 median=true ytitle="7-day mean streamflow" units="m³/s" name="seasonal" caption="..." credit="..." */>}}
+```
+
+{{< ensemble src="flow-long.json" fold=year smooth=7 median=true ytitle="7-day mean streamflow" units="m³/s" name="seasonal" caption="31 years of streamflow, one curve per year; the latest year against the median." credit="Synthetic sample data" >}}
 
 
 ## Equations
