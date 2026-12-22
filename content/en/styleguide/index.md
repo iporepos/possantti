@@ -172,7 +172,7 @@ An empty/missing credit falls back to italic "Undefined"; an existing `(c)` or `
 
 Step through a set of same-size images by date (daily rain maps, satellite scenes) instead of an animated GIF: drag or click the date track, use the arrow keys (`Home`/`End` jump to the ends), or press play. Small JS handler, no external library. `layouts/shortcodes/timelapse.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js` (shared with `variable`).
 
-Frames go in the shortcode body, one per line: `label | image`. The image is a `data/images.yaml` key or a direct URL/path. The label is shown as written, on the image tag and under the track.
+Frames go in the shortcode body, one per line: `label | image`. The image is a `data/images.yaml` key or a direct URL/path. The label is shown on the image tag and under the track; dates (`YYYY-MM-DD`, `YYYY-MM`, `YYYY`) read as "10 Oct 2026", "Apr 2024", "2026" (see `dates`), anything else as written.
 
 <p class="sg-subheading">Parameters</p>
 
@@ -184,6 +184,9 @@ Frames go in the shortcode body, one per line: `label | image`. The image is a `
 | `labels`        | `auto`          | Tick labels under the track: `auto` shows all that fit without overlapping (first and last always); `ends` only the first and last, for long series (30+ frames); `active` only the current frame's label, which moves with the thumb; `ends-active` the first and last plus the current one (an end label steps aside while the current one would overlap it); `none` hides them all. |
 | `from`, `to`    | first / last frame | Track range for `spacing="time"` when it should be wider than the frames, e.g. the whole year a plot below covers: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. `to` as `YYYY` / `YYYY-MM` means the end of that year / month, so `from=2026 to=2026` spans all of 2026. Frames outside the range widen it. |
 | `axis`          | none            | Calendar axis for `spacing="time"`: `month` \| `year` \| `auto` (months up to two years, years beyond). Regular ticks hang below the rail with the month or year centred in its span; the frame ticks point up in the accent, marking where there is data, so irregular series (field photos, satellite passes) read against a regular calendar. The tick labels then show only the current frame's date, and axis labels under it step aside. |
+| `dates`         | `readable`      | Date labels on the image tag, the ticks and for screen readers: `readable` shows `2026-10-10` as "10 Oct 2026" (pt-br "10 out 2026"), `2024-04` as "Apr 2024"; `iso` keeps them as written. Labels that aren't dates stay as written. |
+| `series`        | none            | A record drawn between the photos and the slider, on the slider's time window, with a marker that jumps to the frame shown (example below). With `series_height` (default 140px) and the chart params of `timeseries`. |
+| `id`            | none            | Name for the figure, so a separate chart can follow it (`timeseries follow="<id>"`).                             |
 | `autoplay`      | `false`         | Start playing like a GIF when the figure scrolls into view (pauses off-screen). Stays stopped once the reader pauses or uses the track. Ignored under the reader's reduced-motion setting. |
 | `interval`      | `1000`          | Play speed, milliseconds per frame.                                                                              |
 | `start`         | `1`             | Frame shown on load, 1-based.                                                                                    |
@@ -269,6 +272,26 @@ For irregular series (field photos, satellite passes), a regular calendar under 
 ```
 
 {{< timelapse width=60 width_caption=100 start=3 tag=false from=2024 to=2024 axis="month" caption="SPI-3 over South America, 2024 — axis=\"month\": the months stay on a regular calendar below the rail; the six frames tick above it." credit="Iporã Possantti, data: CHIRPS" >}}
+2024-01 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-01-en.jpg
+2024-04 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-04-en.jpg
+2024-05 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-05-en.jpg
+2024-06 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-06-en.jpg
+2024-09 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-09-en.jpg
+2024-12 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-12-en.jpg
+{{< /timelapse >}}
+
+<p class="sg-subheading">Timelapse + chart — <code>series</code></p>
+
+One figure: the photos, a short chart of a record over the same window, the slider, the chart's buttons (Lin \| Log, CSV, PNG), then the caption. The plot area lines up with the slider rail and the calendar axis under the rail dates both, so the marker (filled dot with its value) sits right above the handle and jumps with it; hollow dots mark every frame's date, and a click on the chart jumps the slider to the nearest frame. Frame dates are matched to the record by day, else to the nearest date (`2024-04` → the 1 April value). Takes the chart params of `timeseries` (`ytitle`, `units`, `scale`, `download`, `png`, `name`…) plus `series_height` (default 140px). Below, the SPI-3 frames over a synthetic monthly SPI-3 series; SPI has no units and goes negative, so no units and no log switch.
+
+```text
+{{</* timelapse width=60 width_caption=100 start=3 tag=false from=2024 to=2024 axis="month" series="spi3-2024.json" ytitle="SPI-3" scaleswitch=false name="spi3" caption="..." credit="..." */>}}
+2024-01 | ...
+...
+{{</* /timelapse */>}}
+```
+
+{{< timelapse width=60 width_caption=100 start=3 tag=false from=2024 to=2024 axis="month" series="spi3-2024.json" ytitle="SPI-3" scaleswitch=false name="spi3" caption="SPI-3 over South America, 2024, with its area mean below (synthetic series): move the slider, or click the chart." credit="Iporã Possantti, data: CHIRPS; chart: synthetic sample data" >}}
 2024-01 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-01-en.jpg
 2024-04 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-04-en.jpg
 2024-05 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-05-en.jpg
@@ -402,9 +425,9 @@ Portrait maps at full width are taller than most screens, so the image and the t
 
 ## timeseries
 
-Interactive chart of one record (streamflow, stage, rainfall), drawn with [ECharts](https://echarts.apache.org/) 5.6 from a JSON file: hover readout, optional zoom with presets, optional rain panel on top. `layouts/shortcodes/timeseries.html` → `layouts/partials/chart-assets.html` (shared with `ensemble`; loaded in the head by `layouts/partials/custom-head.html`, only on pages that use a chart) + `layouts/partials/chart-figure.html` (figure and caption, as `img`).
+Interactive chart of one record (streamflow, stage, rainfall), or a stack of panels on one shared time axis (rainfall over streamflow, any records compared in parallel), drawn with [ECharts](https://echarts.apache.org/) 5.6 from JSON files: hover readout with units, optional zoom with presets. `layouts/shortcodes/timeseries.html` (and `stack` + `panel`, below) → `layouts/partials/chart-assets.html` (shared with `ensemble`; loaded in the head by `layouts/partials/custom-head.html`, only on pages that use a chart) + `layouts/partials/chart-figure.html` (figure and caption, as `img`).
 
-Data is a JSON array of `[date, value]` pairs, as a page-bundle file next to the page's `index.md` or a URL. A control row sits under every chart: context controls on the left (zoom presets), the Lin | Log switch and the CSV download in the lower-right corner. The download holds only the visible zoom window. The sample data on this page is synthetic.
+Data is a JSON array of `[date, value]` pairs, as a page-bundle file next to the page's `index.md` or a URL. A control row sits under every chart: context controls on the left (zoom presets), the Lin | Log switch and the CSV and PNG downloads in the lower-right corner. The CSV holds only the visible zoom window. The sample data on this page is synthetic.
 
 Colours come from the `--chart-*` variables in `static/css/custom.css` (data in the brand accent, warm panel like the code blocks) and follow the dark/light toggle; chart text is Source Sans 3. Control labels and month names follow the page language (i18n `chart.*`).
 
@@ -412,21 +435,36 @@ Colours come from the `--chart-*` variables in `static/css/custom.css` (data in 
 
 | Param         | Default   | Description                                                                                         |
 |---------------|-----------|-------------------------------------------------------------------------------------------------------|
-| `src`         | required  | Page-bundle file or URL. `[[date, value], ...]`.                                                      |
-| `rain`        | none      | Same format; adds an inverted rainfall panel on top, sharing the time axis.                           |
+| `src`         | required  | Page-bundle file or URL. `[[date, value], ...]`. A stack takes it from its panels instead.            |
+| `type`        | `line`    | `line` \| `bar`.                                                                                       |
 | `ytitle`      | none      | Y-axis title, shown as "ytitle (units)".                                                              |
-| `units`       | none      | Units for the Y-axis title.                                                                           |
+| `units`       | none      | Units for the Y-axis title and the hover readout; leave out or `false` for dimensionless series.      |
 | `zoom`        | `false`   | Slider under the chart plus wheel/pinch zoom, bound to every panel.                                   |
 | `presets`     | none      | Only with `zoom`: comma list of `all` or `<n>d`, `<n>m`, `<n>y`, counted back from the last date.    |
-| `scale`       | `linear`  | Starting Y axis: `linear` \| `log`. Streamflow only; the rain panel stays linear. Log drops zeros.    |
+| `scale`       | `linear`  | Starting Y axis: `linear` \| `log`. In a stack: line panels without their own `scale`; bars stay linear. Log drops zeros. |
 | `scaleswitch` | `true`    | `false` hides Lin \| Log and fixes the axis at `scale`.                                               |
 | `logmin`      | auto      | Bottom of the Y axis in log scale, e.g. `0.1`. Default: the power of ten under the smallest positive value, so zero flows don't break the axis. |
 | `download`    | `true`    | `false` hides the CSV download.                                                                       |
+| `png`         | `true`    | `false` hides the PNG (image) download.                                                               |
 | `color`       | accent    | Line colour, plain hex or rgb (ECharts can't read CSS `light-dark()`). Default: the site accent, lighter in dark mode. |
 | `fill`        | `0.12`    | Area opacity under the line.                                                                          |
-| `height`      | `380px`   | Chart height.                                                                                         |
-| `name`        | `series`  | CSV file name.                                                                                        |
+| `height`      | `380px`   | Chart height (one record; a stack's height is the sum of its panels).                                 |
+| `name`        | `series`  | Download file name (CSV, PNG).                                                                        |
+| `follow`      | none      | `id` of a timelapse elsewhere on the page: a marker on the line jumps to the date of the frame shown; a click on the chart jumps the slider. For photos and chart in one figure, use the timelapse's `series` instead. |
 | `caption`, `credit`, `width`, `align`, `width_caption`, `align_caption` | as `img` | Same behaviour and defaults as `img` (`width` 100%). The caption is also the chart's screen-reader label. |
+
+<p class="sg-subheading">Stacked panels — <code>stack</code> + <code>panel</code></p>
+
+`layouts/shortcodes/stack.html` + `layouts/shortcodes/panel.html`, same chart code as `timeseries` (`layouts/partials/timeseries-chart.html`). Put one `panel` per record between `{{</* stack */>}}` and `{{</* /stack */>}}`, top to bottom; `stack` takes the chart params of `timeseries` (`zoom`, `presets`, `scale`, `download`, `png`, `name`, caption…). Panels share the time axis, the zoom and the hover box, and each gets its own date labels. Heights are fixed in px: the chart is their sum, plus 20px at the top, 30px between panels and the bottom labels (or the zoom slider). When that is taller than 85% of the screen, every panel shrinks in proportion, never below 60px. Titles sit inside each panel, top left, so they read at any height. Three or four panels read well; beyond that, use separate charts. The CSV gets one column per panel, named after its title.
+
+| Param         | Default   | Description                                                                                         |
+|---------------|-----------|-------------------------------------------------------------------------------------------------------|
+| `src`         | required  | Page-bundle file or URL. `[[date, value], ...]`.                                                      |
+| `type`        | `line`    | `line` \| `bar`.                                                                                       |
+| `height`      | 200 / 70  | Panel height in px (the plot area): 200 for a line, 70 for bars.                                      |
+| `ytitle`, `units` | none  | Title "ytitle (units)"; the units also follow the value in the hover box. `units=false` for none.     |
+| `scale`       | none      | `linear` \| `log` fixes this panel. None: a line follows the Lin \| Log switch, bars stay linear.     |
+| `logmin`, `color`, `fill` | as `timeseries` | Per panel; bars default to `--chart-bar` (lilac).                                      |
 
 <p class="sg-subheading">Default — hover readout only</p>
 
@@ -444,13 +482,35 @@ Colours come from the `--chart-*` variables in `static/css/custom.css` (data in 
 
 {{< timeseries src="flow.json" ytitle="Streamflow" units="m³/s" zoom=true presets="all,1y,90d" caption="Daily streamflow; drag the slider or pick a window." credit="Synthetic sample data" >}}
 
-<p class="sg-subheading"><code>rain="rain.json"</code> — hyetograph on top, one zoom for both panels</p>
+<p class="sg-subheading">Two panels — rainfall bars over streamflow, one zoom for both</p>
 
 ```text
-{{</* timeseries src="flow.json" rain="rain.json" ytitle="Streamflow" units="m³/s" zoom=true presets="all,2y,6m,30d" height="500px" name="flow_rain" caption="..." credit="..." */>}}
+{{</* stack zoom=true presets="all,2y,6m,30d" name="flow_rain" caption="..." credit="..." */>}}
+  {{</* panel src="rain.json" type=bar height=70 ytitle="Rainfall" units="mm" */>}}
+  {{</* panel src="flow.json" height=260 ytitle="Streamflow" units="m³/s" */>}}
+{{</* /stack */>}}
 ```
 
-{{< timeseries src="flow.json" rain="rain.json" ytitle="Streamflow" units="m³/s" zoom=true presets="all,2y,6m,30d" height="500px" name="flow_rain" caption="Daily rainfall and streamflow." credit="Synthetic sample data" >}}
+{{< stack zoom=true presets="all,2y,6m,30d" name="flow_rain" caption="Daily rainfall and streamflow." credit="Synthetic sample data" >}}
+  {{< panel src="rain.json" type=bar height=70 ytitle="Rainfall" units="mm" >}}
+  {{< panel src="flow.json" height=260 ytitle="Streamflow" units="m³/s" >}}
+{{< /stack >}}
+
+<p class="sg-subheading">Three panels — rainfall, streamflow on a log axis, stage</p>
+
+```text
+{{</* stack zoom=true name="rain_flow_stage" caption="..." credit="..." */>}}
+  {{</* panel src="rain.json" type=bar height=70 ytitle="Rainfall" units="mm" */>}}
+  {{</* panel src="flow.json" height=180 ytitle="Streamflow" units="m³/s" scale=log */>}}
+  {{</* panel src="stage.json" height=120 ytitle="Stage" units="m" */>}}
+{{</* /stack */>}}
+```
+
+{{< stack zoom=true name="rain_flow_stage" caption="Daily rainfall, streamflow (fixed log axis) and stage; the switch moves the stage panel only." credit="Synthetic sample data" >}}
+  {{< panel src="rain.json" type=bar height=70 ytitle="Rainfall" units="mm" >}}
+  {{< panel src="flow.json" height=180 ytitle="Streamflow" units="m³/s" scale=log >}}
+  {{< panel src="stage.json" height=120 ytitle="Stage" units="m" >}}
+{{< /stack >}}
 
 <p class="sg-subheading"><code>scale=log scaleswitch=false</code> — fixed log axis, no switch</p>
 
@@ -462,7 +522,7 @@ Colours come from the `--chart-*` variables in `static/css/custom.css` (data in 
 
 ## ensemble
 
-Many records on one chart, compared: every series in grey, one highlighted in colour. Hover a line to light it up and read its value; click to make it the highlight (Reset brings back the default). No zoom: an ensemble always shows the full picture. `layouts/shortcodes/ensemble.html` → `layouts/partials/chart-assets.html` + `chart-figure.html` (shared with `timeseries`).
+Many records on one chart, compared: every series in grey, one highlighted in colour. Hover a line to light it up and see its name; click to make it the highlight (Reset brings back the default). No zoom: an ensemble always shows the full picture. `layouts/shortcodes/ensemble.html` → `layouts/partials/chart-assets.html` + `chart-figure.html` (shared with `timeseries`).
 
 Data is either a named-series object, `{ "meta": { "ytitle", "units" }, "series": { "name": [[date, value], ...] } }`, or, with `fold=year`, one plain `[date, value]` array cut into calendar years. The CSV download is a wide table, one column per series.
 
@@ -477,7 +537,7 @@ Data is either a named-series object, `{ "meta": { "ytitle", "units" }, "series"
 | `median`      | `false`        | Dashed point-by-point median of the complete series, leaving out the default highlight.              |
 | `ytitle`      | from `meta`    | Y-axis title; the call wins over `meta`.                                                              |
 | `units`       | from `meta`    | Units for the Y-axis title.                                                                           |
-| `scale`, `scaleswitch`, `download`, `logmin` | as `timeseries` |                                                                                  |
+| `scale`, `scaleswitch`, `download`, `png`, `logmin` | as `timeseries` |                                                                           |
 | `color`       | accent         | Highlight colour, plain hex or rgb. Default: the site accent.                                          |
 | `height`      | `440px`        | Chart height.                                                                                         |
 | `name`        | `ensemble`     | CSV file name.                                                                                        |
