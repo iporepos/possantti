@@ -1,5 +1,5 @@
 {{/*
-  timeseries — step through a set of same-size images by date (e.g. daily rain
+  timelapse — step through a set of same-size images by date (e.g. daily rain
   maps, satellite scenes), instead of an animated GIF. A date track under the
   image, a date tag on it, and an optional play button. Thin wrapper
   over the shared `frameslider` partial + static/js/frameslider.js (also used
@@ -9,19 +9,31 @@
   Frames go in the body, one per line: `label | image`. The image is a
   data/images.yaml key or a direct URL/path. Blank lines are ignored.
 
-    {{< timeseries caption="..." credit="..." >}}
+    {{< timelapse caption="..." credit="..." >}}
     2024-05-01 | https://images.possantti.net/.../2024-05-01.png
     2024-05-03 | rs-rain-2024-05-03
-    {{< /timeseries >}}
+    {{< /timelapse >}}
 
-  Params — timeseries specific:
+  Params — timelapse specific:
     spacing   Tick placement on the track — "time" | "even". "time" spaces ticks
               by the real gap between dates (labels must be YYYY, YYYY-MM or
               YYYY-MM-DD; falls back to "even" otherwise). Default: "time".
     play      Show the play button — true | false. Default: true.
     tag       Show the current label on the image — true | false. Default: true.
     labels    Tick labels under the track — "auto" (all that fit; first and last
-              always) | "ends" (first and last only) | "none". Default: "auto".
+              always) | "ends" (first and last only) | "active" (only the current
+              frame's, moving with it) | "ends-active" (first, last and the current
+              one) | "none". Default: "auto".
+    from, to  Track range for spacing="time", when it should be wider than the
+              frames (e.g. the whole year a plot below covers): YYYY, YYYY-MM or
+              YYYY-MM-DD; `to` as YYYY / YYYY-MM means the end of that year / month.
+              from=2026 to=2026 = all of 2026. Default: first to last frame.
+    axis      Calendar axis for spacing="time" — "month" | "year" | "auto" (months up
+              to two years, years beyond). Regular ticks hang below the rail with the
+              month / year centred in its span; frame ticks point up in the accent,
+              marking where there is data (irregular photos, satellite passes). The
+              tick labels then show only the current frame's date (any `labels`
+              value but "none" acts as "active"). Default: none.
     autoplay  Start playing like a GIF when the figure scrolls into view (pauses
               off-screen); stays stopped once the reader pauses or uses the
               track. Ignored under prefers-reduced-motion. Default: false.
@@ -36,10 +48,13 @@
   "frames" .Inner
   "spacing" (.Get "spacing" | default "time")
   "loop" (.Get "loop" | default "restart")
-  "track_label" (i18n "timeseries.date" | default "Date")
+  "track_label" (i18n "timelapse.date" | default "Date")
   "play" (.Get "play")
   "tag" (.Get "tag")
   "labels" (.Get "labels")
+  "from" (.Get "from")
+  "to" (.Get "to")
+  "axis" (.Get "axis")
   "autoplay" (.Get "autoplay")
   "interval" (.Get "interval")
   "start" (.Get "start")

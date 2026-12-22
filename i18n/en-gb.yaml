@@ -168,11 +168,11 @@
 - id: "svc_setting_intl_note"
   translation: "multiple currencies accepted"
 
-## FRAME SLIDERS (timeseries, variable) ##
+## FRAME SLIDERS (timelapse, variable) ##
 - id: "frameslider.play"
   translation: "Play"
 
-- id: "timeseries.date"
+- id: "timelapse.date"
   translation: "Date"
 
 - id: "variable.value"

@@ -168,9 +168,9 @@ An empty/missing credit falls back to italic "Undefined"; an existing `(c)` or `
 
 {{< before_after before="https://images.possantti.net/story/B005/draft-example-1.jpeg" after="https://images.possantti.net/story/B005/final-example-1.jpeg" width=40 caption="Credit with a redundant (c)" credit="(c) Jane Doe" >}}
 
-## timeseries
+## timelapse
 
-Step through a set of same-size images by date (daily rain maps, satellite scenes) instead of an animated GIF: drag or click the date track, use the arrow keys (`Home`/`End` jump to the ends), or press play. Small JS handler, no external library. `layouts/shortcodes/timeseries.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js` (shared with `variable`).
+Step through a set of same-size images by date (daily rain maps, satellite scenes) instead of an animated GIF: drag or click the date track, use the arrow keys (`Home`/`End` jump to the ends), or press play. Small JS handler, no external library. `layouts/shortcodes/timelapse.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js` (shared with `variable`).
 
 Frames go in the shortcode body, one per line: `label | image`. The image is a `data/images.yaml` key or a direct URL/path. The label is shown as written, on the image tag and under the track.
 
@@ -198,15 +198,15 @@ Frames go in the shortcode body, one per line: `label | image`. The image is a `
 The map title already names the month, so the image tag is off. Short tick labels (`Jan` … `Dec`) keep all twelve on the track; they aren't dates, so spacing falls back to `even`, which is what monthly steps want anyway.
 
 ```text
-{{</* timeseries width=60 width_caption=100 autoplay=true tag=false caption="..." credit="..." */>}}
+{{</* timelapse width=60 width_caption=100 autoplay=true tag=false caption="..." credit="..." */>}}
 Jan | https://.../chirps-rain-south-america-2024-01-en.jpg
 Feb | https://.../chirps-rain-south-america-2024-02-en.jpg
 ...
 Dec | https://.../chirps-rain-south-america-2024-12-en.jpg
-{{</* /timeseries */>}}
+{{</* /timelapse */>}}
 ```
 
-{{< timeseries width=60 width_caption=100 autoplay=true tag=false caption="Monthly rainfall over South America in 2024." credit="Iporã Possantti, data: CHIRPS" >}}
+{{< timelapse width=60 width_caption=100 autoplay=true tag=false caption="Monthly rainfall over South America in 2024." credit="Iporã Possantti, data: CHIRPS" >}}
 Jan | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-01-en.jpg
 Feb | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-02-en.jpg
 Mar | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-03-en.jpg
@@ -219,54 +219,54 @@ Sep | https://images.possantti.net/story/animations/chirps-rain-south-america-20
 Oct | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-10-en.jpg
 Nov | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-11-en.jpg
 Dec | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-12-en.jpg
-{{< /timeseries >}}
+{{< /timelapse >}}
 
 <p class="sg-subheading">Gaps in the series — <code>spacing="time"</code> (default) vs. <code>spacing="even"</code></p>
 
 Same months picked with gaps (as with skipped satellite passes). With the default `time` spacing the ticks keep the real gaps; `even` gives every frame the same step. Labels must be dates here (`YYYY-MM`); crowded ones hide, and the first and last always show.
 
 ```text
-{{</* timeseries width=60 width_caption=100 start=3 tag=false */>}}
+{{</* timelapse width=60 width_caption=100 start=3 tag=false */>}}
 2024-01 | ...
 2024-04 | ...
 2024-05 | ...
 2024-06 | ...
 2024-09 | ...
 2024-12 | ...
-{{</* /timeseries */>}}
+{{</* /timelapse */>}}
 ```
 
-{{< timeseries width=60 width_caption=100 start=3 tag=false caption="SPI-3 over South America, 2024 — spacing=\"time\": the track jumps over Feb–Mar, Jul–Aug and Oct–Nov. Opens on May, the month of the Rio Grande do Sul floods." credit="Iporã Possantti, data: CHIRPS" >}}
+{{< timelapse width=60 width_caption=100 start=3 tag=false caption="SPI-3 over South America, 2024 — spacing=\"time\": the track jumps over Feb–Mar, Jul–Aug and Oct–Nov. Opens on May, the month of the Rio Grande do Sul floods." credit="Iporã Possantti, data: CHIRPS" >}}
 2024-01 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-01-en.jpg
 2024-04 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-04-en.jpg
 2024-05 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-05-en.jpg
 2024-06 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-06-en.jpg
 2024-09 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-09-en.jpg
 2024-12 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-12-en.jpg
-{{< /timeseries >}}
+{{< /timelapse >}}
 
-{{< timeseries width=60 width_caption=100 start=3 tag=false spacing="even" play=false caption="spacing=\"even\" play=false — one equal step per frame, no play button." credit="Iporã Possantti, data: CHIRPS" >}}
+{{< timelapse width=60 width_caption=100 start=3 tag=false spacing="even" play=false caption="spacing=\"even\" play=false — one equal step per frame, no play button." credit="Iporã Possantti, data: CHIRPS" >}}
 2024-01 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-01-en.jpg
 2024-04 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-04-en.jpg
 2024-05 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-05-en.jpg
 2024-06 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-06-en.jpg
 2024-09 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-09-en.jpg
 2024-12 | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-12-en.jpg
-{{< /timeseries >}}
+{{< /timelapse >}}
 
 <p class="sg-subheading"><code>labels="ends"</code> — long series, 28 days</p>
 
 For long series (30-odd frames) the in-between tick labels would be a random-looking subset; `labels="ends"` keeps just the first and last, so the track reads as a range. The ticks still mark every frame. Here the map title names the day, so the image tag is off too.
 
 ```text
-{{</* timeseries width=60 width_caption=100 labels="ends" tag=false interval=500 */>}}
+{{</* timelapse width=60 width_caption=100 labels="ends" tag=false interval=500 */>}}
 2024-04-28 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-28-en.jpg
 ...
 2024-05-25 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-25-en.jpg
-{{</* /timeseries */>}}
+{{</* /timelapse */>}}
 ```
 
-{{< timeseries width=60 width_caption=100 labels="ends" tag=false interval=500 caption="Daily rain at the gauges and water levels of the Taquari River, Guaíba Lake and Laguna dos Patos, 28 April to 25 May 2024." credit="Iporã Possantti" >}}
+{{< timelapse width=60 width_caption=100 labels="ends" tag=false interval=500 caption="Daily rain at the gauges and water levels of the Taquari River, Guaíba Lake and Laguna dos Patos, 28 April to 25 May 2024." credit="Iporã Possantti" >}}
 2024-04-28 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-28-en.jpg
 2024-04-29 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-29-en.jpg
 2024-04-30 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-30-en.jpg
@@ -295,18 +295,18 @@ For long series (30-odd frames) the in-between tick labels would be a random-loo
 2024-05-23 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-23-en.jpg
 2024-05-24 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-24-en.jpg
 2024-05-25 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-25-en.jpg
-{{< /timeseries >}}
+{{< /timelapse >}}
 
 ## variable
 
-Step through a set of same-size images along a variable instead of time (maps by catchment size, return period, scenario). Same figure, controls and parameters as `timeseries`; only the defaults differ. Both shortcodes are thin wrappers over one engine: `layouts/shortcodes/variable.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js`.
+Step through a set of same-size images along a variable instead of time (maps by catchment size, return period, scenario). Same figure, controls and parameters as `timelapse`; only the defaults differ. Both shortcodes are thin wrappers over one engine: `layouts/shortcodes/variable.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js`.
 
-<p class="sg-subheading">Parameters — only where it differs from <code>timeseries</code></p>
+<p class="sg-subheading">Parameters — only where it differs from <code>timelapse</code></p>
 
 | Param     | Default  | Description                                                                                                   |
 |-----------|----------|-----------------------------------------------------------------------------------------------------------------|
 | `name`    | `Value`  | What the slider varies (e.g. `Catchment area`). Read by screen readers as the slider's name; not shown.        |
-| `loop`    | `bounce` | Play loop: `bounce` runs to the last frame and back again; `restart` jumps back to the first. `timeseries` takes the same param with `restart` as default. |
+| `loop`    | `bounce` | Play loop: `bounce` runs to the last frame and back again; `restart` jumps back to the first. `timelapse` takes the same param with `restart` as default. |
 | `spacing` | `even`   | One equal step per frame. `time` is available but only makes sense for date labels.                            |
 
 <p class="sg-subheading"><code>autoplay=true tag=false start=3 interval=600</code> — catchments by size, playing back and forth; no label tag (the map title already names the class), opens on the third class, faster play</p>

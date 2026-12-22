@@ -22,7 +22,7 @@ O que mais me trouxe doses pesadas de _dopamina_ nessa história de agentes de I
 
 A animação abaixo, por exemplo, foi prototipada em algumas horas com a ajuda de IA. Mas calma aí: nem todas essas horas foram na frente do computador. Em parte delas eu estava deitado numa _rede_, quase cochilando, mandando áudios. Em outras, fazendo uma pausa na corrida na orla do Guaíba, também mandando áudios. No fim, sim, houve algum trabalho de escritório, com os dados conectados. Mas o foco, ao contrário da era pré-IA, sempre foi **a história a ser contada com os dados**.
 
-{{< timeseries width=60 width_caption=100 labels="ends" tag=false autoplay=true interval=400 caption="Chuva diária nos pluviômetros e níveis d'água do Rio Taquari, do Lago Guaíba e da Laguna dos Patos, de 28 de abril a 25 de maio de 2024. Cada nível d'água é mostrado em relação ao seu próprio nível em 28 de abril." credit="Iporã Possantti" >}}
+{{< timelapse width=60 width_caption=100 labels="ends" tag=false autoplay=true interval=400 caption="Chuva diária nos pluviômetros e níveis d'água do Rio Taquari, do Lago Guaíba e da Laguna dos Patos, de 28 de abril a 25 de maio de 2024. Cada nível d'água é mostrado em relação ao seu próprio nível em 28 de abril." credit="Iporã Possantti" >}}
 2024-04-28 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-28-pt.jpg
 2024-04-29 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-29-pt.jpg
 2024-04-30 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-30-pt.jpg
@@ -51,7 +51,7 @@ A animação abaixo, por exemplo, foi prototipada em algumas horas com a ajuda d
 2024-05-23 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-23-pt.jpg
 2024-05-24 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-24-pt.jpg
 2024-05-25 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-05-25-pt.jpg
-{{< /timeseries >}}
+{{< /timelapse >}}
 
 ## O mês mais louco
 
@@ -65,7 +65,7 @@ Legal. Mas com essa capacidade toda surge uma necessidade irresistível de conti
 
 O CHIRPS, um conjunto de dados que combina estimativas de satélite no infravermelho com registros de estações em mapas de chuva a cada cinco dias e a cada mês, mostra maio de 2024 com duas faixas escuras sobre a América do Sul: uma sobre o Rio Grande do Sul e Santa Catarina, outra ao longo do equador, da Colômbia às Guianas e ao norte da Amazônia. As duas passaram de 400 mm no mês. Só que o mapa de chuva não diz qual das duas foi a catástrofe, porque um mês chuvoso no equador e outro nos subtrópicos pertencem a climas diferentes.
 
-{{< timeseries width=60 width_caption=100 tag=false start=5 caption="Chuva mensal sobre a América do Sul em 2024. Abre em maio." credit="Iporã Possantti, dados: CHIRPS" >}}
+{{< timelapse width=60 width_caption=100 tag=false start=5 caption="Chuva mensal sobre a América do Sul em 2024. Abre em maio." credit="Iporã Possantti, dados: CHIRPS" >}}
 Jan | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-01-pt.jpg
 Fev | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-02-pt.jpg
 Mar | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-03-pt.jpg
@@ -78,11 +78,11 @@ Set | https://images.possantti.net/story/animations/chirps-rain-south-america-20
 Out | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-10-pt.jpg
 Nov | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-11-pt.jpg
 Dez | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-12-pt.jpg
-{{< /timeseries >}}
+{{< /timelapse >}}
 
 O índice de precipitação padronizado (SPI, na sigla em inglês) resolve isso comparando cada lugar com a sua própria história. O SPI-3 soma a chuva dos últimos três meses e a expressa como uma distância em relação ao normal do local para esses mesmos meses, em unidades próximas de desvios-padrão. Em maio de 2024 a faixa equatorial quase desaparece, ficando perto de zero e às vezes abaixo, enquanto boa parte do Rio Grande do Sul chega a +2 ou +3. Um valor de +2 já corresponde, grosso modo, aos 2% mais chuvosos que o clima local costuma produzir.
 
-{{< timeseries width=60 width_caption=100 tag=false start=5 caption="Índice de precipitação padronizado em três meses (SPI-3), América do Sul, 2024. Azul é mais chuvoso que o normal local, marrom é mais seco. Abre em maio." credit="Iporã Possantti, dados: CHIRPS" >}}
+{{< timelapse width=60 width_caption=100 tag=false start=5 caption="Índice de precipitação padronizado em três meses (SPI-3), América do Sul, 2024. Azul é mais chuvoso que o normal local, marrom é mais seco. Abre em maio." credit="Iporã Possantti, dados: CHIRPS" >}}
 Jan | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-01-pt.jpg
 Fev | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-02-pt.jpg
 Mar | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-03-pt.jpg
@@ -95,7 +95,7 @@ Set | https://images.possantti.net/story/animations/chirps-spi3-south-america-20
 Out | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-10-pt.jpg
 Nov | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-11-pt.jpg
 Dez | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-12-pt.jpg
-{{< /timeseries >}}
+{{< /timelapse >}}
 
 
 ## Não tem como parar
