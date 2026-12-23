@@ -6,6 +6,7 @@ categories:
   - "notes"
 tags:
   - "hydrology"
+  - "Guaíba Lake"
 featured_image: "Photo_Possantti_2026_menino-deus_a"
 ---
 
