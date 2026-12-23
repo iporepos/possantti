@@ -83,7 +83,8 @@
 
   // vertical layout: fixed px panels, 30px gaps (the date labels sit in them), shrunk to fit 85% of the screen
   // bottom: just room for the date labels (+ slider); none in a timelapse, whose calendar axis sits just below
-  const TOP = multi && !bare ? 36 : 20, GAP = 30, BOTTOM = bare ? 6 : {{ if $zoom }}64{{ else }}22{{ end }}, MIN = 60;
+  // top: in a timelapse 15px under the photo (the chart has no CSS margin there), room for the marker value
+  const TOP = bare ? 15 : multi ? 36 : 20, GAP = 30, BOTTOM = bare ? 6 : {{ if $zoom }}64{{ else }}22{{ end }}, MIN = 60;
   const layout = () => {
     const over = TOP + GAP * (P.length - 1) + BOTTOM;
     let hs = P.map(q => q.h || (q.type === "bar" ? 70 : 200));
@@ -100,9 +101,11 @@
   // the marker: filled dot with its value, dashed line down the panel (no animation: it jumps, as the photos do)
   const markSeries = p => {
     const col = colOf(S[LI], p), s = shots[cur];
+    // the plot runs to the photo's right edge: near it the value goes left of the dot, not cut off
+    const edge = bare && s && echarts.number.parseDate(s[0]) > first + 0.94 * (last - first);
     return { id: "fs-mark", type: "scatter", xAxisIndex: L, yAxisIndex: L, data: s ? [s] : [], z: 20,
              symbolSize: 10, itemStyle: { color: col, borderColor: p.panel, borderWidth: 2 }, animation: false, silent: true,
-             label: { show: true, position: "top", distance: 8, color: p.text, fontFamily: p.font, fontWeight: "bold",
+             label: { show: true, position: edge ? "left" : "top", distance: 8, color: p.text, fontFamily: p.font, fontWeight: "bold",
                       backgroundColor: p.panel, padding: [2, 4], formatter: q => tsVal(q.value[1], P[L].units) },
              markLine: { silent: true, symbol: "none", animation: false, label: { show: false },
                          lineStyle: { color: col, type: "dashed", width: 1, opacity: 0.7 },
@@ -153,7 +156,8 @@
   // the whole option from the current palette and width, so theme flips, the scale switch and
   // crossing the narrow (phone) breakpoint can rebuild it
   const build = () => {
-    const narrow = tsNarrow(el), p = tsPal(), { left, right, panel, axis, ylabel, yname, text, tip, zoom } = tsLook(p, narrow);
+    const narrow = tsNarrow(el), p = tsPal(), { left, right: r, panel, axis, ylabel, yname, text, tip, zoom } = tsLook(p, narrow);
+    const right = bare ? 0 : r;                                     // in a timelapse the plot ends flush with the photo
     const { hs, tops } = layout(), width = () => el.clientWidth - left - right;
     // a timelapse chart is short: its title goes rotated beside the axis when it fits the plot height
     // (12px, ECharts' axis-name size), else inside the plot, top left
