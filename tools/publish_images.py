@@ -3,9 +3,10 @@
 Files wait in a git-ignored staging area (any subfolder layout):
     static/images/ignored/...      figures and photos
     static/documents/ignored/...   PDFs and other documents
+    static/data/ignored/...        chart data (JSON, CSV), e.g. data/ignored/<post>/ -> data bucket, blog/<post>/
 
-Each file to publish has a JSON sidecar next to it, named <file>.json,
-that says where it goes:
+Each file to publish has a JSON sidecar next to it, named <file>.json
+(a data file x.json has x.json.json), that says where it goes:
     pes_topography.jpg.json
     { "bucket": "images", "key": "story/A006/pes_topography.jpg" }
 
@@ -46,7 +47,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static"
-STAGING = [STATIC / "images" / "ignored", STATIC / "documents" / "ignored"]
+STAGING = [STATIC / "images" / "ignored", STATIC / "documents" / "ignored", STATIC / "data" / "ignored"]
 CONTENT = ROOT / "content"
 ENV_FILE = Path.home() / ".config" / "possantti" / "r2.env"
 
@@ -95,7 +96,8 @@ def staged_files(filters):
         if not base.exists():
             continue
         for f in sorted(base.rglob("*")):
-            if not f.is_file() or f.suffix == ".json":
+            # a sidecar is <file>.json next to its file; a .json with no such file is data to publish
+            if not f.is_file() or (f.suffix == ".json" and f.with_name(f.name[:-5]).is_file()):
                 continue
             parts = f.relative_to(STATIC).parts
             if filters and not any(x in parts or x == f.name for x in filters):
