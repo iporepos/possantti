@@ -90,6 +90,14 @@ sup {
   border-radius: 0;
 }
 
+// Code blocks one step down from the text (16px -> 14px), desktop and mobile:
+// the theme's `code { font-size: inherit }` left Consolas at the body size, which
+// read too big beside the text, most of all on a phone. Relative, as the type
+// scale keeps code (main.scss); inline code already has its own 0.9em.
+pre {
+  font-size: 0.875em;
+}
+
 html.dark .posts-item-note.home-gallery-title a {
   --cta-bg: #{$dark-white};
   --cta-fg: #{$dark-black};
