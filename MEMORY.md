@@ -1,3 +1,4 @@
+- 2026-12-23: Fix: before/after handle and tags (and album arrows) drew over the sticky navbar when scrolled under it. They have z-index 3, the navbar's own level, and come later in the page; .baf-stage and .album-stage now get isolation: isolate so their z-indexes stay inside. Carousel already contained (its wrapper has a transform); gallery shortcode unused.
 - 2026-12-23: Guaíba timelapse interval back to 300 ms (both languages), per the user.
 - 2026-12-23: Guaíba post: the user's edits to the pt-br closing section and timelapse interval (250 ms) synced to en; one comma added to the pt-br conditional sentence.
 - 2026-12-23: Guaíba post timelapse set to autoplay=true (both languages), per the user: plays when scrolled into view.

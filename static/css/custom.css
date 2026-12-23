@@ -255,6 +255,7 @@ html.dark .carousel-item {
 
 .baf-stage {
   position: relative;
+  isolation: isolate; /* keeps the handle and tags' z-index inside, below the sticky navbar (z-index 3) */
   overflow: hidden;
   border-radius: 0;
   cursor: ew-resize;
@@ -384,6 +385,7 @@ html.dark .carousel-item {
 }
 .album-stage {
   position: relative;
+  isolation: isolate; /* keeps the arrows' z-index inside, below the sticky navbar */
 }
 .album-track {
   display: flex;
