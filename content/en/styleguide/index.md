@@ -264,7 +264,7 @@ An empty/missing credit falls back to italic "Undefined"; an existing `(c)` or `
 
 ## timelapse
 
-Step through a set of same-size images by date (daily rain maps, satellite scenes) instead of an animated GIF: drag or click the date track, use the arrow keys (`Home`/`End` jump to the ends), or press play. Small JS handler, no external library. `layouts/shortcodes/timelapse.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js` (shared with `variable`).
+Step through a set of same-size images by date (daily rain maps, satellite scenes) instead of an animated GIF: drag or click the date track, use the arrow keys (`Home`/`End` jump to the ends), or press play. Small JS handler, no external library. `layouts/shortcodes/timelapse.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js` (shared with `variable`). The film-strip button downloads the slider as a GIF: every frame with its tag (and the chart, when there is one) plus the credit, at the play interval; photos on another host need a CORS rule there.
 
 Frames go in the shortcode body, one per line: `label | image`. The image is a `data/images.yaml` key or a direct URL/path. The label is shown on the image tag and under the track; dates (`YYYY-MM-DD`, `YYYY-MM`, `YYYY`) read as "10 Oct 2026", "Apr 2024", "2026" (see `dates`), anything else as written.
 
@@ -285,6 +285,7 @@ Frames go in the shortcode body, one per line: `label | image`. The image is a `
 | `interval`      | `1000`          | Play speed, milliseconds per frame.                                                                              |
 | `start`         | `1`             | Frame shown on load, 1-based.                                                                                    |
 | `loop`          | `restart`       | Play loop: `restart` jumps back to the first frame; `bounce` runs back and forth (the `variable` default).       |
+| `gif`           | `low`           | GIF download size: `low` (640px, 128 colours), `mid` (800px, 128), `hi` (1080px, 256), at most the photo's own width. 11 photos with a chart: about 1.7 / 2.6 / 5.3 MB. |
 | `caption`       | `""`            | Caption text. Same behavior as `img`.                                                                           |
 | `credit`        | `""` → italic "Undefined" | Same normalization as `img`.                                                                          |
 | `width`         | `100%`          | Same as `before_after`.                                                                                         |
@@ -439,7 +440,7 @@ For long series (30-odd frames) the in-between tick labels would be a random-loo
 
 ## variable
 
-Step through a set of same-size images along a variable instead of time (maps by catchment size, return period, scenario). Same figure, controls and parameters as `timelapse`; only the defaults differ. Both shortcodes are thin wrappers over one engine: `layouts/shortcodes/variable.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js`.
+Step through a set of same-size images along a variable instead of time (maps by catchment size, return period, scenario). Same figure, controls and parameters as `timelapse`; only the defaults differ. Both shortcodes are thin wrappers over one engine: `layouts/shortcodes/variable.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js`. The film-strip button downloads the slider as a GIF: every frame with its tag (and the chart, when there is one) plus the credit, at the play interval; photos on another host need a CORS rule there.
 
 <p class="sg-subheading">Parameters — only where it differs from <code>timelapse</code></p>
 
@@ -447,6 +448,7 @@ Step through a set of same-size images along a variable instead of time (maps by
 |-----------|----------|-----------------------------------------------------------------------------------------------------------------|
 | `name`    | `Value`  | What the slider varies (e.g. `Catchment area`). Read by screen readers as the slider's name; not shown.        |
 | `loop`    | `bounce` | Play loop: `bounce` runs to the last frame and back again; `restart` jumps back to the first. `timelapse` takes the same param with `restart` as default. |
+| `gif`     | `low`    | GIF download size, as `timelapse`; the file is `variable.gif`. |
 | `spacing` | `even`   | One equal step per frame. `time` is available but only makes sense for date labels.                            |
 
 <p class="sg-subheading"><code>autoplay=true tag=false start=3 interval=600</code> — catchments by size, playing back and forth; no label tag (the map title already names the class), opens on the third class, faster play</p>

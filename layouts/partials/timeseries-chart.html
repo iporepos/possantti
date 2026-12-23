@@ -317,6 +317,17 @@
   // inside a timelapse the PNG is what the reader sees: the photo shown with its date tag, the chart
   // under it (marker on that date), a credit line. A photo on another host must allow it (a CORS rule
   // there, e.g. R2); without one the browser won't let the page read it, and the button saves the chart alone.
+  // inside a timelapse: the GIF download (static/js/frameslider.js) draws the chart under each photo
+  // from this canvas, and its button sits in the control row, after the PNG one
+  if (bare) {
+    fsFig.fsChart = k => c.getRenderedCanvas({ pixelRatio: k, backgroundColor: tsBg() });
+    const gb = Object.assign(document.createElement("button"), { type: "button", title: {{ i18n "frameslider.gif" | default "Download GIF" }} });
+    gb.setAttribute("aria-label", gb.title);
+    gb.innerHTML = {{ partial "fs-gif-icon.html" }};
+    gb.onclick = () => fsFig.fsGif?.(gb);
+    (ctl.row.querySelector("[data-png]") || ctl.row.lastElementChild).after(gb);
+  }
+
   if (bare) ctl.png = async () => {
     const name = "{{ $c.Get "name" | default "series" }}";
     try {

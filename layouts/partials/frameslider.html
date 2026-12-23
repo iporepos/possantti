@@ -12,6 +12,8 @@
 {{ if and $series (not $fid) }}{{ $fid = printf "tl-%d" .ctx.Ordinal }}{{ end }}
 {{ $data := site.Data.images }}
 {{ $caption := .caption }}
+{{ $gifName := .gif_name | default "timelapse" }}
+{{ $gifRes := .gif | default "low" }}
 
 {{/* ---------------------------------- */}}
 {{/* Parse frames: one "label | image" per line */}}
@@ -127,7 +129,7 @@
 {{/* As in `img` and the charts: the figure spans the text column and only .fs-body (image +
      controls) takes `width`, so caption percentages stay relative to the column
      (width_caption=100 = full column). */}}
-<figure class="frameslider{{ if $series }} has-chart{{ end }}"{{ with $fid }} id="{{ . }}"{{ end }} data-fs-spacing="{{ $spacing }}" data-fs-loop="{{ $loop }}" data-fs-labels="{{ $labels }}" data-fs-interval="{{ $interval }}" data-fs-start="{{ sub $start 1 }}"{{ with $from }} data-fs-from="{{ . }}"{{ end }}{{ with $to }} data-fs-to="{{ . }}"{{ end }}{{ with $axis }} data-fs-axis="{{ . }}"{{ end }}{{ if eq $dates "iso" }} data-fs-dates="iso"{{ end }}{{ if $autoplay }} data-fs-autoplay="true"{{ end }}>
+<figure class="frameslider{{ if $series }} has-chart{{ end }}"{{ with $fid }} id="{{ . }}"{{ end }} data-fs-spacing="{{ $spacing }}" data-fs-loop="{{ $loop }}" data-fs-labels="{{ $labels }}" data-fs-interval="{{ $interval }}" data-fs-start="{{ sub $start 1 }}"{{ with $from }} data-fs-from="{{ . }}"{{ end }}{{ with $to }} data-fs-to="{{ . }}"{{ end }}{{ with $axis }} data-fs-axis="{{ . }}"{{ end }}{{ if eq $dates "iso" }} data-fs-dates="iso"{{ end }}{{ if $autoplay }} data-fs-autoplay="true"{{ end }} data-fs-gif="{{ "js/vendor/gifenc-1.0.3/gifenc.esm.js" | relURL }}" data-fs-gif-name="{{ $gifName }}" data-fs-gif-res="{{ $gifRes }}" data-fs-gif-busy="{{ i18n "frameslider.gif_busy" | default "Making the GIF…" }}" data-fs-gif-error="{{ i18n "frameslider.gif_error" | default "The GIF can't be made here (CORS)." }}">
   <div class="fs-body" style="width: {{ $width }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }};">
   <div class="fs-stage">
     {{ range $i, $f := . }}
@@ -164,6 +166,10 @@
         <span class="fs-thumb"></span>
       </div>
     </div>
+    {{/* GIF download (static/js/frameslider.js); a slider with a chart has it in the chart's control row instead */}}
+    {{ if not $series }}
+      <button type="button" class="fs-gif" aria-label="{{ i18n "frameslider.gif" | default "Download GIF" }}" title="{{ i18n "frameslider.gif" | default "Download GIF" }}">{{ partial "fs-gif-icon.html" }}</button>
+    {{ end }}
   </div>
   </div>
 

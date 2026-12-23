@@ -6,6 +6,10 @@
   by `variable`), with time-series defaults: date spacing, loop restarts.
   Full behaviour docs + live examples: /styleguide/.
 
+  GIF download (every slider, film-strip button): all frames with their date tag, the chart when
+  there is one, and the credit, at `interval`; file name from `name`. Photos on another host need a
+  CORS rule there (R2), as the chart's PNG does.
+
   Frames go in the body, one per line: `label | image`. The image is a
   data/images.yaml key or a direct URL/path. Blank lines are ignored.
 
@@ -42,7 +46,7 @@
               the slider, its time window lined up with the slider's (use spacing="time",
               usually with from / to / axis). A marker with its value jumps to the date of
               the frame shown; hollow dots mark every frame's date; a click on the chart jumps
-              the slider to the nearest frame. Lin | Log, CSV and PNG under the slider.
+              the slider to the nearest frame. Lin | Log, CSV, PNG and GIF under the slider.
     series_height  Chart height (bare number = px). Default: 140.
     ytitle, units, logmin, color, fill, type, scale, scaleswitch, download, png, name
               As `timeseries` (units=false or absent: none). The title is rotated beside the
@@ -56,6 +60,9 @@
     interval  Play speed, milliseconds per frame. Default: 1000.
     start     Frame shown on load, 1-based. Default: 1.
     loop      Play loop — "restart" | "bounce" (see `variable`). Default: "restart".
+    gif       GIF download size — "low" (640px, 128 colours) | "mid" (800px, 128) | "hi" (1080px,
+              256); at most the photo's own width. 11 photos with a chart: about 1.7 / 2.6 / 5.3 MB.
+              Default: "low".
 
   Params — shared with `img` (same behavior/defaults as that shortcode):
     caption, credit, width (default "100%"), align, width_caption, align_caption.
@@ -68,6 +75,8 @@
   "spacing" (.Get "spacing" | default "time")
   "loop" (.Get "loop" | default "restart")
   "track_label" (i18n "timelapse.date" | default "Date")
+  "gif_name" (.Get "name" | default "timelapse")
+  "gif" (.Get "gif")
   "play" (.Get "play")
   "tag" (.Get "tag")
   "labels" (.Get "labels")

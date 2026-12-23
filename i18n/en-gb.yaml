@@ -184,6 +184,12 @@
 ## FRAME SLIDERS (timelapse, variable) ##
 - id: "frameslider.play"
   translation: "Play"
+- id: "frameslider.gif"
+  translation: "Download GIF"
+- id: "frameslider.gif_busy"
+  translation: "Making the GIF…"
+- id: "frameslider.gif_error"
+  translation: "The GIF can't be made here: the photos' host doesn't let the page read them (CORS)."
 
 - id: "timelapse.date"
   translation: "Date"

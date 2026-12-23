@@ -579,6 +579,24 @@ html.dark .carousel-item {
 .frameslider.has-chart .fs-controls { margin: 2px -10px 0 0; gap: 32px; }
 .frameslider.has-chart.fs-narrow .fs-controls { gap: 14px; }
 .frameslider.has-chart .fs-chart { margin-top: 0; }   /* the gap to the photo is the plot top (15px, TOP in timeseries-chart.html) */
+/* GIF download, at the right end of a slider without a chart (one with a chart has it in the
+   chart's control row, .ts-ctl). Same look as the chart's CSV / PNG buttons. */
+.fs-gif {
+  flex: none;
+  display: flex;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.fs-gif:hover { color: var(--chart-text); }
+.fs-gif:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+/* while the GIF is being made (either button) */
+.fs-gif[aria-busy="true"], .ts-ctl button[aria-busy="true"] { cursor: progress; opacity: 0.5; }
 
 .fs-track {
   flex: 1;

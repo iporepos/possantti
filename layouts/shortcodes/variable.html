@@ -20,7 +20,7 @@
     loop      Play loop — "bounce" (runs to the last frame, then back) |
               "restart" (jumps back to the first). Default: "bounce".
     spacing   Tick placement — "even" | "time" (see `timelapse`). Default: "even".
-    play, tag, labels, autoplay, interval, start — same as `timelapse`.
+    play, tag, labels, autoplay, interval, start, gif — same as `timelapse` (GIF file: variable.gif).
 
   Params — shared with `img` (same behavior/defaults as that shortcode):
     caption, credit, width (default "100%"), align, width_caption, align_caption.
@@ -29,6 +29,8 @@
   "frames" .Inner
   "spacing" (.Get "spacing" | default "even")
   "loop" (.Get "loop" | default "bounce")
+  "gif_name" "variable"
+  "gif" (.Get "gif")
   "track_label" (.Get "name" | default (i18n "variable.value" | default "Value"))
   "play" (.Get "play")
   "tag" (.Get "tag")
