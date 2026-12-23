@@ -780,6 +780,9 @@ html.dark {
   outline-offset: -2px;
 }
 
+/* Timeseries reset, first in the control row: clears the legend highlight, back to the opening window. */
+.ts-ctl button.ts-reset { display: flex; }
+
 /* Ensemble hover readout (the series under the cursor and its nearest value). */
 .ts-tip {
   position: fixed;

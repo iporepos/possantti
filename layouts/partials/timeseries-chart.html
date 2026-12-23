@@ -34,6 +34,15 @@
   const S = P.flatMap((q, i) => q.lines.map((l, k) => ({ ...l, i, k, q })));
   const D = await Promise.all(S.map(s => get(s.src)));
   const PD = P.map((_, i) => D.filter((_, j) => S[j].i === i));
+  // what the chart draws: missing dates (absent from the file, not null) would be bridged by a
+  // straight line, so a null goes into every gap longer than 1.5 of the record's usual step
+  // (months of 28-31 days stay joined); D itself stays as given, for the CSV and the marker
+  const G = D.map(d => {
+    const ts = d.map(r => +new Date(r[0])), steps = ts.slice(1).map((x, i) => x - ts[i]).sort((a, b) => a - b);
+    const step = steps[steps.length >> 1];
+    if (!step) return d;
+    return d.flatMap((r, i) => i && ts[i] - ts[i - 1] > 1.5 * step ? [[(ts[i] + ts[i - 1]) / 2, null], r] : [r]);
+  });
   const multi = P.some(q => q.lines.length > 1);                // a legend, above the plot
   const name = s => (s.q.lines.length > 1 && s.label) || s.q.ytitle || s.label || `value ${S.indexOf(s) + 1}`;
   const colOf = (s, p) => tsColor(s.color) || (s.q.type === "bar" ? p.bar : p.series[s.k % p.series.length] || p.line);
@@ -100,6 +109,47 @@
                          data: s ? [{ xAxis: s[0] }] : [] } };
   };
 
+  // highlight: a legend click picks one record of a multi-record panel (hl = its name) and the
+  // others turn pale grey; nothing is hidden, so the axes and zoom stay as they are
+  let hl = null;
+  const dim = s => hl != null && s.q.lines.length > 1 && name(s) !== hl;
+  const look = (s, p) => {
+    const d = dim(s), color = d ? p.muted : colOf(s, p);
+    return s.q.type === "bar" ? { color, itemStyle: { opacity: d ? 0.35 : 1 }, z: d ? 1 : 2 }
+      : { color, z: d ? 1 : 2, lineStyle: { width: s.q.lines.length > 1 ? 1.2 : 1.5, opacity: d ? 0.35 : 1 },
+          areaStyle: { opacity: d ? s.q.fill * 0.35 : s.q.fill } };
+  };
+  // the legend, above the plot, right-aligned: drawn as chart graphics, not ECharts' legend, whose click
+  // hides the record, and a record hidden and shown again comes back corrupted (stray straight
+  // segments, wrong values, even blank after a zoom; ECharts 5.6). A click here only highlights; a
+  // second click on the highlighted one clears it. Hover lifts the line, as ECharts' legend does.
+  const legend = (p, narrow) => {
+    const fs = narrow ? 11 : 12, g = (legend.g ||= document.createElement("canvas").getContext("2d"));
+    g.font = `${fs}px ${p.font}`;
+    const items = S.filter(s => s.q.lines.length > 1).map(s => ({ s, n: name(s), w: 21 + g.measureText(name(s)).width }));
+    // right-aligned by hand, flat elements with their own ids, so a restyle merges into them (a replaced
+    // group loses children, and its `right` is laid out before they are in)
+    let x = el.clientWidth - tsLook(p, narrow).right - items.reduce((a, it) => a + it.w + 14, -14);
+    return items.flatMap(({ s, n, w }, k) => {
+      const d = dim(s), at = x;
+      x += w + 14;
+      const on = { cursor: "pointer", onclick: () => { hl = hl === n ? null : n; restyle(); },
+        onmouseover: () => c.dispatchAction({ type: "highlight", seriesName: n }),
+        onmouseout: () => c.dispatchAction({ type: "downplay", seriesName: n }) };
+      return [
+        { id: `lg-icon-${k}`, type: "rect", z: 100, silent: true, shape: { x: at, y: 6 + fs / 2 - 1.5, width: 16, height: 3 },
+          style: { fill: d ? p.muted : colOf(s, p), opacity: d ? 0.5 : 1 } },
+        { id: `lg-text-${k}`, type: "text", z: 100, silent: true, x: at + 21, y: 6, style: { text: n, fill: d ? p.axis : p.text, font: `${fs}px ${p.font}` } },
+        { id: `lg-hit-${k}`, type: "rect", z: 101, shape: { x: at - 4, y: 2, width: w + 8, height: fs + 8 }, style: { fill: "transparent" }, ...on }
+      ];
+    });
+  };
+  // restyle the records and the legend in place (merge by index: series 0..S.length-1 are the records)
+  const restyle = () => {
+    const p = tsPal();
+    c.setOption({ series: S.map(s => look(s, p)), ...(multi && !bare && { graphic: legend(p, tsNarrow(el)) }) });
+  };
+
   // the whole option from the current palette and width, so theme flips, the scale switch and
   // crossing the narrow (phone) breakpoint can rebuild it
   const build = () => {
@@ -147,19 +197,15 @@
         style: { text: title(q), fill: p.text, font: `${narrow ? 11 : 12}px ${p.font}`, backgroundColor: p.panel, padding: [2, 4] } });
     });
 
-    // one series per record, on its panel's axes (series index = index in S)
+    // one series per record, on its panel's axes (series index = index in S); lttb only on a record
+    // without nulls: ECharts 5.6 mis-samples one with gaps once the zoom window changes (straight
+    // segments across, out of order), so those draw every point
     S.forEach((s, j) => opt.series.push(s.q.type === "bar"
-      ? { type: "bar", name: name(s), xAxisIndex: s.i, yAxisIndex: s.i, data: D[j], color: colOf(s, p), large: true, barMaxWidth: 6 }
-      : { type: "line", name: name(s), xAxisIndex: s.i, yAxisIndex: s.i, data: D[j], showSymbol: false, sampling: "lttb",
-          color: colOf(s, p), lineStyle: { width: s.q.lines.length > 1 ? 1.2 : 1.5 }, areaStyle: { opacity: s.q.fill } }));
-    // several records in a panel: a legend above the plot, right-aligned; a click hides / shows a line
-    // (the choice survives redraws: theme flips, the scale switch, crossing the phone breakpoint)
-    if (multi && !bare) opt.legend = {
-      top: 6, right, itemWidth: 16, itemHeight: 3, itemGap: 14, icon: "rect",
-      textStyle: { color: p.text, fontFamily: p.font, fontSize: narrow ? 11 : 12 }, inactiveColor: p.grid,
-      data: S.filter(s => s.q.lines.length > 1).map(name),
-      selected: c?.getOption()?.legend?.[0]?.selected
-    };
+      ? { type: "bar", name: name(s), xAxisIndex: s.i, yAxisIndex: s.i, data: G[j], large: true, barMaxWidth: 6, ...look(s, p) }
+      : { type: "line", name: name(s), xAxisIndex: s.i, yAxisIndex: s.i, data: G[j], showSymbol: false,
+          ...(!G[j].some(r => r[1] == null) && { sampling: "lttb" }), ...look(s, p) }));
+    // several records in a panel: the legend (see `legend`)
+    if (multi && !bare) opt.graphic.push(...legend(p, narrow));
 
     // + the followed timelapse: every frame's date as a small hollow dot, then the marker
     if (fsFig) opt.series.push(
@@ -188,16 +234,21 @@
   fit();
   c = echarts.init(el, null, { locale: tsLocale });
   c.setOption(build());
-  {{ with and $zoom ($c.Get "open") }}
-  // open on part of the record: "first 10y" / "last 1y" (<n> d | m | y); redraws keep the window
-  const om = "{{ . }}".trim().match(/^(first|last)\s+(\d+)\s*([dmy])$/i);
-  if (om) {
-    const span = om[2] * { d: 864e5, m: 30.44 * 864e5, y: 365.25 * 864e5 }[om[3].toLowerCase()];
-    c.dispatchAction(om[1].toLowerCase() === "first"
-      ? { type: "dataZoom", startValue: first, endValue: Math.min(last, first + span) }
-      : { type: "dataZoom", startValue: Math.max(first, last - span), endValue: last });
-  }
-  {{ end }}
+  // the opening window (also what reset goes back to): open="first 10y" / "last 1y" (<n> d | m | y),
+  // else the whole record; redraws keep the reader's window
+  const opening = () => {
+    {{ with and $zoom ($c.Get "open") }}
+    const om = "{{ . }}".trim().match(/^(first|last)\s+(\d+)\s*([dmy])$/i);
+    if (om) {
+      const span = om[2] * { d: 864e5, m: 30.44 * 864e5, y: 365.25 * 864e5 }[om[3].toLowerCase()];
+      return c.dispatchAction(om[1].toLowerCase() === "first"
+        ? { type: "dataZoom", startValue: first, endValue: Math.min(last, first + span) }
+        : { type: "dataZoom", startValue: Math.max(first, last - span), endValue: last });
+    }
+    {{ end }}
+    c.dispatchAction({ type: "dataZoom", start: 0, end: 100 });
+  };
+  opening();
   tsFit(c, el, () => tsReplace(c, build()));
   tsOnTheme(() => tsReplace(c, build()));
   // a stack's height follows the screen: re-fit when the window changes width (window resize,
@@ -212,6 +263,20 @@
   }
 
   ctl.onScale = v => { log = v; tsReplace(c, build()); };
+
+  // reset, first in the control row (before the presets): no highlight, the opening window
+  if ((multi || {{ $zoom }}) && !bare) {
+    const b = Object.assign(document.createElement("button"), { className: "ts-reset", title: tsT.reset });
+    b.setAttribute("aria-label", tsT.reset);
+    b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+    b.onclick = () => {
+      if (hl != null) { hl = null; restyle(); }
+      opening();
+      ctl.left.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+    };
+    ctl.left.append(b);
+  }
 
   if (fsFig) {
     // the slider moves the marker...

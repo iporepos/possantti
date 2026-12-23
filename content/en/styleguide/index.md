@@ -529,7 +529,7 @@ Colours come from the `--chart-*` variables in `static/css/custom.css` (data in 
 
 | Param         | Default   | Description                                                                                         |
 |---------------|-----------|-------------------------------------------------------------------------------------------------------|
-| `src`         | required  | Page-bundle file or URL. `[[date, value], ...]`. Several records in one plot: a comma list (`src="a.json, b.json"`), one line each, with a legend above the chart (click to hide / show a line) and one hover row each that has a value that day. A stack takes it from its panels instead. |
+| `src`         | required  | Page-bundle file or URL. `[[date, value], ...]`. Several records in one plot: a comma list (`src="a.json, b.json"`), one line each, with a legend above the chart (click to highlight a line, the others turn pale grey; the reset button, first in the control row, clears it and goes back to the opening window) and one hover row each that has a value that day. A stack takes it from its panels instead. |
 | `labels`      | none      | With several `src`: their names, comma list in the same order (legend, hover box, CSV columns).        |
 | `type`        | `line`    | `line` \| `bar`.                                                                                       |
 | `ytitle`      | none      | Y-axis title, shown as "ytitle (units)".                                                              |
@@ -584,7 +584,7 @@ Colours come from the `--chart-*` variables in `static/css/custom.css` (data in 
 {{</* timeseries src="flow.json, flow-upstream.json" labels="Outlet, Upstream" ytitle="Streamflow" units="m³/s" zoom=true open="last 1y" presets="all,1y,90d" caption="..." credit="..." */>}}
 ```
 
-{{< timeseries src="flow.json, flow-upstream.json" labels="Outlet, Upstream" ytitle="Streamflow" units="m³/s" zoom=true open="last 1y" presets="all,1y,90d" name="flow-two-gauges" caption="Daily streamflow at two gauges on one river: the upstream floods arrive two days earlier and smaller. Click a legend entry to hide or show its line." credit="Synthetic sample data" >}}
+{{< timeseries src="flow.json, flow-upstream.json" labels="Outlet, Upstream" ytitle="Streamflow" units="m³/s" zoom=true open="last 1y" presets="all,1y,90d" name="flow-two-gauges" caption="Daily streamflow at two gauges on one river: the upstream floods arrive two days earlier and smaller. Click a legend entry to highlight its line; the reset button, lower left, brings all back." credit="Synthetic sample data" >}}
 
 <p class="sg-subheading">Two panels — rainfall bars over streamflow, one zoom for both</p>
 
