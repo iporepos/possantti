@@ -1,0 +1,212 @@
+{{/*
+  scatter — x-y pairs as dots, in groups compared by colour (catchments of different regions,
+  seasons, gauges). Hover a dot for its readout (label, x, y); click a group (legend or dot) to
+  highlight it, the others turn grey; click it again to clear. No zoom: the cloud is the message.
+  Optional 1:1 reference line. Lin | Log switch (both axes) and CSV / PNG under the chart. Colours
+  follow the site theme, dark mode included. Shared code: layouts/partials/chart-assets.html
+  (loaded in the head by custom-head.html) and layouts/partials/chart-figure.html.
+  Full docs + examples: /styleguide/.
+
+    {{< scatter src="catchments.json" highlight="South" caption="..." credit="..." >}}
+    {{< scatter src="levels.json" ref="1:1" caption="..." >}}
+    {{< scatter src="a.json, b.json" labels="Gauge A, Gauge B" xtitle="Area" xunits="km²" >}}
+
+  Params — chart:
+    src          { "meta": { "xtitle", "xunits", "ytitle", "yunits" }, "groups": { name: [[x, y, "label"], ...] } },
+                 or a plain [[x, y, "label"], ...] array (one group); the label is optional. Required.
+                 Several files: a comma list (src="a.json, b.json"); a plain array is one group named
+                 after `labels`, a file with groups keeps their names. Meta from the first file.
+    labels       With several src: group names for the plain arrays, comma list in the same order. Default: A, B…
+    xtitle, xunits, ytitle, yunits  Axis titles, shown as "title (units)"; the units also follow the
+                 values in the hover readout. The call wins over meta.
+    highlight    Group drawn in colour, every other group in grey. Default: none (every group in colour).
+    color        Group colours, comma list in group order; an empty slot keeps the palette
+                 (color=", --chart-series3"). A --chart-* name follows dark mode.
+                 Default: the site accent (--chart-line), then --chart-series2…4, --chart-bar, --chart-hot.
+    size         Dot diameter in px. Default: by number of dots — 8 (up to 300), 6 (up to 3000), 4.
+    opacity      Dot opacity, 0–1. Default: by number of dots — 0.85, 0.6, 0.35, so dense clouds read as density.
+    ref          1:1 — a reference line where y = x; both axes then share one range, so it runs at 45°.
+                 Default: none.
+    refcolor     Reference line colour. Default: the axis colour (--chart-axis).
+    refstyle     dashed | solid | dotted. Default: dashed.
+    refwidth     Reference line width in px. Default: 1.2.
+    scale        Starting scale of both axes — linear | log. Log leaves out dots at or below zero.
+                 Default: linear. For one skewed variable, log-transform the data and say so in the axis title.
+    scaleswitch  Show the Lin | Log switch — true | false. Default: true.
+    download     Show the CSV download (group, label, x, y) — true | false. Default: true.
+    png          Show the PNG (image) download — true | false. Default: true.
+    height       Chart height. Default: 440px.
+    name         Download file name. Default: scatter.
+
+  Params — shared with `img` (same behaviour/defaults as that shortcode):
+    title, title_sep, caption, credit, width (default "100%"), align, width_caption, align_caption.
+*/}}
+{{ $id := printf "sc-%d" .Ordinal }}
+{{ $srcs := slice }}{{ range split (.Get "src") "," }}{{ $s := strings.TrimSpace . }}{{ with $.Page.Resources.Get $s }}{{ $s = .RelPermalink }}{{ end }}{{ $srcs = $srcs | append $s }}{{ end }}
+{{ $labels := slice }}{{ range split (.Get "labels" | default "") "," }}{{ $labels = $labels | append (strings.TrimSpace .) }}{{ end }}
+{{ $colors := slice }}{{ range split (.Get "color" | default "") "," }}{{ $colors = $colors | append (strings.TrimSpace .) }}{{ end }}
+{{ $O := dict
+  "src" $srcs "labels" $labels "colors" $colors
+  "xtitle" (.Get "xtitle" | default "") "xunits" (.Get "xunits" | default "")
+  "ytitle" (.Get "ytitle" | default "") "yunits" (.Get "yunits" | default "")
+  "highlight" (.Get "highlight" | default "")
+  "size" (.Get "size" | default 0 | float) "opacity" (.Get "opacity" | default 0 | float)
+  "ref" (eq (printf "%v" (.Get "ref")) "1:1")
+  "refcolor" (.Get "refcolor" | default "") "refstyle" (.Get "refstyle" | default "dashed")
+  "refwidth" (.Get "refwidth" | default 1.2 | float)
+  "log" (eq (printf "%v" (.Get "scale")) "log")
+  "sw" (ne (printf "%v" (.Get "scaleswitch")) "false")
+  "dl" (ne (printf "%v" (.Get "download")) "false")
+  "png" (ne (printf "%v" (.Get "png")) "false")
+  "name" (.Get "name" | default "scatter")
+}}
+
+{{ partial "chart-figure.html" (dict "part" "open" "ctx" .) }}
+<div id="{{ $id }}" role="img" aria-label="{{ .Get "caption" | default (.Get "ytitle") | plainify }}" style="width:100%;height:{{ .Get "height" | default "440px" }}"></div>
+<script>
+(async () => {
+  const O = {{ $O }};
+  const raws = await Promise.all(O.src.map(async u => (await fetch(u)).json()));
+
+  // groups in file order: a plain array is one group (named after `labels`), a file with groups keeps theirs
+  const groups = [], meta = (!Array.isArray(raws[0]) && raws[0].meta) || {};
+  raws.forEach((raw, r) => {
+    const add = (name, pts) => groups.push({ name, pts: pts.filter(q => q[0] != null && q[1] != null && isFinite(q[0]) && isFinite(q[1])) });
+    if (Array.isArray(raw)) add(O.labels[r] || (raws.length > 1 ? String.fromCharCode(65 + r) : ""), raw);
+    else Object.entries(raw.groups || {}).forEach(([n, pts]) => add(n, pts));
+  });
+  const named = groups.length > 1 || groups[0]?.name;                 // a legend only when groups have names
+  const n = groups.reduce((a, g) => a + g.pts.length, 0);
+
+  // titles: the call wins over meta; "title (units)" on the axes, units after the readout values
+  const xt = O.xtitle || meta.xtitle || "", xu = O.xunits || meta.xunits || "";
+  const yt = O.ytitle || meta.ytitle || "", yu = O.yunits || meta.yunits || "";
+  const axName = (t, u) => [t, u && `(${u})`].filter(Boolean).join(" ");
+
+  // dots shrink and fade as the cloud fills, so dense clouds read as density, not a blot
+  const size = O.size || (n <= 300 ? 8 : n <= 3000 ? 6 : 4);
+  const alpha = O.opacity || (n <= 300 ? 0.85 : n <= 3000 ? 0.6 : 0.35);
+
+  const deflt = O.highlight || null;
+  let pick = deflt, log = O.log;
+  const colOf = (k, p) => tsColor(O.colors[k]) || [...p.series, p.bar, p.hot][k % 6];
+
+  // shared range of both axes (ref=1:1): nice round bounds and one tick step, so y = x runs at 45°
+  const shared = pts => {
+    let lo = Infinity, hi = -Infinity;
+    for (const q of pts) for (const v of [q[0], q[1]]) { if (v < lo) lo = v; if (v > hi) hi = v; }
+    if (log) return { min: Math.pow(10, Math.floor(Math.log10(lo))), max: Math.pow(10, Math.ceil(Math.log10(hi))) };
+    const raw = (hi - lo) / 5 || 1, e = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * e).find(s => s >= raw);
+    return { min: Math.floor(lo / step) * step, max: Math.ceil(hi / step) * step, interval: step };
+  };
+  // log axis floor of one axis (no ref): the power of ten under its smallest value
+  const floorOf = (pts, i) => Math.pow(10, Math.floor(Math.log10(Math.min(...pts.map(q => q[i])))));
+
+  const el = document.getElementById("{{ $id }}");
+  let ctl = null, c = null;
+
+  // the legend, above the plot from its left edge, wrapping onto more rows when narrow: chart graphics
+  // as in `timeseries` (ECharts' own legend hides a series on click). Click = highlight, hover lifts the group.
+  const legend = (p, narrow, left, right) => {
+    if (!named) return { items: [], rows: 0 };
+    const fs = narrow ? 11 : 12, g = (legend.g ||= document.createElement("canvas").getContext("2d"));
+    g.font = `${fs}px ${p.font}`;
+    const room = el.clientWidth - left - right, rowH = fs + 10;
+    let x = 0, row = 0;
+    const items = groups.flatMap((gr, k) => {
+      const w = 14 + g.measureText(gr.name).width;
+      if (x && x + w > room) { x = 0; row++; }
+      const at = left + x, y = 6 + row * rowH, d = pick != null && gr.name !== pick;
+      x += w + 16;
+      return [
+        { id: `lg-dot-${k}`, type: "circle", z: 100, silent: true, shape: { cx: at + 4, cy: y + fs / 2 + 1, r: 4 },
+          style: { fill: d ? p.muted : colOf(k, p), opacity: d ? 0.6 : 1 } },
+        { id: `lg-text-${k}`, type: "text", z: 100, silent: true, x: at + 14, y, style: { text: gr.name, fill: d ? p.axis : p.text, font: `${fs}px ${p.font}` } },
+        { id: `lg-hit-${k}`, type: "rect", z: 101, shape: { x: at - 4, y: y - 4, width: w + 8, height: fs + 8 }, style: { fill: "transparent" },
+          cursor: "pointer", onclick: () => choose(gr.name),
+          onmouseover: () => c.dispatchAction({ type: "highlight", seriesName: gr.name }),
+          onmouseout: () => c.dispatchAction({ type: "downplay", seriesName: gr.name }) }
+      ];
+    });
+    return { items, rows: row + 1, rowH };
+  };
+
+  // the whole option from the current palette, width and state (highlight, scale)
+  const build = () => {
+    const narrow = tsNarrow(el), p = tsPal(), { left, right, panel, axis, ylabel, yname, text, tip } = tsLook(p, narrow);
+    ctl?.row.classList.toggle("narrow", narrow);
+    const lg = legend(p, narrow, left, right);
+    const top = lg.rows ? 12 + lg.rows * lg.rowH : 16;
+    const keep = q => !log || (q[0] > 0 && q[1] > 0);                  // log axes can't place zeros or negatives
+    const data = groups.map(g => g.pts.filter(keep)), all = data.flat();
+    const R = O.ref && all.length ? shared(all) : null;
+    const xa = R || (log && all.length ? { min: floorOf(all, 0) } : {});
+    const ya = R || (log && all.length ? { min: floorOf(all, 1) } : {});
+    const lab = { ...ylabel };
+    const refCol = tsColor(O.refcolor) || p.axis;
+    return {
+      textStyle: text,
+      tooltip: { trigger: "item", ...tip, confine: true,
+        formatter: q => {
+          const [x, y, l] = q.value, g = q.seriesName, esc = s => String(s).replace(/[&<>"]/g, ch => `&#${ch.charCodeAt(0)};`);
+          const head = l ? esc(l) : g ? esc(g) : "";
+          return (head ? `<b>${head}</b><br>` : "") +
+            (l && g ? `<span style="color:${q.color}">●</span> ${esc(g)}<br>` : "") +
+            `${esc(xt || "x")}: ${tsVal(x, xu)}<br>${esc(yt || "y")}: ${tsVal(y, yu)}`;
+        } },
+      grid: { left, right, top, bottom: xt || xu ? (narrow ? 44 : 50) : 26, ...panel },
+      xAxis: { type: log ? "log" : "value", scale: true, name: axName(xt, xu), nameLocation: "middle", nameGap: narrow ? 26 : 30,
+               nameTextStyle: { color: p.text, ...(narrow && { fontSize: 12 }) }, ...axis, axisLabel: lab, ...xa },
+      yAxis: { type: log ? "log" : "value", scale: true, name: axName(yt, yu), ...yname, ...axis, axisLabel: lab, ...ya },
+      graphic: lg.items,
+      series: [
+        ...groups.map((g, k) => {
+          const d = pick != null && g.name !== pick, col = d ? p.muted : colOf(k, p);
+          return { name: g.name, type: "scatter", data: data[k], symbolSize: size, color: col, z: d ? 2 : pick ? 5 : 3,
+                   itemStyle: { color: col, opacity: d ? Math.min(alpha, 0.5) : alpha,
+                                ...(n <= 300 && { borderColor: p.panel, borderWidth: 0.8 }) },
+                   emphasis: { scale: 1.6, itemStyle: { opacity: 1 } } };
+        }),
+        // y = x across the shared range, under the dots
+        ...(R ? [{ type: "line", silent: true, symbol: "none", z: 1, tooltip: { show: false },
+                   data: [[R.min, R.min], [R.max, R.max]],
+                   lineStyle: { color: refCol, type: O.refstyle, width: O.refwidth, opacity: 0.8 },
+                   endLabel: { show: true, formatter: "1:1", color: refCol, fontFamily: p.font, fontSize: narrow ? 11 : 12, offset: [-30, -12] } }] : [])
+      ]
+    };
+  };
+
+  // highlight a group (legend or dot); the same one again clears it
+  const choose = g => { if (!named) return; pick = pick === g ? null : g; c.setOption(build(), true); chips(); };
+
+  // control row first, so the first draw can size it (narrow class)
+  ctl = tsControls("{{ $id }}", { download: O.dl, png: O.png, scale: O.sw, log });
+
+  await tsReady;
+  c = echarts.init(el, null, { locale: tsLocale });
+  c.setOption(build());
+  tsFit(c, el, () => c.setOption(build(), true));
+  tsOnTheme(() => c.setOption(build(), true));
+  c.on("click", q => { if (q.componentType === "series" && q.seriesType === "scatter") choose(q.seriesName); });
+
+  // controls: Reset on the left once the reader picks another highlight; Lin / Log + downloads in the corner
+  ctl.onScale = v => { log = v; c.setOption(build(), true); };
+  const chips = () => {
+    ctl.left.replaceChildren();
+    if (pick !== deflt) {
+      const b = Object.assign(document.createElement("button"), { textContent: tsT.reset });
+      b.onclick = () => { pick = deflt; c.setOption(build(), true); chips(); };
+      ctl.left.append(b);
+    }
+  };
+  chips();
+
+  ctl.png = () => tsPNG(c, O.name);
+  // download: long CSV, one row per dot, every group (log mode doesn't drop any here)
+  const cell = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
+  ctl.download = () => tsCSV(O.name, ["group", "label", xt || "x", yt || "y"].map(cell),
+    groups.flatMap(g => g.pts.map(q => [cell(g.name), cell(q[2]), q[0], q[1]])));
+})();
+</script>
+{{ partial "chart-figure.html" (dict "part" "close" "ctx" .) }}
