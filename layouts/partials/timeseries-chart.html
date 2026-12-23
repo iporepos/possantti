@@ -121,7 +121,12 @@
       // (the frame dots and marker of a followed timelapse stay out of it)
       tooltip: { trigger: "axis", ...tip, formatter: ps => (ps = ps.filter(q => q.seriesIndex < S.length &&            // records of a multi-record panel: only those with a value that day
         !(S[q.seriesIndex].q.lines.length > 1 && q.value?.[1] == null))).length ? [tsStamp(ps[0].axisValue, res), ...ps.map(q =>
-        `${q.marker}${name(S[q.seriesIndex])}<b style="float:right;margin-left:20px">${tsVal(q.value[1], S[q.seriesIndex].q.units)}</b>`)].join("<br>") : "" },
+        `${q.marker}${name(S[q.seriesIndex])}<b style="float:right;margin-left:20px">${tsVal(q.value[1], S[q.seriesIndex].q.units)}</b>`)].join("<br>") : "",
+        // inside a timelapse the plot is small: just the value and unit, styled as the marker's label
+        ...(bare && { backgroundColor: p.panel, borderWidth: 0, padding: [2, 4], extraCssText: "box-shadow:none;border-radius:0",
+                      textStyle: { color: p.text, fontFamily: p.font, fontWeight: "bold", fontSize: 12 },
+                      formatter: ps => (ps = ps.filter(q => q.seriesIndex < S.length && q.value?.[1] != null)).length
+                        ? ps.map(q => tsVal(q.value[1], S[q.seriesIndex].q.units)).join("<br>") : "" }) },
       axisPointer: { link: [{ xAxisIndex: "all" }] },
       grid: [], xAxis: [], yAxis: [], series: [], graphic: []
     };
