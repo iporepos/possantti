@@ -694,6 +694,7 @@ Data is the same as `ensemble` with `fold=year`: plain `[date, value]` arrays, d
 | `download`, `png` | `true`     | `false` hides the CSV / PNG download.                                                                 |
 | `color`       | accent         | Line and band colour, plain hex or rgb, or a `--chart-*` name that follows dark mode (`color="--chart-bar"`: the rainfall lilac). |
 | `linecolor`   | `color`        | The line alone, when it should be stronger than the bands (`linecolor="--chart-bar-deep"`).          |
+| `hlnames`     | `highlight`    | Names of the highlighted years in the legend and hover box (`highlight="2026 Catsul" hlnames="2026"`); the CSV keeps the full names. |
 | `hlcolor`     | series 2–4     | Highlighted years' colours, comma list in their order (`hlcolor="--chart-navy"`).                     |
 | `height`      | `400px`        | Chart height.                                                                                         |
 | `name`        | `seasonal`     | Download file name (CSV, PNG).                                                                        |

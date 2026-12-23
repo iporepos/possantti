@@ -28,6 +28,9 @@
                  (color="--chart-bar": the rainfall lilac). Default: the site accent (--chart-line).
     linecolor    The line's own colour, when it should be stronger than the bands (same forms as
                  color: linecolor="--chart-bar-deep"). Default: color.
+    hlnames      How the highlighted years are named in the legend and hover box, comma list in their
+                 order: highlight="2026 Catsul" hlnames="2026" (the caption names the gauge). The CSV
+                 keeps the full names. Default: the highlight names.
     hlcolor      Colours of the highlighted years, comma list in their order (hex or --chart-*
                  names; an empty slot keeps the default). Default: --chart-series2, 3, 4 (logo moss,
                  indigo, olive; khaki, lavender, sand in dark mode), then the hot colour.
@@ -86,6 +89,7 @@
              b: BANDS.map(([lo, hi]) => [r3(pct(v, lo)), r3(pct(v, hi))]) };
   });
   const hlv = HLS.map(h => xs.map(x => series[h].get(x) ?? null));
+  const HLN = {{ .Get "hlnames" | default "" }}.split(",").map(n => n.trim()), hn = k => HLN[k] || HLS[k];
   const bandName = ([lo, hi]) => `${tsNum(lo)}–${tsNum(hi)}%`;
   const bandOp = k => BANDS.length > 1 ? 0.13 + 0.17 * k / (BANDS.length - 1) : 0.2;   // widest lightest
   // monthly data: each point in the middle of its month (labels mark the month starts)
@@ -116,9 +120,9 @@
     const lc = tsColor(lcolor) || hi;
     series.push({ type: "line", name: CEN, data: xs.map((x, i) => [px(x), stats[i].c]), color: lc, z: 5,
                   symbol: monthly ? "circle" : "none", symbolSize: 5, lineStyle: { color: lc, width: 2.4 } });
-    HLS.forEach((h, k) => series.push({ type: "line", name: h, data: xs.map((x, i) => [px(x), hlv[k][i]]), color: hc(k), z: 6 + k,
+    HLS.forEach((h, k) => series.push({ type: "line", name: hn(k), data: xs.map((x, i) => [px(x), hlv[k][i]]), color: hc(k), z: 6 + k,
                           symbol: monthly ? "circle" : "none", symbolSize: 4, lineStyle: { color: hc(k), width: 1.8 } }));
-    const legendData = [CEN, ...HLS,
+    const legendData = [CEN, ...HLS.map((h, k) => hn(k)),
       ...BANDS.map((bd, k) => ({ name: bandName(bd), icon: "rect", itemStyle: { color: hi, opacity: bandOp(k) } })).reverse()];
     return {
       useUTC: true, textStyle: text,
@@ -136,7 +140,7 @@
         return [echarts.time.format(xs[i], monthly ? "{MMMM}" : "{d} {MMMM}", true, tsLocale),
                 row(CEN, val(s.c)),
                 ...BANDS.map((bd, k) => row(bandName(bd), rng(s.b[k]))).reverse(),
-                ...HLS.map((h, k) => row(h, val(hlv[k][i]))),
+                ...HLS.map((h, k) => row(hn(k), val(hlv[k][i]))),
                 row(tsT.years, s.n)].join("<br>");
       } },
       series
