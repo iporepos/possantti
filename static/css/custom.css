@@ -579,6 +579,10 @@ html.dark .carousel-item {
 .frameslider.has-chart .fs-controls { margin: 2px -10px 0 0; gap: 32px; }
 .frameslider.has-chart.fs-narrow .fs-controls { gap: 14px; }
 .frameslider.has-chart .fs-chart { margin-top: 0; }   /* the gap to the photo is the plot top (15px, TOP in timeseries-chart.html) */
+/* its control row (Lin | Log, CSV, PNG, GIF) a little apart from the slider above and the caption
+   below; the plain charts keep the tighter .ts-ctl spacing */
+.frameslider.has-chart .ts-ctl { margin-top: 6px; margin-bottom: 4px; }
+
 /* GIF download, at the right end of a slider without a chart (one with a chart has it in the
    chart's control row, .ts-ctl). Same look as the chart's CSV / PNG buttons. */
 .fs-gif {
