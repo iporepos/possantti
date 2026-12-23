@@ -376,6 +376,106 @@ html.dark .carousel-item {
 .baf-stage.baf-vertical .baf-tag-before { top: 10px; bottom: auto; }
 .baf-stage.baf-vertical .baf-tag-after { top: auto; bottom: 10px; }
 
+/* Album (`album`): photos in a track that scrolls sideways and snaps one photo at a time
+   (native touch swipes), like an Instagram post. Arrows sit on the photo, dots under it.
+   The frame takes the first photo's shape (static/js/album.js) unless `ratio` sets one. */
+.album {
+  margin: 2rem auto;
+}
+.album-stage {
+  position: relative;
+}
+.album-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  aspect-ratio: 4 / 3;            /* until the first photo (or `ratio`) sets the shape */
+  background: var(--chart-panel);
+}
+.album-track::-webkit-scrollbar { display: none; }
+.album-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.album-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;       /* one photo per swipe, however hard the flick */
+}
+.album-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+.album[data-album-fit="contain"] .album-slide img { object-fit: contain; }
+
+/* Arrows: small white discs with a chevron, as on Instagram; hidden at either end. */
+.album-nav {
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transform: translateY(-50%);
+  cursor: pointer;
+  z-index: 3;
+}
+.album-nav[hidden] { display: none; }
+.album-nav:hover { background: #fff; }
+.album-nav:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.album-nav::before {               /* chevron: two borders of a rotated square */
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border: solid #262626;
+  border-width: 2px 2px 0 0;
+}
+.album-prev { left: 10px; }
+.album-next { right: 10px; }
+.album-prev::before { transform: translate(-30%, -50%) rotate(-135deg); }
+.album-next::before { transform: translate(-70%, -50%) rotate(45deg); }
+
+/* Dots: sized by album.js (data-size) past 5 photos; a hidden dot takes no room, so the row slides. */
+.album-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 6px;
+  margin-top: 10px;
+}
+.album-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 3px;
+  border-radius: 50%;
+  background: var(--chart-axis);
+  opacity: 0.35;
+  cursor: pointer;
+  transition: width 0.2s, height 0.2s, margin 0.2s, opacity 0.2s;
+}
+.album-dot[data-size="s"]  { width: 4px; height: 4px; }
+.album-dot[data-size="xs"] { width: 2px; height: 2px; }
+.album-dot[data-size="off"] { width: 0; height: 0; margin: 0; opacity: 0; }
+.album-dot.is-active {
+  background: var(--chart-line);
+  opacity: 1;
+}
+
 /* Frame slider (`timelapse`, `variable`). The first frame sits in flow and sizes the stage (all
    frames are the same size); the rest stack on top of it, and only the active
    one is visible. */
@@ -687,6 +787,8 @@ html.dark {
   figure.before-after > figcaption.post-caption,
   figure.frameslider > .fs-body,
   figure.frameslider > figcaption.post-caption,
+  figure.album > .album-body,
+  figure.album > figcaption.post-caption,
   figure.chart > .chart-body,
   figure.chart > figcaption.post-caption {
     width: 100% !important;

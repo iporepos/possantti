@@ -1,0 +1,90 @@
+{{/*
+  album — several photos in one figure, swiped or stepped through like an Instagram post:
+  one photo at a time, arrows on the sides, dots under it, one caption for all. Past 5 photos the
+  dots shrink toward the ends, as on Instagram: 3 full-size dots around the photo shown, then smaller ones.
+  Touch: swipe (native scroll snapping); keyboard: arrow keys, Home / End on the focused photo.
+  Script: static/js/album.js; styles: static/css/custom.css (.album-*). Docs + examples: /styleguide/.
+
+    {{< album caption="..." credit="..." >}}
+    Photo_Possantti_2025_c
+    /images/ignored/guaiba-timelapse/clean/guaiba-timelapse-2026-10-02.jpg | The Guaíba on 2 October
+    https://example.com/photo.jpg | Alt text
+    {{< /album >}}
+
+  Body: one photo per line, `image` or `image | alt`. The image is a data/images.yaml key (which
+  also supplies the alt), a page-bundle file, a site path or a URL. No alt: "Photo n of N: caption".
+
+  Params:
+    ratio     Shape of the frame: "auto" (the first photo's) | "1:1" | "4:5" | "3:2" | any "w:h".
+              Default: auto. Setting it avoids a jump in height while the first photo loads.
+    fit       How photos of another shape fill the frame — "cover" (cropped, like Instagram)
+              | "contain" (whole photo, panel-coloured bands). Default: cover.
+    start     Photo shown first, 1-based. Default: 1.
+  Params — shared with `img` (same behaviour/defaults as that shortcode):
+    caption, credit, width (default "70%"), align, width_caption, align_caption.
+*/}}
+{{ $lang := site.Language.Lang }}
+{{ $caption := .Get "caption" | default "" }}
+
+{{/* Photos: one "image | alt" per line */}}
+{{ $photos := slice }}
+{{ $lines := slice }}{{ range split (.Inner | default "") "\n" }}{{ with strings.TrimSpace . }}{{ $lines = $lines | append . }}{{ end }}{{ end }}
+{{ range $i, $line := $lines }}
+  {{ $parts := split $line "|" }}
+  {{ $key := strings.TrimSpace (index $parts 0) }}
+  {{ $alt := "" }}{{ if gt (len $parts) 1 }}{{ $alt = strings.TrimSpace (delimit (after 1 $parts) "|") }}{{ end }}
+  {{ $src := $key }}
+  {{ with index site.Data.images $key }}
+    {{ $src = .src }}
+    {{ if not $alt }}{{ with .alt }}{{ $alt = index . $lang | default (index . "en") }}{{ end }}{{ end }}
+  {{ end }}
+  {{ with $.Page.Resources.Get $src }}{{ $src = .RelPermalink }}
+  {{ else }}{{ if not (strings.HasPrefix $src "http") }}{{ $src = $src | relURL }}{{ end }}{{ end }}
+  {{ $alt = $alt | default (printf "%s %d / %d: %s" (i18n "album.photo" | default "Photo") (add $i 1) (len $lines) ($caption | plainify)) }}
+  {{ $photos = $photos | append (dict "src" $src "alt" $alt) }}
+{{ end }}
+{{ $n := len $photos }}
+{{ $start := int (.Get "start" | default 1) }}{{ $start = math.Max 1 (math.Min $start $n) | int }}
+
+{{/* Width / alignment / caption width, as `img` (bare numbers are percent) */}}
+{{ $width := printf "%v" (.Get "width" | default "70%") }}
+{{ if not (findRE "[a-zA-Z%]" $width) }}{{ $width = printf "%s%%" $width }}{{ end }}
+{{ $widthCaption := printf "%v" (.Get "width_caption" | default $width) }}
+{{ if not (findRE "[a-zA-Z%]" $widthCaption) }}{{ $widthCaption = printf "%s%%" $widthCaption }}{{ end }}
+{{ $alignCaption := .Get "align_caption" | default "left" }}
+{{ $align := .Get "align" | default "left" }}
+{{ $marginLeft := "auto" }}{{ $marginRight := "auto" }}
+{{ if eq $align "left" }}{{ $marginLeft = "0" }}{{ else if eq $align "right" }}{{ $marginRight = "0" }}{{ end }}
+
+{{/* Credit, as `img`: strip "(c)" / "©", italic "Undefined" when missing */}}
+{{ $credit := .Get "credit" | default "" }}
+{{ $credit = replaceRE `(?i)\(c\)` "" $credit }}{{ $credit = replaceRE `©` "" $credit }}{{ $credit = strings.TrimSpace $credit }}
+{{ $creditIsUndefined := eq $credit "" }}{{ if $creditIsUndefined }}{{ $credit = "Undefined" }}{{ end }}
+
+{{ with $photos }}
+<figure class="album" data-album-ratio="{{ $.Get "ratio" | default "auto" }}" data-album-fit="{{ $.Get "fit" | default "cover" }}" data-album-start="{{ sub $start 1 }}">
+  <div class="album-body" style="width: {{ $width }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }};">
+    <div class="album-stage">
+      <div class="album-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="{{ $caption | plainify | default (i18n "album.photos" | default "Photos") }}">
+        {{ range $i, $p := . }}
+          <div class="album-slide" role="group" aria-roledescription="slide" aria-label="{{ add $i 1 }} / {{ $n }}">
+            <img src="{{ $p.src }}" alt="{{ $p.alt }}" loading="{{ if eq (add $i 1) $start }}eager{{ else }}lazy{{ end }}" draggable="false">
+          </div>
+        {{ end }}
+      </div>
+      {{ if gt $n 1 }}
+        <button type="button" class="album-nav album-prev" aria-label="{{ i18n "album.prev" | default "Previous photo" }}"></button>
+        <button type="button" class="album-nav album-next" aria-label="{{ i18n "album.next" | default "Next photo" }}"></button>
+      {{ end }}
+    </div>
+    {{ if gt $n 1 }}
+      <div class="album-dots" aria-hidden="true">{{ range . }}<span class="album-dot"></span>{{ end }}</div>
+    {{ end }}
+  </div>
+
+  <figcaption class="post-caption" style="width: {{ $widthCaption }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }}; text-align: {{ $alignCaption }};">
+    {{ with $caption }}<span class="caption">{{ . }}</span><span class="separator"> — </span>{{ end }}
+    <span class="credit">©&nbsp;{{ if $creditIsUndefined }}<em>{{ $credit }}</em>{{ else }}{{ $credit }}{{ end }}</span>
+  </figcaption>
+</figure>
+{{ end }}

@@ -167,6 +167,19 @@
 - id: "svc_setting_intl_note"
   translation: "múltiplas moedas aceitas"
 
+## ALBUM (photo carousel) ##
+- id: "album.prev"
+  translation: "Foto anterior"
+
+- id: "album.next"
+  translation: "Próxima foto"
+
+- id: "album.photo"
+  translation: "Foto"
+
+- id: "album.photos"
+  translation: "Fotos"
+
 ## FRAME SLIDERS (timelapse, variable) ##
 - id: "frameslider.play"
   translation: "Reproduzir"
