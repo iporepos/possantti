@@ -1,3 +1,4 @@
+- 2026-12-23: Guaíba timelapse interval back to 300 ms (both languages), per the user.
 - 2026-12-23: Guaíba post: the user's edits to the pt-br closing section and timelapse interval (250 ms) synced to en; one comma added to the pt-br conditional sentence.
 - 2026-12-23: Guaíba post timelapse set to autoplay=true (both languages), per the user: plays when scrolled into view.
 - 2026-12-23: Guaíba post un-drafted (both languages) and all work committed in 5 commits (charts, style guide, publish script, post, log), per the user. Not pushed.

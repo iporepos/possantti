@@ -38,7 +38,7 @@ Assim, fui fazendo fotos nos últimos três meses. Só fui olhar elas muito temp
 
 Mas claro, não poderia parar aqui, em uma comparação simples como essa. A sequência de fotos, junto com dados públicos de nível, conta uma história muito mais interessante. O nível baixou em torno de um metro ao longo dos quatro meses, com alguns picos menores no caminho, provavelmente causados por ventos. A régua localiza-se do outro lado, na cidade de Guaíba, mas a correlação entre as fotos e as medições é evidente.
 
-{{< timelapse id="guaiba" interval=250 autoplay=true from=2026-06-01 to=2026-12-22 axis="month" series="https://data.possantti.net/blog/guaiba-seasons/catsul-level-daily-max-2026.json" ytitle="Nível d'água" units="m" name="guaiba-level-catsul" caption="O Guaíba visto do mesmo ponto, de outubro a dezembro de 2026, e o nível máximo diário na régua do Catsul." credit="Iporã Possantti; dados: ANA, estação 87242000 (Terminal Catsul)" >}}
+{{< timelapse id="guaiba" interval=300 autoplay=true from=2026-06-01 to=2026-12-22 axis="month" series="https://data.possantti.net/blog/guaiba-seasons/catsul-level-daily-max-2026.json" ytitle="Nível d'água" units="m" name="guaiba-level-catsul" caption="O Guaíba visto do mesmo ponto, de outubro a dezembro de 2026, e o nível máximo diário na régua do Catsul." credit="Iporã Possantti; dados: ANA, estação 87242000 (Terminal Catsul)" >}}
 2026-10-02 | https://photos.possantti.net/guaiba/timelapse-2026-clean/guaiba-timelapse-2026-10-02-1280px.jpg
 2026-10-10 | https://photos.possantti.net/guaiba/timelapse-2026-clean/guaiba-timelapse-2026-10-10-1280px.jpg
 2026-10-16 | https://photos.possantti.net/guaiba/timelapse-2026-clean/guaiba-timelapse-2026-10-16-1280px.jpg
