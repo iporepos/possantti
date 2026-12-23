@@ -529,19 +529,21 @@ Colours come from the `--chart-*` variables in `static/css/custom.css` (data in 
 
 | Param         | Default   | Description                                                                                         |
 |---------------|-----------|-------------------------------------------------------------------------------------------------------|
-| `src`         | required  | Page-bundle file or URL. `[[date, value], ...]`. A stack takes it from its panels instead.            |
+| `src`         | required  | Page-bundle file or URL. `[[date, value], ...]`. Several records in one plot: a comma list (`src="a.json, b.json"`), one line each, with a legend above the chart (click to hide / show a line) and one hover row each that has a value that day. A stack takes it from its panels instead. |
+| `labels`      | none      | With several `src`: their names, comma list in the same order (legend, hover box, CSV columns).        |
 | `type`        | `line`    | `line` \| `bar`.                                                                                       |
 | `ytitle`      | none      | Y-axis title, shown as "ytitle (units)".                                                              |
 | `units`       | none      | Units for the Y-axis title and the hover readout; leave out or `false` for dimensionless series.      |
 | `zoom`        | `false`   | Slider under the chart plus wheel/pinch zoom, bound to every panel.                                   |
 | `presets`     | none      | Only with `zoom`: comma list of `all` or `<n>d`, `<n>m`, `<n>y`, counted back from the last date.    |
+| `open`        | whole record | With `zoom`: the window shown first — `last <n><d\|m\|y>` (the most recent) or `first <n><d\|m\|y>`, e.g. `open="last 10y"`. |
 | `scale`       | `linear`  | Starting Y axis: `linear` \| `log`. In a stack: line panels without their own `scale`; bars stay linear. Log drops zeros. |
 | `scaleswitch` | `true`    | `false` hides Lin \| Log and fixes the axis at `scale`.                                               |
 | `logmin`      | auto      | Bottom of the Y axis in log scale, e.g. `0.1`. Default: the power of ten under the smallest positive value, so zero flows don't break the axis. |
 | `download`    | `true`    | `false` hides the CSV download.                                                                       |
 | `png`         | `true`    | `false` hides the PNG (image) download.                                                               |
-| `color`       | accent    | Line colour, plain hex or rgb (ECharts can't read CSS `light-dark()`). Default: the site accent, lighter in dark mode. |
-| `fill`        | `0.12`    | Area opacity under the line.                                                                          |
+| `color`       | accent    | Line colour, plain hex or rgb (ECharts can't read CSS `light-dark()`); with several `src`, a comma list of plain hex. Default: the site accent, then `--chart-series2`…`4` for the next lines: logo colours, moss, indigo and olive (khaki, lavender and sand in dark mode). |
+| `fill`        | `0.12`    | Area opacity under the line; `0` by default with several `src` (fills would overlap).                  |
 | `height`      | `380px`   | Chart height (one record; a stack's height is the sum of its panels).                                 |
 | `name`        | `series`  | Download file name (CSV, PNG).                                                                        |
 | `follow`      | none      | `id` of a timelapse elsewhere on the page: a marker on the line jumps to the date of the frame shown; a click on the chart jumps the slider. For photos and chart in one figure, use the timelapse's `series` instead. |
@@ -553,7 +555,7 @@ Colours come from the `--chart-*` variables in `static/css/custom.css` (data in 
 
 | Param         | Default   | Description                                                                                         |
 |---------------|-----------|-------------------------------------------------------------------------------------------------------|
-| `src`         | required  | Page-bundle file or URL. `[[date, value], ...]`.                                                      |
+| `src`         | required  | Page-bundle file or URL. `[[date, value], ...]`; a comma list (+ `labels`) for several lines in the panel. |
 | `type`        | `line`    | `line` \| `bar`.                                                                                       |
 | `height`      | 200 / 70  | Panel height in px (the plot area): 200 for a line, 70 for bars.                                      |
 | `ytitle`, `units` | none  | Title "ytitle (units)"; the units also follow the value in the hover box. `units=false` for none.     |
@@ -575,6 +577,14 @@ Colours come from the `--chart-*` variables in `static/css/custom.css` (data in 
 ```
 
 {{< timeseries src="flow.json" ytitle="Streamflow" units="m³/s" zoom=true presets="all,1y,90d" caption="Daily streamflow; drag the slider or pick a window." credit="Synthetic sample data" >}}
+
+<p class="sg-subheading">Several records in one plot — <code>src="a.json, b.json" labels="..."</code>, opening on the last year</p>
+
+```text
+{{</* timeseries src="flow.json, flow-upstream.json" labels="Outlet, Upstream" ytitle="Streamflow" units="m³/s" zoom=true open="last 1y" presets="all,1y,90d" caption="..." credit="..." */>}}
+```
+
+{{< timeseries src="flow.json, flow-upstream.json" labels="Outlet, Upstream" ytitle="Streamflow" units="m³/s" zoom=true open="last 1y" presets="all,1y,90d" name="flow-two-gauges" caption="Daily streamflow at two gauges on one river: the upstream floods arrive two days earlier and smaller. Click a legend entry to hide or show its line." credit="Synthetic sample data" >}}
 
 <p class="sg-subheading">Two panels — rainfall bars over streamflow, one zoom for both</p>
 
@@ -618,22 +628,24 @@ Colours come from the `--chart-*` variables in `static/css/custom.css` (data in 
 
 Many records on one chart, compared: every series in grey, one highlighted in colour. Hover a line to light it up and see its name; click to make it the highlight (Reset brings back the default). No zoom: an ensemble always shows the full picture. `layouts/shortcodes/ensemble.html` → `layouts/partials/chart-assets.html` + `chart-figure.html` (shared with `timeseries`).
 
-Data is either a named-series object, `{ "meta": { "ytitle", "units" }, "series": { "name": [[date, value], ...] } }`, or, with `fold=year`, one plain `[date, value]` array cut into calendar years. The CSV download is a wide table, one column per series.
+Data is either a named-series object, `{ "meta": { "ytitle", "units" }, "series": { "name": [[date, value], ...] } }`, or, with `fold=year`, plain `[date, value]` arrays cut into calendar years: one record, or several (`src="a.json, b.json"` with `labels`), whose lines are then named "year label", e.g. "2024 Catsul". The central line is the point-by-point median or mean of the complete series: either beside a highlighted series (dashed, `center`), or itself the highlight (`highlight="mean"`, every series grey). The CSV download is a wide table, one column per series, plus the central line.
 
 <p class="sg-subheading">Parameters</p>
 
 | Param         | Default        | Description                                                                                         |
 |---------------|----------------|-------------------------------------------------------------------------------------------------------|
-| `src`         | required       | Named-series object, or a plain array with `fold=year`.                                               |
-| `fold`        | none           | `year`: cut one record into calendar years on a common year; 29 Feb is dropped.                       |
+| `src`         | required       | Named-series object, or a plain array with `fold=year`; with `fold=year`, a comma list folds several records. |
+| `labels`      | A, B…          | With several `src`: the records' names, comma list in the same order; lines read "2024 Catsul".        |
+| `fold`        | none           | `year`: cut each record into calendar years on a common year; 29 Feb is dropped.                      |
 | `smooth`      | `1`            | Trailing mean over this many points, applied before folding.                                          |
-| `highlight`   | last series    | Series drawn in colour (with `fold=year`, the latest year).                                           |
-| `median`      | `false`        | Dashed point-by-point median of the complete series, leaving out the default highlight.              |
+| `highlight`   | last series    | Line drawn in colour: a series name (`"2023"`, `"2024 Catsul"`), or `median` \| `mean` for the central line (no series highlighted). Default: the latest year. |
+| `center`      | none           | `median` \| `mean`: a dashed central line beside the highlighted series, leaving it out. `median=true` still works, as `center=median`. |
 | `ytitle`      | from `meta`    | Y-axis title; the call wins over `meta`.                                                              |
 | `units`       | from `meta`    | Units for the Y-axis title.                                                                           |
 | `scale`, `scaleswitch`, `download`, `png`, `logmin` | as `timeseries` |                                                                           |
 | `color`       | accent         | Highlight colour, plain hex or rgb. Default: the site accent.                                          |
 | `height`      | `440px`        | Chart height.                                                                                         |
+| `legend`      | `left`         | `left` \| `right`: corner of the legend, at the top inside the plot; `right` when an early-year peak hides under it. |
 | `name`        | `ensemble`     | CSV file name.                                                                                        |
 | `caption`, `credit`, `width`, …   | as `img`       | Same as `timeseries`.                                                                    |
 
@@ -652,6 +664,54 @@ Data is either a named-series object, `{ "meta": { "ytitle", "units" }, "series"
 ```
 
 {{< ensemble src="flow-long.json" fold=year smooth=7 median=true ytitle="7-day mean streamflow" units="m³/s" name="seasonal" caption="31 years of streamflow, one curve per year; the latest year, 2026, highlighted against the median." credit="Synthetic sample data" >}}
+
+<p class="sg-subheading"><code>src="a.json, b.json" labels="..." highlight="mean"</code> — two records folded together, the mean in colour</p>
+
+```text
+{{</* ensemble src="flow.json, flow-upstream.json" labels="Outlet, Upstream" fold=year smooth=7 highlight="mean" ytitle="7-day mean streamflow" units="m³/s" name="seasonal-two-gauges" caption="..." credit="..." */>}}
+```
+
+{{< ensemble src="flow.json, flow-upstream.json" labels="Outlet, Upstream" fold=year smooth=7 highlight="mean" ytitle="7-day mean streamflow" units="m³/s" name="seasonal-two-gauges" caption="Six years at two gauges, one curve per year and gauge (hover to read e.g. “2021 Upstream”); the mean of all complete years in colour." credit="Synthetic sample data" >}}
+
+
+## seasonal
+
+The usual year of a record, as a time series: each record is cut into calendar years on a common year, and every day (or month) gets its mean, or median, as a line, with the spread of the years as shaded bands, the middle half darker and most years lighter. No spaghetti: hover anywhere for that day's numbers. Years can be drawn on top, to compare them with the usual range. `layouts/shortcodes/seasonal.html` → `layouts/partials/chart-assets.html` + `chart-figure.html` (shared with `timeseries` and `ensemble`).
+
+Data is the same as `ensemble` with `fold=year`: plain `[date, value]` arrays, daily or monthly, one record or several (`src="a.json, b.json"` with `labels`). Several records are pooled: every year of every record is one sample. Monthly points sit in the middle of their month. Highlighted years (a comma list) are left out of the line and bands, so they are compared with the other years. The hover box rounds values to the data's size and counts the years at that day. The CSV has one row per day (`MM-DD`) or month (`MM`): years, the line, every band edge, the highlighted years. Linear axis only (the bands are stacked areas), no zoom.
+
+<p class="sg-subheading">Parameters</p>
+
+| Param         | Default        | Description                                                                                         |
+|---------------|----------------|-------------------------------------------------------------------------------------------------------|
+| `src`         | required       | `[[date, value], ...]`, daily or monthly; a comma list pools several records.                         |
+| `labels`      | A, B…          | With several `src`: the records' names, comma list in the same order; they name a year for `highlight` ("2024 Catsul"). |
+| `smooth`      | `1`            | Trailing mean over this many points, applied before folding.                                          |
+| `center`      | `mean`         | `mean` \| `median`: the line.                                                                          |
+| `bands`       | `"10-90, 25-75"` | Percentile bands, comma list of low-high pairs, widest first (lighter to darker). `none`: the line alone. |
+| `highlight`   | none           | Years on top, comma list: `"2026, 2024"`, or `"2026 Catsul, 2023 Ponta dos Coatis"` with several records. Colours `--chart-series2`…`4` in order (logo moss, indigo, olive; khaki, lavender, sand in dark mode). Up to three read well. |
+| `ytitle`, `units` | none       | Y-axis title "ytitle (units)"; the units also follow the hover values.                                |
+| `download`, `png` | `true`     | `false` hides the CSV / PNG download.                                                                 |
+| `color`       | accent         | Line and band colour, plain hex or rgb.                                                               |
+| `height`      | `400px`        | Chart height.                                                                                         |
+| `name`        | `seasonal`     | Download file name (CSV, PNG).                                                                        |
+| `caption`, `credit`, `width`, …   | as `img`       | Same as `timeseries`.                                                                    |
+
+<p class="sg-subheading"><code>smooth=7 highlight="2026, 2010"</code> — 31 years of daily streamflow, two years against the usual range</p>
+
+```text
+{{</* seasonal src="flow-long.json" smooth=7 highlight="2026, 2010" ytitle="7-day mean streamflow" units="m³/s" name="seasonal-band" caption="..." credit="..." */>}}
+```
+
+{{< seasonal src="flow-long.json" smooth=7 highlight="2026, 2010" ytitle="7-day mean streamflow" units="m³/s" name="seasonal-band" caption="31 years of streamflow as the usual year: the mean, the middle half of the years (darker) and most years (10–90%, lighter); 2026 and 2010 on top." credit="Synthetic sample data" >}}
+
+<p class="sg-subheading"><code>src="a.json, b.json" labels="..." center=median bands="25-75"</code> — two records pooled, the median and one band</p>
+
+```text
+{{</* seasonal src="flow.json, flow-upstream.json" labels="Outlet, Upstream" smooth=7 center=median bands="25-75" ytitle="7-day mean streamflow" units="m³/s" caption="..." credit="..." */>}}
+```
+
+{{< seasonal src="flow.json, flow-upstream.json" labels="Outlet, Upstream" smooth=7 center=median bands="25-75" ytitle="7-day mean streamflow" units="m³/s" name="seasonal-two-gauges" caption="Six years at two gauges, pooled: the median and the middle half of the years." credit="Synthetic sample data" >}}
 
 
 ## Equations
