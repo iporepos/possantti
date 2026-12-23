@@ -689,6 +689,7 @@ Data is the same as `ensemble` with `fold=year`: plain `[date, value]` arrays, d
 | `smooth`      | `1`            | Trailing mean over this many points, applied before folding.                                          |
 | `center`      | `mean`         | `mean` \| `median`: the line.                                                                          |
 | `bands`       | `"10-90, 25-75"` | Percentile bands, comma list of low-high pairs, widest first (lighter to darker). `none`: the line alone. |
+| `type`        | `band`         | `band` \| `bar`. `bar`: one bar per month (or day) at the mean / median, whiskers over the innermost band (the IQR, 25–75, by default); reads better for totals such as monthly rainfall. The CSV still has every band. |
 | `highlight`   | none           | Years on top, comma list: `"2026, 2024"`, or `"2026 Catsul, 2023 Ponta dos Coatis"` with several records. Colours `--chart-series2`…`4` in order (logo moss, indigo, olive; khaki, lavender, sand in dark mode). Up to three read well. |
 | `ytitle`, `units` | none       | Y-axis title "ytitle (units)"; the units also follow the hover values.                                |
 | `download`, `png` | `true`     | `false` hides the CSV / PNG download.                                                                 |
@@ -715,6 +716,14 @@ Data is the same as `ensemble` with `fold=year`: plain `[date, value]` arrays, d
 ```
 
 {{< seasonal src="flow.json, flow-upstream.json" labels="Outlet, Upstream" smooth=7 center=median bands="25-75" ytitle="7-day mean streamflow" units="m³/s" name="seasonal-two-gauges" caption="Six years at two gauges, pooled: the median and the middle half of the years." credit="Synthetic sample data" >}}
+
+<p class="sg-subheading"><code>type=bar</code> — monthly rainfall, the mean as bars and the IQR as whiskers</p>
+
+```text
+{{</* seasonal src="rain-monthly.json" type=bar color="--chart-bar" linecolor="--chart-bar-deep" ytitle="Monthly rainfall" units="mm" caption="..." credit="..." */>}}
+```
+
+{{< seasonal src="rain-monthly.json" type=bar color="--chart-bar" linecolor="--chart-bar-deep" ytitle="Monthly rainfall" units="mm" name="seasonal-rain-bars" caption="Six years of monthly rainfall as the usual year: the mean of each month as a bar, the middle half of the years (25–75%) as whiskers." credit="Synthetic sample data" >}}
 
 
 ## Equations

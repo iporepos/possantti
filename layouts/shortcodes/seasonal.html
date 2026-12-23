@@ -19,6 +19,9 @@
     center       mean | median: the line. Default: mean.
     bands        Percentile bands, comma list of low-high pairs, widest first. Default: "10-90, 25-75"
                  (most years, lighter; the middle half, darker). bands=none: the line alone.
+    type         band | bar. bar: one bar per month (or day) at the mean / median, whiskers over the
+                 innermost band (the IQR, 25-75, by default); reads better for totals such as monthly
+                 rainfall. The CSV still has every band. Default: band.
     highlight    Years drawn on top, comma list of names: "2026, 2024" (one src) or "2026 Catsul,
                  2023 Ponta dos Coatis" (several). They are left out of the line and bands, so they are
                  compared with the other years. Up to three read well. Default: none.
@@ -59,6 +62,9 @@
   // bands="10-90, 25-75" -> [[10, 90], [25, 75]] (parsed here: Hugo's append flattens nested lists)
   const BANDS = {{ $braw }}.split(",").map(b => b.trim().split("-").map(Number))
                   .filter(b => b.length === 2 && b.every(Number.isFinite));
+  const BAR = {{ lower (.Get "type" | default "band") }} === "bar";
+  // what is drawn: every band, or with type=bar only the innermost (the whiskers)
+  const DRAWN = BAR ? BANDS.slice(-1) : BANDS;
   const raws = await Promise.all(SRC.map(async u => (await fetch(u)).json()));
 
   // fold: each record cut into calendar years on a common year (2001), after a trailing mean;
@@ -92,8 +98,11 @@
   const HLN = {{ .Get "hlnames" | default "" }}.split(",").map(n => n.trim()), hn = k => HLN[k] || HLS[k];
   const bandName = ([lo, hi]) => `${tsNum(lo)}–${tsNum(hi)}%`;
   const bandOp = k => BANDS.length > 1 ? 0.13 + 0.17 * k / (BANDS.length - 1) : 0.2;   // widest lightest
-  // monthly data: each point in the middle of its month (labels mark the month starts)
-  const px = x => monthly ? x + 14 * 864e5 : x;
+  // monthly data: each point (bar) in the exact middle of its month, halfway to the next month's
+  // start, so it sits centred under its month label (labels mark the month starts)
+  const px = x => { if (!monthly) return x; const d = new Date(x); return (x + Date.UTC(2001, d.getUTCMonth() + 1, 1)) / 2; };
+  // monthly bars: a category axis, one slot per month, so bars, ticks and labels share the centre
+  const CAT = BAR && monthly, X = i => CAT ? i : px(xs[i]);
   // hover numbers rounded to the data's size: 0 decimals from a span of 50, 1 from 5, else 2
   const span = Math.max(...stats.map(s => s.c ?? -Infinity)), dec = span >= 50 ? 0 : span >= 5 ? 1 : 2;
   const nf = new Intl.NumberFormat(document.documentElement.lang || undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -107,9 +116,22 @@
     const narrow = tsNarrow(el), p = tsPal(), { left, right, panel, axis, ylabel, yname, text, tip } = tsLook(p, narrow);
     const hi = tsColor(color) || p.line, hc = k => tsColor(HLC[k]) || p.series[k + 1] || p.hot;
     ctl?.row.classList.toggle("narrow", narrow);
-    const series = [];
+    const series = [], lc = tsColor(lcolor) || hi;
+    // type=bar: bars at the line's value, whiskers (line + caps) from the low to the high percentile
+    const bw = Math.max(2, Math.min(32, 0.6 * (el.clientWidth - left - right) / xs.length));
+    if (BAR) {
+      series.push({ type: "bar", name: CEN, data: xs.map((x, i) => [X(i), stats[i].c]), color: hi, barWidth: bw, z: 3 });
+      if (DRAWN.length) series.push({ type: "custom", name: bandName(DRAWN[0]), silent: true, z: 4, encode: { x: 0, y: [1, 2] },
+        data: xs.map((x, i) => [X(i), ...stats[i].b[BANDS.length - 1]]),
+        renderItem: (_, api) => {
+          if (isNaN(api.value(1))) return;
+          const [x, y0] = api.coord([api.value(0), api.value(1)]), y1 = api.coord([api.value(0), api.value(2)])[1], w = Math.max(3, bw * 0.4);
+          const seg = (x1, ya, x2, yb) => ({ type: "line", shape: { x1, y1: ya, x2, y2: yb }, style: { stroke: lc, lineWidth: 1.5 } });
+          return { type: "group", children: [seg(x, y0, x, y1), seg(x - w / 2, y0, x + w / 2, y0), seg(x - w / 2, y1, x + w / 2, y1)] };
+        } });
+    }
     // bands: a transparent base at the low percentile, the band stacked on it (high - low), widest first
-    BANDS.forEach((bd, k) => {
+    if (!BAR) BANDS.forEach((bd, k) => {
       const op = bandOp(k), st = "b" + k;
       series.push({ type: "line", stack: st, silent: true, symbol: "none", lineStyle: { opacity: 0 }, z: 1,
                     data: xs.map((x, i) => [px(x), stats[i].b[k][0]]) },
@@ -117,20 +139,29 @@
                     lineStyle: { opacity: 0 }, areaStyle: { color: hi, opacity: op },
                     data: xs.map((x, i) => { const [a, b] = stats[i].b[k]; return [px(x), a == null ? null : r3(b - a)]; }) });
     });
-    const lc = tsColor(lcolor) || hi;
-    series.push({ type: "line", name: CEN, data: xs.map((x, i) => [px(x), stats[i].c]), color: lc, z: 5,
+    if (!BAR) series.push({ type: "line", name: CEN, data: xs.map((x, i) => [X(i), stats[i].c]), color: lc, z: 5,
                   symbol: monthly ? "circle" : "none", symbolSize: 5, lineStyle: { color: lc, width: 2.4 } });
-    HLS.forEach((h, k) => series.push({ type: "line", name: hn(k), data: xs.map((x, i) => [px(x), hlv[k][i]]), color: hc(k), z: 6 + k,
+    HLS.forEach((h, k) => series.push({ type: "line", name: hn(k), data: xs.map((x, i) => [X(i), hlv[k][i]]), color: hc(k), z: 6 + k,
                           symbol: monthly ? "circle" : "none", symbolSize: 4, lineStyle: { color: hc(k), width: 1.8 } }));
-    const legendData = [CEN, ...HLS.map((h, k) => hn(k)),
-      ...BANDS.map((bd, k) => ({ name: bandName(bd), icon: "rect", itemStyle: { color: hi, opacity: bandOp(k) } })).reverse()];
+    // type=bar: a bar swatch and a whisker (I-beam) for the band
+    const legendData = BAR
+      ? [{ name: CEN, icon: "rect", itemStyle: { color: hi } }, ...HLS.map((h, k) => hn(k)),
+         ...DRAWN.map(bd => ({ name: bandName(bd), icon: "path://M0,0H10V1.5H5.75V18.5H10V20H0V18.5H4.25V1.5H0Z", itemStyle: { color: lc } }))]
+      : [CEN, ...HLS.map((h, k) => hn(k)),
+         ...BANDS.map((bd, k) => ({ name: bandName(bd), icon: "rect", itemStyle: { color: hi, opacity: bandOp(k) } })).reverse()];
     return {
       useUTC: true, textStyle: text,
       legend: { data: legendData, selectedMode: false, top: 26, left: left + 12, itemWidth: 22, itemHeight: 10,
                 backgroundColor: p.panel, textStyle: { color: p.text } },
       grid: { left, right, top: 20, bottom: 22, ...panel },
-      xAxis: { type: "time", ...axis, min: Date.UTC(2001, 0, 1), max: Date.UTC(2001, 11, 31),
-               ...tsTime(p, narrow, { chart: () => c, width: () => el.clientWidth - left - right, utc: true, months: true }) },
+      // z 10: the inward ticks drawn over the bars and bands, not hidden under them
+      xAxis: CAT
+        ? { type: "category", z: 10, ...axis, data: xs.map(x => echarts.time.format(x, "{MMM}", true, tsLocale)),
+            axisTick: { ...axis.axisTick, alignWithLabel: true },
+            axisLabel: { ...axis.axisLabel, interval: 0,
+                         formatter: m => (el.clientWidth - left - right) / 12 >= 30 ? m : m.charAt(0).toUpperCase() } }
+        : { type: "time", z: 10, ...axis, min: Date.UTC(2001, 0, 1), max: Date.UTC(2001, 11, 31),
+            ...tsTime(p, narrow, { chart: () => c, width: () => el.clientWidth - left - right, utc: true, months: true }) },
       yAxis: { type: "value", name: "{{ $ytitle }}", ...yname, ...axis, axisLabel: ylabel },
       // hover: the day (or month) and its numbers — line, bands, the highlighted years, how many years
       tooltip: { trigger: "axis", ...tip, formatter: ps => {
@@ -139,7 +170,7 @@
         const rng = ([a, b]) => a == null ? "–" : `${fmt(a)}–${val(b)}`;
         return [echarts.time.format(xs[i], monthly ? "{MMMM}" : "{d} {MMMM}", true, tsLocale),
                 row(CEN, val(s.c)),
-                ...BANDS.map((bd, k) => row(bandName(bd), rng(s.b[k]))).reverse(),
+                ...DRAWN.map((bd, k) => row(bandName(bd), rng(s.b[BANDS.length - DRAWN.length + k]))).reverse(),
                 ...HLS.map((h, k) => row(hn(k), val(hlv[k][i]))),
                 row(tsT.years, s.n)].join("<br>");
       } },
