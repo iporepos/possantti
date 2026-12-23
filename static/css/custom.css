@@ -691,8 +691,8 @@ html.dark .carousel-item {
   --chart-axis: #6b7886;       /* axis lines, ticks, tick labels, control row */
   --chart-text: #434648;       /* axis titles, tooltips, median line */
   --chart-line: var(--accent); /* single record, ensemble highlight */
-  --chart-bar: #9583c6;        /* bar panels (rainfall): lilac */
-  --chart-bar-deep: #5e43a8;   /* a stronger lilac, for a line over lilac bands */
+  --chart-bar: #8a83c6;        /* bar panels (rainfall): blue-leaning lilac */
+  --chart-bar-deep: #4d43a8;   /* a stronger lilac, for a line over lilac bands */
   --chart-muted: #7b8794;      /* ensemble background series */
   --chart-hot: #c2571a;        /* ensemble series under the cursor */
   /* 2nd-4th line of a multi-record timeseries (1st: --chart-line, the accent): logo colours
@@ -711,8 +711,8 @@ html.dark {
   --chart-grid: #262935;
   --chart-axis: #767f87;
   --chart-text: #babdc4;
-  --chart-bar: #9d90d6;
-  --chart-bar-deep: #cfc4ff;
+  --chart-bar: #9190d6;
+  --chart-bar-deep: #c5c4ff;
   --chart-muted: #8a929b;
   --chart-hot: #ff9a5c;
   --chart-series2: #cbc9ac;    /* logo khaki, lavender, sand */
@@ -728,8 +728,8 @@ html.dark {
     --chart-grid: #262935;
     --chart-axis: #767f87;
     --chart-text: #babdc4;
-    --chart-bar: #9d90d6;
-    --chart-bar-deep: #cfc4ff;
+    --chart-bar: #9190d6;
+    --chart-bar-deep: #c5c4ff;
     --chart-muted: #8a929b;
     --chart-hot: #ff9a5c;
     --chart-series2: #cbc9ac;    /* logo khaki, lavender, sand */
