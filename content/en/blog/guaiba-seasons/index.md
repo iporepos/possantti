@@ -16,10 +16,9 @@ These days, all anyone talks about is El Niño. Here in Menino Deus, in Porto Al
 As it happens, they fitted those gates in July, just as we were hearing forecasts of a new flood, which came. But it came rather mild, to everyone's relief. The difference is that **the water rose and did not go down any time soon**. Two months later, just as the water level seemed to be dropping, another flood ran over the first. The water only really went down in November, four months later.
 
 {{< album ratio="4:3" width=100 caption="Snapshots of the second peak of the 2026 Guaíba flood in Porto Alegre, a slow flood that lasted about four months. It went largely unnoticed, apart from the orange colour that took over the Guaíba, and except by those who walk along the waterfront. In the end, it left a new strip of sand over the old lawn." credit="Iporã Possantti" >}}
-https://photos.possantti.net/guaiba/timelapse-2026/guaiba-timelapse-2026-10-02-1600px.jpg | The Guaíba seen over a rusty iron railing with chalk graffiti, between two thickets, on 2 October 2026.
-https://photos.possantti.net/guaiba/flood-2026/guaiba-flood-2026-09-23-1280px.jpg | Brown, sediment-laden water with small ripples filling the frame, 23 September 2026.
 https://photos.possantti.net/guaiba/flood-2026/guaiba-flood-2026-09-26a-1280px.jpg | A lakeside café terrace with umbrellas above a railing; beyond it, a long pier over the high, brown Guaíba, 26 September 2026.
 https://photos.possantti.net/guaiba/flood-2026/guaiba-flood-2026-10-02-1280px.jpg | Brown water spread over the grass of the shore, around half-submerged trees and driftwood, 2 October 2026.
+https://photos.possantti.net/guaiba/flood-2026/guaiba-flood-2026-09-23-1280px.jpg | Brown, sediment-laden water with small ripples filling the frame, 23 September 2026.
 https://photos.possantti.net/guaiba/flood-2026/guaiba-flood-2026-10-20-1280px.jpg | A white egret on a strip of sand between water plants, with choppy water and a clump of reeds behind, 20 October 2026.
 https://photos.possantti.net/guaiba/flood-2026/guaiba-flood-2026-10-26-1280px.jpg | Evening light on a sandy beach and lawn by the lake, a row of trees at the water's edge, 26 October 2026.
 {{< /album >}}
