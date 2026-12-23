@@ -1,3 +1,5 @@
+- 2026-12-23: Guaíba post: the user's edits to the pt-br closing section and timelapse interval (250 ms) synced to en; one comma added to the pt-br conditional sentence.
+- 2026-12-23: Guaíba post timelapse set to autoplay=true (both languages), per the user: plays when scrolled into view.
 - 2026-12-23: Guaíba post un-drafted (both languages) and all work committed in 5 commits (charts, style guide, publish script, post, log), per the user. Not pushed.
 - 2026-12-23: Guaíba album photos (5) and cover uploaded to photos/guaiba/flood-2026/, per the user (cover sidecar moved from water/ to there). Album links swapped in both post versions by publish_images.py; cover src in data/images.yaml swapped by hand.
 - 2026-12-23: Guaíba post: wet season now June to October in both versions (matches the Ponta dos Coatis monthly means); en title "The seasons of Guaíba", per the user.

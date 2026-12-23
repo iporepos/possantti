@@ -38,7 +38,7 @@ So I kept taking photos over the last three months. I only looked at them much l
 
 Of course, I couldn't stop there, at a simple comparison like this. The sequence of photos, together with public water-level data, tells a far more interesting story. The level fell by around a metre over the four months, with a few smaller peaks along the way, probably caused by wind. The gauge is on the other side, in the town of Guaíba, but the correlation between the photos and the measurements is evident.
 
-{{< timelapse id="guaiba" interval=300 from=2026-06-01 to=2026-12-22 axis="month" series="https://data.possantti.net/blog/guaiba-seasons/catsul-level-daily-max-2026.json" ytitle="Water level" units="m" name="guaiba-level-catsul" caption="The Guaíba from the same spot, October to December 2026, and the daily maximum water level at the Catsul gauge." credit="Iporã Possantti; data: ANA, station 87242000 (Terminal Catsul)" >}}
+{{< timelapse id="guaiba" interval=250 autoplay=true from=2026-06-01 to=2026-12-22 axis="month" series="https://data.possantti.net/blog/guaiba-seasons/catsul-level-daily-max-2026.json" ytitle="Water level" units="m" name="guaiba-level-catsul" caption="The Guaíba from the same spot, October to December 2026, and the daily maximum water level at the Catsul gauge." credit="Iporã Possantti; data: ANA, station 87242000 (Terminal Catsul)" >}}
 2026-10-02 | https://photos.possantti.net/guaiba/timelapse-2026-clean/guaiba-timelapse-2026-10-02-1280px.jpg
 2026-10-10 | https://photos.possantti.net/guaiba/timelapse-2026-clean/guaiba-timelapse-2026-10-10-1280px.jpg
 2026-10-16 | https://photos.possantti.net/guaiba/timelapse-2026-clean/guaiba-timelapse-2026-10-16-1280px.jpg
@@ -96,6 +96,6 @@ Another, supporting, hypothesis is that summer rains are much more intense, and 
 
 ## The warning
 
-One way or another, the seasonal pattern is an alarming piece of information. After all, if there is a dangerous time for extraordinary rain in the headwaters, it is **the second half of the year**, when the level is probably higher.
+One way or another, the seasonal pattern is an alarming piece of information. After all, if there is a dangerous time for extraordinary rain in the headwaters, it is **the second half of the year**, when the lake is probably already higher.
 
-We are left with the feeling that the great rain of May 2024 came, then, at a good time. Four months later, it would have been much worse.
+We are left with the feeling that, had the great rain of May 2024 fallen four months later, it would have been worse.
