@@ -274,6 +274,89 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
     if (i >= 0 && i < n && i !== current) { stop(); show(i); }
   });
 
+  // GIF download: every frame as the reader sees it (the photo with its date tag, the chart under
+  // it when there is one, marker on that frame's date, and the credit line) at the play interval,
+  // looping. Built in the browser with gifenc (static/js/vendor, loaded on first use), so it comes
+  // in the page's language and theme. The chart hands over its canvas through fig.fsChart
+  // (timeseries-chart.html). Photos on another host must allow it (a CORS rule there, e.g. R2),
+  // or the browser won't let the page read them, and the reader gets a short note instead.
+  let gifBusy = false;
+  fig.fsGif = async (btn) => {
+    if (gifBusy) return;
+    gifBusy = true;
+    const was = current, playing = !!timer, title = btn && btn.title;
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.title = fig.dataset.fsGifBusy; }
+    stop(false);
+    try {
+      const { GIFEncoder, quantize, applyPalette } = await import(fig.dataset.fsGif);
+      // fresh copies, asked for with CORS (the page's own copies were fetched without it)
+      const ims = await Promise.all(frames.map((f) => {
+        const im = new Image(), u = f.currentSrc || f.src;
+        const got = new Promise((ok, no) => { im.onload = () => ok(im); im.onerror = no; });   // a CORS refusal is an error
+        if (new URL(u, location.href).origin !== location.origin) {
+          im.crossOrigin = 'anonymous';
+          im.src = u + (u.includes('?') ? '&' : '?') + 'export';
+        } else im.src = u;
+        return got;
+      }));
+      const css = getComputedStyle(document.documentElement);
+      const font = css.getPropertyValue('--chart-font').trim() || 'sans-serif';
+      const ink = css.getPropertyValue('--chart-axis').trim() || '#6b7886';
+      const bg = getComputedStyle(document.body).backgroundColor;
+      // size from the shortcode's gif= (width at most, the photo's own if smaller; colours). On 11 photos
+      // with a chart (Guaíba): low 1.7 MB, mid 2.6 MB, hi 5.3 MB. k scales the page's px to the width.
+      const [maxW, colours] = { low: [640, 128], mid: [800, 128], hi: [1080, 256] }[fig.dataset.fsGifRes] || [640, 128];
+      const W = Math.min(maxW, ims[0].naturalWidth), k = W / fig.querySelector('.fs-stage').clientWidth;
+      const ph = Math.round(W * ims[0].naturalHeight / ims[0].naturalWidth);
+      const credit = fig.querySelector('figcaption .credit')?.textContent.replace(/\s+/g, ' ').trim();
+      const foot = credit ? Math.round(28 * k) : 0;
+      const gif = GIFEncoder(), delay = parseInt(fig.dataset.fsInterval, 10) || 1000;
+      let cv, g;
+      for (let j = 0; j < n; j++) {
+        show(j);
+        const chart = fig.fsChart ? fig.fsChart(k) : null;
+        if (!cv) {
+          cv = Object.assign(document.createElement('canvas'), { width: W, height: ph + (chart ? chart.height : 0) + foot });
+          g = cv.getContext('2d', { willReadFrequently: true });
+        }
+        g.fillStyle = bg; g.fillRect(0, 0, cv.width, cv.height);
+        g.drawImage(ims[j], 0, 0, W, ph);
+        // the date tag, as on the page (.fs-tag: white caps on 55% black)
+        if (tag) {
+          const t = tag.textContent.trim().toUpperCase();
+          g.font = `${12 * k}px ${font}`; g.letterSpacing = `${0.36 * k}px`; g.textBaseline = 'middle';
+          g.fillStyle = 'rgba(0, 0, 0, 0.55)'; g.fillRect(10 * k, 10 * k, g.measureText(t).width + 20 * k, 20 * k);
+          g.fillStyle = '#fff'; g.fillText(t, 20 * k, 20 * k);
+        }
+        if (chart) g.drawImage(chart, 0, ph);
+        if (credit) {
+          g.font = `${12 * k}px ${font}`; g.letterSpacing = '0px'; g.textBaseline = 'middle'; g.fillStyle = ink;
+          g.fillText(credit, 10 * k, cv.height - foot / 2);
+        }
+        const { data } = g.getImageData(0, 0, cv.width, cv.height);   // throws if a photo wasn't readable
+        const palette = quantize(data, colours);
+        gif.writeFrame(applyPalette(data, palette), cv.width, cv.height, { palette, delay });
+        await new Promise((r) => setTimeout(r));                          // keep the page responsive
+      }
+      gif.finish();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([gif.bytes()], { type: 'image/gif' }));
+      a.download = fig.dataset.fsGifName + '.gif';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    } catch (err) {
+      console.warn('frameslider GIF: the photos can\'t be read (no CORS rule on their host?).', err);
+      alert(fig.dataset.fsGifError);
+    } finally {
+      show(was);
+      if (playing) start(false);
+      if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.title = title; }
+      gifBusy = false;
+    }
+  };
+  const gifBtn = fig.querySelector('.fs-gif');
+  if (gifBtn) gifBtn.addEventListener('click', () => fig.fsGif(gifBtn));
+
   show(current);
   fitLabels();
   // Re-measure once the web font is in; fallback-font widths differ.
