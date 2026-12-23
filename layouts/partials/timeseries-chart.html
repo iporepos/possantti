@@ -3,7 +3,9 @@
   `stack` (panels on one time axis). Called with
     (dict "ctx" <the shortcode> "panels" <slice of panel dicts> "stack" <bool>)
   Panel dict: src, type (line|bar), h (px, 0 = default / fill), ytitle, units, scale ("" | lin | log),
-  logmin, color, fill — built by layouts/shortcodes/timeseries.html or layouts/shortcodes/panel.html.
+  logmin, color, fill — built by layouts/shortcodes/timeseries.html or layouts/shortcodes/panel.html;
+  + lines: the panel's records, [(dict src label color)] (timeseries-lines.html; absent = src alone).
+  A panel with several lines gets a legend (top right) and one hover row per line.
   Chart params (zoom, presets, scale, scaleswitch, download, png, name, caption…) come from ctx.
   Bare mode, for a chart inside a timelapse figure (layouts/partials/frameslider.html):
     + "bare" true "id" <chart id> "follow" <figure id> "height" <css height>
@@ -26,15 +28,24 @@
 (async () => {
   const P = {{ $panels }}, stack = {{ $stack }}, bare = {{ $bare }};
   const get = async u => (await fetch(u)).json();
-  const D = await Promise.all(P.map(q => get(q.src)));
+  // every panel holds one or more records (lines): S lists them all, each with its panel (i) and
+  // its place in the panel (k); D[j] is the data of S[j], PD[i] the data arrays of panel i
+  P.forEach(q => { q.lines ||= [{ src: q.src, label: "", color: q.color }]; });
+  const S = P.flatMap((q, i) => q.lines.map((l, k) => ({ ...l, i, k, q })));
+  const D = await Promise.all(S.map(s => get(s.src)));
+  const PD = P.map((_, i) => D.filter((_, j) => S[j].i === i));
+  const multi = P.some(q => q.lines.length > 1);                // a legend, above the plot
+  const name = s => (s.q.lines.length > 1 && s.label) || s.q.ytitle || s.label || `value ${S.indexOf(s) + 1}`;
+  const colOf = (s, p) => s.color || (s.q.type === "bar" ? p.bar : p.series[s.k % p.series.length] || p.line);
   const el = document.getElementById("{{ $id }}");
   const title = q => [q.ytitle, q.units && `(${q.units})`].filter(Boolean).join(" ");
   const t = row => +new Date(row[0]);
+  const res = tsRes(...D);                                       // month | day | time, from the data
   // one time window for every panel, so the zoom (kept in percent) lines them all up
   let first = Math.min(...D.map(d => t(d[0]))), last = Math.max(...D.map(d => t(d.at(-1))));
   // which panels the Lin | Log switch moves: lines without a scale of their own
   const follows = P.map(q => q.type !== "bar" && !q.scale);
-  const logmins = P.map((q, i) => tsLogMin(q.logmin, D[i]));
+  const logmins = P.map((q, i) => tsLogMin(q.logmin, ...PD[i]));
   let log = {{ $log }}, ctl = null, c = null;
 
   {{ with $follow }}
@@ -45,14 +56,15 @@
   const fsFig = null;
   {{ end }}
   const L = Math.max(0, P.findIndex(q => q.type !== "bar"));   // the panel that carries the marker
+  const LI = S.findIndex(s => s.i === L);                        // ...on its first record
   let shots = [], cur = 0;
   const follow = () => {          // after tsReady: it parses dates the way ECharts does
-    const day = new Map(D[L].map(row => [String(row[0]).slice(0, 10), row]));
+    const day = new Map(D[LI].map(row => [String(row[0]).slice(0, 10), row]));
     const pt = s => echarts.number.parseDate(s);                // same date parsing as the series
     shots = [...fsFig.querySelectorAll(".fs-frame")].map(f => f.dataset.fsLabel).map(lab => {
       // the record's value on the photo's day; otherwise the nearest date (labels like 2024-04)
       const row = day.get(lab.slice(0, 10)) ||
-        D[L].reduce((a, b) => Math.abs(pt(b[0]) - pt(lab)) < Math.abs(pt(a[0]) - pt(lab)) ? b : a);
+        D[LI].reduce((a, b) => Math.abs(pt(b[0]) - pt(lab)) < Math.abs(pt(a[0]) - pt(lab)) ? b : a);
       return [row[0], row[1]];
     });
     cur = +fsFig.dataset.fsIndex || 0;
@@ -62,7 +74,7 @@
 
   // vertical layout: fixed px panels, 30px gaps (the date labels sit in them), shrunk to fit 85% of the screen
   // bottom: just room for the date labels (+ slider); none in a timelapse, whose calendar axis sits just below
-  const TOP = 20, GAP = 30, BOTTOM = bare ? 6 : {{ if $zoom }}64{{ else }}22{{ end }}, MIN = 60;
+  const TOP = multi && !bare ? 36 : 20, GAP = 30, BOTTOM = bare ? 6 : {{ if $zoom }}64{{ else }}22{{ end }}, MIN = 60;
   const layout = () => {
     const over = TOP + GAP * (P.length - 1) + BOTTOM;
     let hs = P.map(q => q.h || (q.type === "bar" ? 70 : 200));
@@ -78,7 +90,7 @@
 
   // the marker: filled dot with its value, dashed line down the panel (no animation: it jumps, as the photos do)
   const markSeries = p => {
-    const col = P[L].color || p.line, s = shots[cur];
+    const col = colOf(S[LI], p), s = shots[cur];
     return { id: "fs-mark", type: "scatter", xAxisIndex: L, yAxisIndex: L, data: s ? [s] : [], z: 20,
              symbolSize: 10, itemStyle: { color: col, borderColor: p.panel, borderWidth: 2 }, animation: false, silent: true,
              label: { show: true, position: "top", distance: 8, color: p.text, fontFamily: p.font, fontWeight: "bold",
@@ -107,13 +119,14 @@
       textStyle: text,
       // one date header for all panels; values carry their units
       // (the frame dots and marker of a followed timelapse stay out of it)
-      tooltip: { trigger: "axis", ...tip, formatter: ps => (ps = ps.filter(q => q.seriesIndex < P.length)).length ? [ps[0].axisValueLabel, ...ps.map(q =>
-        `${q.marker}${P[q.seriesIndex].ytitle}<b style="float:right;margin-left:20px">${tsVal(q.value[1], P[q.seriesIndex].units)}</b>`)].join("<br>") : "" },
+      tooltip: { trigger: "axis", ...tip, formatter: ps => (ps = ps.filter(q => q.seriesIndex < S.length &&            // records of a multi-record panel: only those with a value that day
+        !(S[q.seriesIndex].q.lines.length > 1 && q.value?.[1] == null))).length ? [tsStamp(ps[0].axisValue, res), ...ps.map(q =>
+        `${q.marker}${name(S[q.seriesIndex])}<b style="float:right;margin-left:20px">${tsVal(q.value[1], S[q.seriesIndex].q.units)}</b>`)].join("<br>") : "" },
       axisPointer: { link: [{ xAxisIndex: "all" }] },
       grid: [], xAxis: [], yAxis: [], series: [], graphic: []
     };
     P.forEach((q, i) => {
-      const lg = q.scale ? q.scale === "log" : follows[i] && log, bar = q.type === "bar", col = q.color || (bar ? p.bar : p.line);
+      const lg = q.scale ? q.scale === "log" : follows[i] && log;
       opt.grid.push({ left, right, top: tops[i], height: hs[i], ...panel });
       // every panel gets its own date labels underneath, on the same window
       opt.xAxis.push({ type: "time", gridIndex: i, min: first, max: last, ...axis, position: "bottom",
@@ -124,19 +137,29 @@
                        ...(lg && { min: logmins[i] }),
                        // one record: the usual rotated title; a stack (or a title too long for a timelapse chart): inside the panel (below)
                        ...(rotated(i) && { name: title(q), ...yname }) });
-      opt.series.push(bar
-        ? { type: "bar", xAxisIndex: i, yAxisIndex: i, data: D[i], color: col, large: true, barMaxWidth: 6 }
-        : { type: "line", xAxisIndex: i, yAxisIndex: i, data: D[i], showSymbol: false, sampling: "lttb", color: col,
-            areaStyle: { opacity: q.fill } });
       // stacked panels (and a timelapse chart whose title is too long): the title reads across, inside the top-left corner, at any height
       if (!rotated(i) && title(q)) opt.graphic.push({ type: "text", left: left + 8, top: tops[i] + 6, z: 100, silent: true,
         style: { text: title(q), fill: p.text, font: `${narrow ? 11 : 12}px ${p.font}`, backgroundColor: p.panel, padding: [2, 4] } });
     });
 
+    // one series per record, on its panel's axes (series index = index in S)
+    S.forEach((s, j) => opt.series.push(s.q.type === "bar"
+      ? { type: "bar", name: name(s), xAxisIndex: s.i, yAxisIndex: s.i, data: D[j], color: colOf(s, p), large: true, barMaxWidth: 6 }
+      : { type: "line", name: name(s), xAxisIndex: s.i, yAxisIndex: s.i, data: D[j], showSymbol: false, sampling: "lttb",
+          color: colOf(s, p), lineStyle: { width: s.q.lines.length > 1 ? 1.2 : 1.5 }, areaStyle: { opacity: s.q.fill } }));
+    // several records in a panel: a legend above the plot, right-aligned; a click hides / shows a line
+    // (the choice survives redraws: theme flips, the scale switch, crossing the phone breakpoint)
+    if (multi && !bare) opt.legend = {
+      top: 6, right, itemWidth: 16, itemHeight: 3, itemGap: 14, icon: "rect",
+      textStyle: { color: p.text, fontFamily: p.font, fontSize: narrow ? 11 : 12 }, inactiveColor: p.grid,
+      data: S.filter(s => s.q.lines.length > 1).map(name),
+      selected: c?.getOption()?.legend?.[0]?.selected
+    };
+
     // + the followed timelapse: every frame's date as a small hollow dot, then the marker
     if (fsFig) opt.series.push(
       { type: "scatter", xAxisIndex: L, yAxisIndex: L, data: shots, z: 15, symbolSize: 6, silent: true, animation: false,
-        itemStyle: { color: p.panel, borderColor: P[L].color || p.line, borderWidth: 1.5 } },
+        itemStyle: { color: p.panel, borderColor: colOf(S[LI], p), borderWidth: 1.5 } },
       markSeries(p));
 
     {{ if $zoom }}
@@ -160,6 +183,16 @@
   fit();
   c = echarts.init(el, null, { locale: tsLocale });
   c.setOption(build());
+  {{ with and $zoom ($c.Get "open") }}
+  // open on part of the record: "first 10y" / "last 1y" (<n> d | m | y); redraws keep the window
+  const om = "{{ . }}".trim().match(/^(first|last)\s+(\d+)\s*([dmy])$/i);
+  if (om) {
+    const span = om[2] * { d: 864e5, m: 30.44 * 864e5, y: 365.25 * 864e5 }[om[3].toLowerCase()];
+    c.dispatchAction(om[1].toLowerCase() === "first"
+      ? { type: "dataZoom", startValue: first, endValue: Math.min(last, first + span) }
+      : { type: "dataZoom", startValue: Math.max(first, last - span), endValue: last });
+  }
+  {{ end }}
   tsFit(c, el, () => tsReplace(c, build()));
   tsOnTheme(() => tsReplace(c, build()));
   // a stack's height follows the screen: re-fit when the window changes width (window resize,
@@ -248,14 +281,16 @@
   };
 
   // download: the visible window only (the slider keeps it as start/end percent); one column per
-  // panel, named after its title ("value" for a single record)
+  // record, named after its label (several in a panel) or its panel's title ("value" for a single record)
   ctl.download = () => {
     const z = c.getOption().dataZoom?.[0];
     const lo = z ? first + (last - first) * z.start / 100 : first, hi = z ? first + (last - first) * z.end / 100 : last;
     const cols = D.map(d => new Map(d.map(x => [t(x), x[1]])));
     const dates = [...new Set(D.flatMap(d => d.map(t)))].filter(x => x >= lo && x <= hi).sort((a, b) => a - b);
-    const head = stack ? P.map((q, i) => (q.ytitle || `value${i + 1}`).replace(/[,"\n]/g, " ")) : ["value"];
-    tsCSV("{{ $c.Get "name" | default "series" }}", ["date", ...head], dates.map(x => [tsDate(x), ...cols.map(m => m.get(x))]));
+    // dates as the data gives them: YYYY-MM, YYYY-MM-DD or YYYY-MM-DD HH:mm
+    const stamp = x => res === "time" ? echarts.time.format(x, "{yyyy}-{MM}-{dd} {HH}:{mm}", false) : tsDate(x).slice(0, res === "month" ? 7 : 10);
+    const head = S.map(s => (stack || s.q.lines.length > 1 ? name(s) : "value").replace(/[,"\n]/g, " "));
+    tsCSV("{{ $c.Get "name" | default "series" }}", ["date", ...head], dates.map(x => [stamp(x), ...cols.map(m => m.get(x))]));
   };
 })();
 </script>

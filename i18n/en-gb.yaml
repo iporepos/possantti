@@ -207,6 +207,12 @@
 - id: "chart.median"
   translation: "Median"
 
+- id: "chart.years"
+  translation: "Years"
+
+- id: "chart.mean"
+  translation: "Mean"
+
 - id: "chart.download"
   translation: "Download CSV"
 

@@ -6,7 +6,8 @@
     {{< panel src="rain.json" type=bar height=70 ytitle="Rainfall" units="mm" >}}
 
   Params:
-    src          Page-bundle file or URL, [[date, value], ...]. Required.
+    src          Page-bundle file or URL, [[date, value], ...]. Required. Several records in this
+                 panel: a comma list, with `labels` (as `timeseries`).
     type         line | bar. Default: line.
     height       Panel height in px (the plot area, without labels). Default: 200 (line), 70 (bar).
                  The chart's height is the sum; on short screens all panels shrink in proportion
@@ -16,21 +17,23 @@
     scale        linear | log: fixes this panel's axis. Absent: line panels follow the chart's
                  Lin | Log switch, bar panels stay linear.
     logmin       Bottom of the axis in log scale. Default: auto (as `timeseries`).
-    color        Plain hex or rgb. Default: the accent (line) or --chart-bar (bars).
-    fill         Area opacity under a line. Default: 0.12.
+    color        Plain hex or rgb (several src: comma list of hex). Default: the accent (line),
+                 then --chart-series2…4 (logo colours), or --chart-bar (bars).
+    fill         Area opacity under a line. Default: 0.12; 0 with several src.
 */}}
 {{ with .Parent }}{{ else }}{{ errorf "panel: use it inside {{< stack >}} … {{< /stack >}} (%s)" .Position }}{{ end }}
-{{ $src := .Get "src" }}{{ with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end }}
+{{ $lines := partial "timeseries-lines.html" (dict "page" .Page "src" (.Get "src") "labels" (.Get "labels") "color" (.Get "color")) }}
 {{ $units := printf "%v" (.Get "units" | default "") }}{{ if eq $units "false" }}{{ $units = "" }}{{ end }}
 {{ $scale := printf "%v" (.Get "scale" | default "") }}
 {{ .Parent.Store.Add "panels" (slice (dict
-    "src" $src
+    "src" (index $lines 0).src
+    "lines" $lines
     "type" (.Get "type" | default "line")
     "h" (int (replace (printf "%v" (.Get "height" | default 0)) "px" ""))
     "ytitle" (.Get "ytitle" | default "")
     "units" $units
     "scale" (cond (eq $scale "log") "log" (cond (eq $scale "") "" "lin"))
     "logmin" (.Get "logmin" | default 0 | float)
-    "color" (.Get "color" | default "")
-    "fill" (.Get "fill" | default 0.12 | float)
+    "color" (index $lines 0).color
+    "fill" (.Get "fill" | default (cond (gt (len $lines) 1) 0 0.12) | float)
 )) }}

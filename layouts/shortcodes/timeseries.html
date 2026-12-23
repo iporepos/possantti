@@ -10,18 +10,24 @@
     {{< timeseries src="flow.json" ytitle="Streamflow" units="m³/s" zoom=true presets="all,1y,90d" caption="..." >}}
 
   Params — the record:
-    src          Page-bundle file or URL, [[date, value], ...].
+    src          Page-bundle file or URL, [[date, value], ...]. Several records in one plot: a comma
+                 list (src="a.json, b.json"), each its own line, with a legend above the chart
+                 (click an entry to hide or show that line) and one row each in the hover box (only those with a value that day).
+    labels       With several src: their names, comma list in the same order (legend, hover, CSV).
     type         line | bar. Default: line.
     ytitle, units  Y-axis title, shown as "ytitle (units)"; the units also follow the value in the
                  hover box. Leave units out (or units=false) for dimensionless series.
     logmin       Bottom of the Y axis in log scale (e.g. 0.1). Default: the power of ten
                  under the smallest positive value, so zero flows don't break the axis.
-    color        Line colour, plain hex or rgb. Default: the site accent (--chart-line).
-    fill         Area opacity under the line. Default: 0.12.
+    color        Line colour, plain hex or rgb; with several src a comma list of plain hex.
+                 Default: the site accent (--chart-line), then --chart-series2…4 (logo colours) for the next lines.
+    fill         Area opacity under the line(s). Default: 0.12; 0 with several src (fills would overlap).
     height       Chart height. Default: 380px.
   Params — chart (also on `stack`):
     zoom         Slider + wheel/pinch zoom on every panel — true | false. Default: false.
     presets      With zoom: comma list of all | <n>d | <n>m | <n>y, counted back from the last date.
+    open         With zoom: the window shown first — "first <n><d|m|y>" or "last <n><d|m|y>"
+                 (e.g. open="first 10y"). Default: the whole record.
     scale        Starting Y axis — linear | log. Default: linear. In a stack: the line panels
                  without a scale of their own; bars stay linear.
     scaleswitch  Show the Lin | Log switch — true | false. Default: true.
@@ -37,10 +43,10 @@
     caption, credit, width (default "100%"), align, width_caption, align_caption.
 */}}
 {{/* one record: the shortcode's own params make the single panel (height 0 = fill the chart) */}}
-{{ $src := .Get "src" }}{{ with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end }}
+{{ $lines := partial "timeseries-lines.html" (dict "page" .Page "src" (.Get "src") "labels" (.Get "labels") "color" (.Get "color")) }}
 {{ $units := printf "%v" (.Get "units" | default "") }}{{ if eq $units "false" }}{{ $units = "" }}{{ end }}
-{{ $panel := dict "src" $src "type" (.Get "type" | default "line") "h" 0
+{{ $panel := dict "src" (index $lines 0).src "lines" $lines "type" (.Get "type" | default "line") "h" 0
      "ytitle" (.Get "ytitle" | default "") "units" $units "scale" ""
-     "logmin" (.Get "logmin" | default 0 | float) "color" (.Get "color" | default "")
-     "fill" (.Get "fill" | default 0.12 | float) }}
+     "logmin" (.Get "logmin" | default 0 | float) "color" (index $lines 0).color
+     "fill" (.Get "fill" | default (cond (gt (len $lines) 1) 0 0.12) | float) }}
 {{ partial "timeseries-chart.html" (dict "ctx" . "panels" (slice $panel) "stack" false) }}

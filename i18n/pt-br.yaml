@@ -206,6 +206,12 @@
 - id: "chart.median"
   translation: "Mediana"
 
+- id: "chart.years"
+  translation: "Anos"
+
+- id: "chart.mean"
+  translation: "Média"
+
 - id: "chart.download"
   translation: "Baixar CSV"
 

@@ -1,0 +1,153 @@
+{{/*
+  seasonal — the usual year of a record (or several), as a time series: each record is cut into
+  calendar years on a common year, and every day (or month) gets its mean — or median — as a line
+  and the spread of the years as shaded bands (the middle half darker, most years lighter). No
+  spaghetti: hover anywhere for that day's numbers. One year can be drawn on top, to compare it
+  with the usual range. Same data as `ensemble` with fold=year; same look and controls as
+  `timeseries`. Shared code: layouts/partials/chart-assets.html, layouts/partials/chart-figure.html.
+  Full docs + examples: /styleguide/.
+
+    {{< seasonal src="flow.json" smooth=7 highlight="2026, 2024" ytitle="Streamflow" units="m³/s" >}}
+    {{< seasonal src="a.json, b.json" labels="Gauge A, Gauge B" ytitle="Monthly rainfall" units="mm" >}}
+
+  Params — chart:
+    src          [[date, value], ...] (daily or monthly), or a comma list of such records: their
+                 years are pooled (every year of every record is one sample). Required.
+    labels       With several src: the records' names, comma list in the same order. They name a
+                 year for `highlight` ("2024 Catsul"). Default: A, B…
+    smooth       Trailing mean over this many points, applied before folding. Default: 1.
+    center       mean | median: the line. Default: mean.
+    bands        Percentile bands, comma list of low-high pairs, widest first. Default: "10-90, 25-75"
+                 (most years, lighter; the middle half, darker). bands=none: the line alone.
+    highlight    Years drawn on top, comma list of names: "2026, 2024" (one src) or "2026 Catsul,
+                 2023 Ponta dos Coatis" (several). They are left out of the line and bands, so they are
+                 compared with the other years. Up to three read well. Default: none.
+    ytitle, units  Y-axis title "ytitle (units)"; the units also follow the values in the hover box.
+    download, png  false hides the CSV / PNG download. Default: true.
+    color        Line and band colour, plain hex or rgb. Default: the site accent (--chart-line).
+                 Highlighted years take --chart-series2, 3, 4 in order (logo moss, indigo, olive;
+                 khaki, lavender, sand in dark mode), then the hot colour.
+    height       Chart height. Default: 400px.
+    name         Download file name (CSV, PNG). Default: seasonal.
+    29 Feb is dropped (it has no slot on the common year). Linear axis only: the bands are stacked areas.
+
+  Params — shared with `img` (same behaviour/defaults as that shortcode):
+    caption, credit, width (default "100%"), align, width_caption, align_caption.
+*/}}
+{{ $id := printf "sea-%d" .Ordinal }}
+{{ $srcs := slice }}{{ range split (.Get "src") "," }}{{ $s := strings.TrimSpace . }}{{ with $.Page.Resources.Get $s }}{{ $s = .RelPermalink }}{{ end }}{{ $srcs = $srcs | append $s }}{{ end }}
+{{ $labels := slice }}{{ range split (.Get "labels" | default "") "," }}{{ $labels = $labels | append (strings.TrimSpace .) }}{{ end }}
+{{ $braw := printf "%v" (.Get "bands" | default "10-90, 25-75") }}
+{{ $units := printf "%v" (.Get "units" | default "") }}{{ if eq $units "false" }}{{ $units = "" }}{{ end }}
+{{ $ytitle := .Get "ytitle" | default "" }}{{ with $units }}{{ $ytitle = printf "%s (%s)" $ytitle . }}{{ end }}
+{{ $dl  := ne (printf "%v" (.Get "download")) "false" }}
+{{ $png := ne (printf "%v" (.Get "png")) "false" }}
+{{ $name := .Get "name" | default "seasonal" }}
+
+{{ partial "chart-figure.html" (dict "part" "open" "ctx" .) }}
+<div id="{{ $id }}" role="img" aria-label="{{ .Get "caption" | default $ytitle | plainify }}" style="width:100%;height:{{ .Get "height" | default "400px" }}"></div>
+<script>
+(async () => {
+  const SRC = {{ $srcs }}, LAB = {{ $labels }}, units = {{ $units }};
+  // bands="10-90, 25-75" -> [[10, 90], [25, 75]] (parsed here: Hugo's append flattens nested lists)
+  const BANDS = {{ $braw }}.split(",").map(b => b.trim().split("-").map(Number))
+                  .filter(b => b.length === 2 && b.every(Number.isFinite));
+  const raws = await Promise.all(SRC.map(async u => (await fetch(u)).json()));
+
+  // fold: each record cut into calendar years on a common year (2001), after a trailing mean;
+  // with several records the years are "<year> <label>"
+  const smooth = {{ .Get "smooth" | default 1 | int }}, series = {};
+  raws.forEach((raw, r) => {
+    const tag = SRC.length > 1 ? " " + (LAB[r] || String.fromCharCode(65 + r)) : "", win = [];
+    for (const [d, v] of raw) {
+      if (v != null) { win.push(v); if (win.length > smooth) win.shift(); }
+      const day = new Date(+new Date(d)), m = day.getUTCMonth(), dd = day.getUTCDate();
+      if (m === 1 && dd === 29) continue;
+      const val = win.length ? +(win.reduce((a, b) => a + b, 0) / win.length).toFixed(3) : null;
+      (series[day.getUTCFullYear() + tag] ||= new Map()).set(Date.UTC(2001, m, dd), v == null ? null : val);
+    }
+  });
+
+  // the days (or months) of the common year, and the statistics of every year but the highlighted ones
+  const HLS = {{ .Get "highlight" | default "" }}.split(",").map(h => h.trim()).filter(h => series[h]);
+  const xs = [...new Set(Object.values(series).flatMap(s => [...s.keys()]))].sort((a, b) => a - b);
+  const monthly = xs.length <= 12 && xs.every(x => new Date(x).getUTCDate() === 1);
+  const STAT = {{ lower (.Get "center" | default "mean") }} === "median" ? "median" : "mean", CEN = tsT[STAT];
+  const pct = (v, p) => { const i = (v.length - 1) * p / 100, lo = Math.floor(i); return v[lo] + (v[Math.ceil(i)] - v[lo]) * (i - lo); };
+  const r3 = v => v == null ? null : +v.toFixed(3);
+  const stats = xs.map(x => {
+    const v = Object.entries(series).filter(([n]) => !HLS.includes(n)).map(([, s]) => s.get(x)).filter(z => z != null).sort((a, b) => a - b);
+    if (!v.length) return { n: 0, c: null, b: BANDS.map(() => [null, null]) };
+    return { n: v.length, c: r3(STAT === "mean" ? v.reduce((a, b) => a + b, 0) / v.length : pct(v, 50)),
+             b: BANDS.map(([lo, hi]) => [r3(pct(v, lo)), r3(pct(v, hi))]) };
+  });
+  const hlv = HLS.map(h => xs.map(x => series[h].get(x) ?? null));
+  const bandName = ([lo, hi]) => `${tsNum(lo)}–${tsNum(hi)}%`;
+  const bandOp = k => BANDS.length > 1 ? 0.13 + 0.17 * k / (BANDS.length - 1) : 0.2;   // widest lightest
+  // monthly data: each point in the middle of its month (labels mark the month starts)
+  const px = x => monthly ? x + 14 * 864e5 : x;
+  // hover numbers rounded to the data's size: 0 decimals from a span of 50, 1 from 5, else 2
+  const span = Math.max(...stats.map(s => s.c ?? -Infinity)), dec = span >= 50 ? 0 : span >= 5 ? 1 : 2;
+  const nf = new Intl.NumberFormat(document.documentElement.lang || undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const fmt = v => v == null ? "–" : nf.format(v), val = v => v == null ? "–" : fmt(v) + (units ? " " + units : "");
+
+  const el = document.getElementById("{{ $id }}"), color = "{{ .Get "color" }}";
+  let c = null, ctl = null;
+  const build = () => {
+    const narrow = tsNarrow(el), p = tsPal(), { left, right, panel, axis, ylabel, yname, text, tip } = tsLook(p, narrow);
+    const hi = color || p.line, hc = k => p.series[k + 1] || p.hot;
+    ctl?.row.classList.toggle("narrow", narrow);
+    const series = [];
+    // bands: a transparent base at the low percentile, the band stacked on it (high - low), widest first
+    BANDS.forEach((bd, k) => {
+      const op = bandOp(k), st = "b" + k;
+      series.push({ type: "line", stack: st, silent: true, symbol: "none", lineStyle: { opacity: 0 }, z: 1,
+                    data: xs.map((x, i) => [px(x), stats[i].b[k][0]]) },
+                  { type: "line", name: bandName(bd), stack: st, silent: true, symbol: "none", color: hi, z: 1,
+                    lineStyle: { opacity: 0 }, areaStyle: { color: hi, opacity: op },
+                    data: xs.map((x, i) => { const [a, b] = stats[i].b[k]; return [px(x), a == null ? null : r3(b - a)]; }) });
+    });
+    series.push({ type: "line", name: CEN, data: xs.map((x, i) => [px(x), stats[i].c]), color: hi, z: 5,
+                  symbol: monthly ? "circle" : "none", symbolSize: 5, lineStyle: { color: hi, width: 2.4 } });
+    HLS.forEach((h, k) => series.push({ type: "line", name: h, data: xs.map((x, i) => [px(x), hlv[k][i]]), color: hc(k), z: 6 + k,
+                          symbol: monthly ? "circle" : "none", symbolSize: 4, lineStyle: { color: hc(k), width: 1.8 } }));
+    const legendData = [CEN, ...HLS,
+      ...BANDS.map((bd, k) => ({ name: bandName(bd), icon: "rect", itemStyle: { color: hi, opacity: bandOp(k) } })).reverse()];
+    return {
+      useUTC: true, textStyle: text,
+      legend: { data: legendData, selectedMode: false, top: 26, left: left + 12, itemWidth: 22, itemHeight: 10,
+                backgroundColor: p.panel, textStyle: { color: p.text } },
+      grid: { left, right, top: 20, bottom: 22, ...panel },
+      xAxis: { type: "time", ...axis, min: Date.UTC(2001, 0, 1), max: Date.UTC(2001, 11, 31),
+               ...tsTime(p, narrow, { chart: () => c, width: () => el.clientWidth - left - right, utc: true, months: true }) },
+      yAxis: { type: "value", name: "{{ $ytitle }}", ...yname, ...axis, axisLabel: ylabel },
+      // hover: the day (or month) and its numbers — line, bands, the highlighted years, how many years
+      tooltip: { trigger: "axis", ...tip, formatter: ps => {
+        const i = ps[0]?.dataIndex; if (i == null || !stats[i]) return "";
+        const s = stats[i], row = (k, v) => `${k}<b style="float:right;margin-left:20px">${v}</b>`;
+        const rng = ([a, b]) => a == null ? "–" : `${fmt(a)}–${val(b)}`;
+        return [echarts.time.format(xs[i], monthly ? "{MMMM}" : "{d} {MMMM}", true, tsLocale),
+                row(CEN, val(s.c)),
+                ...BANDS.map((bd, k) => row(bandName(bd), rng(s.b[k]))).reverse(),
+                ...HLS.map((h, k) => row(h, val(hlv[k][i]))),
+                row(tsT.years, s.n)].join("<br>");
+      } },
+      series
+    };
+  };
+
+  ctl = tsControls("{{ $id }}", { download: {{ $dl }}, png: {{ $png }}, scale: false });
+  await tsReady;
+  c = echarts.init(el, null, { locale: tsLocale });
+  c.setOption(build());
+  tsFit(c, el, () => c.setOption(build(), true));
+  tsOnTheme(() => c.setOption(build(), true));
+
+  ctl.png = () => tsPNG(c, "{{ $name }}");
+  // download: one row per day (MM-DD) or month (MM): years counted, the line, every band edge, the highlighted years
+  ctl.download = () => tsCSV("{{ $name }}",
+    [monthly ? "month" : "day", "years", STAT, ...BANDS.flatMap(([lo, hi]) => [`p${lo}`, `p${hi}`]), ...HLS],
+    xs.map((x, i) => [tsDate(x).slice(5, monthly ? 7 : 10), stats[i].n, stats[i].c, ...stats[i].b.flat(), ...hlv.map(a => a[i])]));
+})();
+</script>
+{{ partial "chart-figure.html" (dict "part" "close" "ctx" .) }}

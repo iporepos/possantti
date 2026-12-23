@@ -7,20 +7,28 @@
   `timeseries`) and layouts/partials/chart-figure.html. Full docs + examples: /styleguide/.
 
     {{< ensemble src="rivers.json" highlight="Station 17" caption="..." credit="..." >}}
-    {{< ensemble src="flow.json" fold=year smooth=7 median=true ytitle="7-day mean streamflow" units="m³/s" >}}
+    {{< ensemble src="flow.json" fold=year smooth=7 center=median ytitle="7-day mean streamflow" units="m³/s" >}}
+    {{< ensemble src="a.json, b.json" labels="Gauge A, Gauge B" fold=year smooth=7 highlight=mean >}}
 
   Params — chart:
     src          Named series { "meta": { "ytitle", "units" }, "series": { name: [[date, value], ...] } },
-                 or a plain [[date, value], ...] array with fold=year. Required.
-    fold         year: cut one record into calendar years on a common year (29 Feb dropped).
+                 or a plain [[date, value], ...] array with fold=year. Required. With fold=year, a
+                 comma list of records (src="a.json, b.json") folds each one: lines are named
+                 "<year> <label>" (e.g. "2024 Catsul").
+    labels       With several src: the records' names, comma list in the same order. Default: A, B…
+    fold         year: cut each record into calendar years on a common year (29 Feb dropped).
     smooth       Trailing mean over this many points, applied before folding. Default: 1.
-    highlight    Series drawn in colour. Default: the last one (with fold=year, the latest year).
-    median       Dashed point-by-point median of the complete series, without the default
-                 highlight — true | false. Default: false.
+    highlight    Line drawn in colour: a series name (e.g. "2023", "2024 Catsul"), or median | mean
+                 for the point-by-point median / mean of the complete series (every series stays grey).
+                 Default: the last series (with fold=year, the latest year).
+    center       A dashed central line beside a highlighted series — median | mean. Default: none
+                 (highlight=median|mean draws it in colour instead). median=true = center=median.
     ytitle, units  Y-axis title, "ytitle (units)"; the call wins over meta.
     scale, scaleswitch, download, png, logmin  As `timeseries`.
     color        Highlight colour, plain hex or rgb. Default: the site accent (--chart-line).
     height       Chart height. Default: 440px.
+    legend       left | right: corner of the legend, inside the plot at the top. Default: left
+                 (right when the data peaks early in the year, under the legend).
     name         CSV file name. Default: ensemble.
 
   Params — shared with `img` (same behaviour/defaults as that shortcode):
@@ -28,49 +36,64 @@
 */}}
 {{ $id     := printf "ens-%d" .Ordinal }}
 {{ $fold   := eq (printf "%v" (.Get "fold")) "year" }}
-{{ $median := eq (printf "%v" (.Get "median")) "true" }}
+{{/* central line: highlight=median|mean draws it in colour; center=median|mean (or the old median=true) dashed */}}
+{{ $hl     := .Get "highlight" | default "" }}
+{{ $hlStat := in (slice "median" "mean") (lower $hl) }}
+{{ $center := lower (.Get "center" | default (cond (eq (printf "%v" (.Get "median")) "true") "median" "")) }}
+{{ if $hlStat }}{{ $center = lower $hl }}{{ end }}
+{{ $median := in (slice "median" "mean") $center }}
 {{ $dl     := ne (printf "%v" (.Get "download")) "false" }}
 {{ $png    := ne (printf "%v" (.Get "png")) "false" }}
 {{ $sw     := ne (printf "%v" (.Get "scaleswitch")) "false" }}
 {{ $log    := eq (printf "%v" (.Get "scale")) "log" }}
-{{ $src    := .Get "src" }}{{ with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end }}
+{{ $srcs := slice }}{{ range split (.Get "src") "," }}{{ $s := strings.TrimSpace . }}{{ with $.Page.Resources.Get $s }}{{ $s = .RelPermalink }}{{ end }}{{ $srcs = $srcs | append $s }}{{ end }}
+{{ $labels := slice }}{{ range split (.Get "labels" | default "") "," }}{{ $labels = $labels | append (strings.TrimSpace .) }}{{ end }}
 {{ $ytitle := .Get "ytitle" | default "" }}{{ with .Get "units" }}{{ $ytitle = printf "%s (%s)" $ytitle . }}{{ end }}
 
 {{ partial "chart-figure.html" (dict "part" "open" "ctx" .) }}
 <div id="{{ $id }}" role="img" aria-label="{{ .Get "caption" | default $ytitle | plainify }}" style="width:100%;height:{{ .Get "height" | default "440px" }}"></div>
 <script>
 (async () => {
-  const raw = await (await fetch("{{ $src }}")).json();
+  const SRC = {{ $srcs }}, LAB = {{ $labels }};
+  const raws = await Promise.all(SRC.map(async u => (await fetch(u)).json()));
   const t = x => +new Date(x);
   let series = {}, meta = {};
 
   {{ if $fold }}
-  // fold=year: one [date, value] array cut into calendar years on a common year (2001)
-  const smooth = {{ .Get "smooth" | default 1 | int }}, win = [];
-  for (const [d, v] of raw) {
-    if (v != null) { win.push(v); if (win.length > smooth) win.shift(); }
-    const day = new Date(t(d)), y = day.getUTCFullYear(), m = day.getUTCMonth(), dd = day.getUTCDate();
-    if (m === 1 && dd === 29) continue;                       // 29 Feb has no slot on the common year
-    const val = win.length ? +(win.reduce((a, b) => a + b, 0) / win.length).toFixed(3) : null;
-    (series[y] ||= []).push([Date.UTC(2001, m, dd), v == null ? null : val]);
-  }
+  // fold=year: each [date, value] array cut into calendar years on a common year (2001); with several
+  // records the lines are "<year> <label>", records in the order given, years ascending in each
+  const smooth = {{ .Get "smooth" | default 1 | int }};
+  raws.forEach((raw, r) => {
+    const tag = SRC.length > 1 ? " " + (LAB[r] || String.fromCharCode(65 + r)) : "", win = [];
+    for (const [d, v] of raw) {
+      if (v != null) { win.push(v); if (win.length > smooth) win.shift(); }
+      const day = new Date(t(d)), y = day.getUTCFullYear(), m = day.getUTCMonth(), dd = day.getUTCDate();
+      if (m === 1 && dd === 29) continue;                       // 29 Feb has no slot on the common year
+      const val = win.length ? +(win.reduce((a, b) => a + b, 0) / win.length).toFixed(3) : null;
+      (series[y + tag] ||= []).push([Date.UTC(2001, m, dd), v == null ? null : val]);
+    }
+  });
   {{ else }}
   // named series: { meta, series: { name: [[date, value], ...] } }
-  series = raw.series; meta = raw.meta || {};
+  series = raws[0].series; meta = raws[0].meta || {};
   {{ end }}
 
-  const names = Object.keys(series), MED = tsT.median;
-  const deflt = "{{ .Get "highlight" }}" || names.at(-1);
+  // the central line (median or mean) and whether it is the highlight
+  const STAT = "{{ $center }}", MED = STAT === "mean" ? tsT.mean : tsT.median, statHi = {{ $hlStat }};
+  const names = Object.keys(series);
+  const deflt = statHi ? MED : "{{ $hl }}" || names.at(-1);
   let pick = deflt, hover = null, log = {{ $log }};
   const ytitle = "{{ $ytitle }}" || [meta.ytitle, meta.units && `(${meta.units})`].filter(Boolean).join(" ");
   const full = Math.max(...names.map(n => series[n].length));
 
   {{ if $median }}
-  // median, point by point, of every complete series except the default highlight
+  // the central line, point by point, over every complete series (except a highlighted one, which
+  // it is compared with): the median, or the mean
   const past = names.filter(n => n !== deflt && series[n].length === full);
   const median = series[past[0]].map(([x], i) => {
     const v = past.map(n => series[n][i][1]).filter(z => z != null).sort((a, b) => a - b);
-    return [x, v.length ? v[v.length >> 1] : null];
+    if (!v.length) return [x, null];
+    return [x, STAT === "mean" ? +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(3) : v[v.length >> 1]];
   });
   {{ end }}
 
@@ -83,7 +106,7 @@
     ctl?.row.classList.toggle("narrow", narrow);
     return {
       useUTC: true, textStyle: text, tooltip: { show: false },
-      legend: { data: [pick{{ if $median }}, MED{{ end }}], selectedMode: false, top: 26, left: left + 12,
+      legend: { data: [...new Set([pick{{ if $median }}, MED{{ end }}])], selectedMode: false, top: 26, ...({{ eq (.Get "legend") "right" }} ? { right: right + 12 } : { left: left + 12 }),
                 itemWidth: 22, backgroundColor: p.panel, textStyle: { color: p.text },     // legend sits inside the frame
                 itemStyle: { opacity: 0 } },   // marker = the line alone (solid / dashed, from lineStyle), no dot: the lines have no symbols
       grid:  { left, right, top: 20, bottom: 22, ...panel },   // just room for the date labels
@@ -92,7 +115,7 @@
       yAxis: { type: log ? "log" : "value", name: ytitle, ...yname, ...axis, axisLabel: ylabel, ...(log && { min: logmin }) },
       series: [
         ...names.map(n => {
-          const on = n === pick, hv = n === hover && !on, col = on ? hi : hv ? p.hot : p.muted;
+          const on = n === pick, hv = n === hover && !on, col = on ? hi : hv ? p.hot : p.muted;   // pick may be the central line
           // `color` too, not just lineStyle: the legend marker takes the series colour, and
           // without it ECharts falls back to its default palette (a random-looking slot)
           return { name: n, type: "line", data: series[n], symbol: "none", triggerLineEvent: true, color: col,
@@ -100,8 +123,12 @@
                    lineStyle: { color: col, width: on ? 2.4 : hv ? 2 : 1,
                                 opacity: on || hv ? 1 : hover ? 0.15 : 0.35 } };
         }),
-        {{ if $median }}{ name: MED, type: "line", data: median, symbol: "none", silent: true, z: 8, color: p.text,
-          emphasis: { disabled: true }, lineStyle: { color: p.text, type: "dashed", width: 1.4, opacity: 0.75 } }{{ end }}
+        // the central line: dashed beside a highlighted series; in colour, on top, when it is the highlight
+        {{ if $median }}(pick === MED
+          ? { name: MED, type: "line", data: median, symbol: "none", silent: true, z: 11, color: hi,
+              emphasis: { disabled: true }, lineStyle: { color: hi, width: 2.6 } }
+          : { name: MED, type: "line", data: median, symbol: "none", silent: true, z: 8, color: p.text,
+              emphasis: { disabled: true }, lineStyle: { color: p.text, type: "dashed", width: 1.4, opacity: 0.75 } }){{ end }}
       ]
     };
   };
@@ -152,8 +179,9 @@
       rows.get(x)[j] = v;
     }));
     const key = x => {{ if $fold }}tsDate(x).slice(5){{ else }}tsDate(x){{ end }};
-    tsCSV("{{ .Get "name" | default "ensemble" }}", [{{ if $fold }}"day"{{ else }}"date"{{ end }}, ...names],
-          [...rows].sort((a, b) => a[0] - b[0]).map(([x, v]) => [key(x), ...v]));
+    {{ if $median }}const mid = new Map(median);{{ end }}
+    tsCSV("{{ .Get "name" | default "ensemble" }}", [{{ if $fold }}"day"{{ else }}"date"{{ end }}, ...names{{ if $median }}, MED{{ end }}],
+          [...rows].sort((a, b) => a[0] - b[0]).map(([x, v]) => [key(x), ...v{{ if $median }}, mid.get(x){{ end }}]));
   };
 })();
 </script>

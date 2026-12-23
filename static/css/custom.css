@@ -689,6 +689,12 @@ html.dark .carousel-item {
   --chart-bar: #9583c6;        /* bar panels (rainfall): lilac */
   --chart-muted: #7b8794;      /* ensemble background series */
   --chart-hot: #c2571a;        /* ensemble series under the cursor */
+  /* 2nd-4th line of a multi-record timeseries (1st: --chart-line, the accent): logo colours
+     (assets/logo.png), one hue family per line, dark on the light panel and light on the dark one.
+     Light: moss #414640 and indigo #5b6c9b as in the logo, olive #adab88 deepened to read on the panel */
+  --chart-series2: #414640;
+  --chart-series3: #5b6c9b;
+  --chart-series4: #8f8d6a;
   --chart-tip-bg: #fff;
   --chart-tip-border: #d9d5cc;
   --chart-font: 'Source Sans 3', sans-serif;
@@ -701,6 +707,9 @@ html.dark {
   --chart-bar: #9d90d6;
   --chart-muted: #8a929b;
   --chart-hot: #ff9a5c;
+  --chart-series2: #cbc9ac;    /* logo khaki, lavender, sand */
+  --chart-series3: #d6dbf5;
+  --chart-series4: #cebb9c;
   --chart-tip-bg: #1b1d25;
   --chart-tip-border: #4a4d56;
 }
@@ -713,6 +722,9 @@ html.dark {
     --chart-bar: #9d90d6;
     --chart-muted: #8a929b;
     --chart-hot: #ff9a5c;
+    --chart-series2: #cbc9ac;    /* logo khaki, lavender, sand */
+    --chart-series3: #d6dbf5;
+    --chart-series4: #cebb9c;
     --chart-tip-bg: #1b1d25;
     --chart-tip-border: #4a4d56;
     }

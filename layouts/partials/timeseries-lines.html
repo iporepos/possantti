@@ -1,0 +1,20 @@
+{{/*
+  layouts/partials/timeseries-lines.html — the records (lines) of one chart panel, for `timeseries`
+  and `panel`: comma lists in, a slice of (dict "src" "label" "color") out.
+    (dict "page" .Page "src" "a.json, b.json" "labels" "Gauge A, Gauge B" "color" "#1f6feb, #c2571a")
+  One src: color is taken whole (rgb(...) works). Several: plain hex only (the list splits on
+  commas); a missing label or colour stays "" (the chart then uses the series palette).
+*/}}
+{{ $srcs := split (.src | default "") "," }}
+{{ $labels := split (.labels | default "") "," }}
+{{ $colors := slice (.color | default "") }}
+{{ if gt (len $srcs) 1 }}{{ $colors = split (.color | default "") "," }}{{ end }}
+{{ $out := slice }}
+{{ range $i, $s := $srcs }}
+  {{ $s = strings.TrimSpace $s }}
+  {{ with $.page.Resources.Get $s }}{{ $s = .RelPermalink }}{{ end }}
+  {{ $lab := "" }}{{ if lt $i (len $labels) }}{{ $lab = strings.TrimSpace (index $labels $i) }}{{ end }}
+  {{ $col := "" }}{{ if lt $i (len $colors) }}{{ $col = strings.TrimSpace (index $colors $i) }}{{ end }}
+  {{ $out = $out | append (dict "src" $s "label" $lab "color" $col) }}
+{{ end }}
+{{ return $out }}

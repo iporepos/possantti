@@ -1,6 +1,6 @@
 <!-- layouts/partials/custom-head.html -->
 {{ partial "og-image.html" . }}
-{{/* ECharts + shared helpers for the `timeseries` / `stack` / `ensemble` chart shortcodes (and a
+{{/* ECharts + shared helpers for the `timeseries` / `stack` / `ensemble` / `seasonal` chart shortcodes (and a
      timelapse with a `series` chart), only where used. */}}
-{{ if or (.HasShortcode "timeseries") (.HasShortcode "stack") (.HasShortcode "ensemble")
+{{ if or (.HasShortcode "timeseries") (.HasShortcode "stack") (.HasShortcode "ensemble") (.HasShortcode "seasonal")
          (and (.HasShortcode "timelapse") (findRE `\{\{<\s*timelapse[^>]*\sseries=` .RawContent)) }}{{ partial "chart-assets.html" . }}{{ end }}

@@ -23,6 +23,7 @@
     tsControls control row under a chart (left slot; Lin | Log + download corner)
     tsReplace  swap a chart's option but keep the reader's zoom window
     tsCSV, tsDate  CSV download built in the browser
+    tsRes, tsStamp the data's time resolution (month | day | time) and a readable date at it
     tsPNG      PNG download of a chart (2x, page background, no zoom slider); tsBg, tsSave its parts
     tsVal      readout value: page number format plus units, when the chart has any
 */}}
@@ -36,6 +37,8 @@
     all: {{ i18n "chart.all" | default "All" }},
     reset: {{ i18n "chart.reset" | default "Reset" }},
     median: {{ i18n "chart.median" | default "Median" }},
+    mean: {{ i18n "chart.mean" | default "Mean" }},
+    years: {{ i18n "chart.years" | default "Years" }},
     download: {{ i18n "chart.download" | default "Download CSV" }},
     png: {{ i18n "chart.png" | default "Download PNG" }},
     unit: { d: {{ i18n "chart.unit_d" | default "d" }}, m: {{ i18n "chart.unit_m" | default "mo" }}, y: {{ i18n "chart.unit_y" | default "yr" }} }
@@ -64,6 +67,7 @@
   window.tsPal = () => {
     const s = getComputedStyle(document.documentElement), v = n => s.getPropertyValue("--chart-" + n).trim();
     return { panel: v("panel"), grid: v("grid"), axis: v("axis"), text: v("text"), line: v("line"), bar: v("bar"),
+             series: [v("line"), v("series2"), v("series3"), v("series4")],   // lines of a multi-record panel
              muted: v("muted"), hot: v("hot"), tip: v("tip-bg"), edge: v("tip-border"), font: v("font") };
   };
   // numbers in the page language (en-gb 1,234.5; pt-br 1.234,5); CSV downloads keep plain dots
@@ -223,5 +227,19 @@
 
   // ISO date for CSV cells
   window.tsDate = t => new Date(t).toISOString().slice(0, 10);
+
+  // the data's own time resolution, read from its date strings (every record given, the finest wins):
+  // "month" (YYYY-MM, or day 01 a month apart), "day" (YYYY-MM-DD, or a midnight time), else "time"
+  window.tsRes = (...sets) => {
+    const s = sets.flat().map(r => String(r[0]).trim());
+    if (s.some(x => /[ T]\d{2}:\d{2}/.test(x) && !/[ T]00:00(:00(\.0+)?)?(Z|[+-]\d{2}:?\d{2})?$/.test(x))) return "time";
+    const d = s.map(x => x.slice(0, 10));
+    if (d.every(x => /^\d{4}-\d{2}$/.test(x))) return "month";
+    if (d.length > 1 && d.every(x => /^\d{4}-\d{2}-01$/.test(x)) && new Set(d.map(x => x.slice(0, 7))).size === d.length) return "month";
+    return "day";
+  };
+  // a date as the reader sees it, at that resolution: "Oct 2026", "2 Oct 2026", "2 Oct 2026, 13:45"
+  window.tsStamp = (v, res, utc) => echarts.time.format(v,
+    res === "month" ? "{MMM} {yyyy}" : res === "day" ? "{d} {MMM} {yyyy}" : "{d} {MMM} {yyyy}, {HH}:{mm}", utc, tsLocale);
 })();
 </script>
