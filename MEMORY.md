@@ -1,3 +1,4 @@
+- 2026-12-23: Code blocks 16px -> 14px (pre 0.875em, _custom.scss), desktop and mobile, per the user: Consolas at the body size read too big, most of all on a phone. Inline code unchanged (0.9em). To be judged on localhost.
 - 2026-12-23: Caption title: a title already ending in . ? ! … : ; keeps its own punctuation and drops a punctuation separator (was "Is temperature the cause?."), per the user. "|" and dashes unaffected.
 - 2026-12-23: Guaíba before/after title corrected, per the user: "After the flood peak" / "Depois do pico da enchente" (was "Before").
 - 2026-12-23: Guaíba level timeseries title made parallel, per the user: "Low levels in summer, high levels in winter" / "Níveis baixos no verão, níveis altos no inverno".
