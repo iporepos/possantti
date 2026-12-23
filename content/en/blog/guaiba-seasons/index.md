@@ -74,7 +74,7 @@ To complicate it further, Rio Grande do Sul has a curious situation: a hot, wet 
 
 Now, if we look at the water levels, we do see some seasonality. The long record, for example, shows a reasonable pattern, despite some scatter. In general, low levels come in summer and higher levels in winter.
 
-{{< timeseries src="https://data.possantti.net/blog/guaiba-seasons/coatis-level-daily.json, https://data.possantti.net/blog/guaiba-seasons/catsul-level-daily-mean.json" labels="Ponta dos Coatis, Catsul" ytitle="Water level" units="m" zoom=true open="last 5y" presets="all,10y,5y" scaleswitch=false color=", --chart-navy" name="guaiba-level-coatis-catsul" caption="Daily mean water level of the Guaíba at Ponta dos Coatis (1984–2025) and Catsul (2020–2026). Each gauge reads from its own zero: where both have data, Catsul reads about 0.1 m above Ponta dos Coatis." credit="Data: ANA, stations 87500020 (Ponta dos Coatis) and 87242000 (Catsul, telemetry)" >}}
+{{< timeseries src="https://data.possantti.net/blog/guaiba-seasons/coatis-level-daily.json, https://data.possantti.net/blog/guaiba-seasons/catsul-level-daily-mean.json" labels="Ponta dos Coatis, Catsul" ytitle="Water level" units="m" zoom=true open="last 5y" presets="all,10y,5y" scaleswitch=false color=", --chart-series3" name="guaiba-level-coatis-catsul" caption="Daily mean water level of the Guaíba at Ponta dos Coatis (1984–2025) and Catsul (2020–2026). Each gauge reads from its own zero: where both have data, Catsul reads about 0.1 m above Ponta dos Coatis." credit="Data: ANA, stations 87500020 (Ponta dos Coatis) and 87242000 (Catsul, telemetry)" >}}
 
 Another way to look at these level records is to do something similar to what we did with the rain. A 7-day moving average, to smooth out the noise from the wind, also helps. With the years laid over one another in a single chart, a clearer pattern begins to emerge.
 
@@ -82,7 +82,7 @@ Another way to look at these level records is to do something similar to what we
 
 Gathering the years into statistical bands, such as the mean and percentiles, a clearly seasonal pattern emerges. And we see that 2026 was, yes, a flood recession, well above the average expected for the second half of the year. But we also see that **this flood followed the seasonal trend**, since these are naturally the months with the highest levels of the year.
 
-{{< seasonal src="https://data.possantti.net/blog/guaiba-seasons/coatis-level-daily.json, https://data.possantti.net/blog/guaiba-seasons/catsul-level-daily-mean.json" labels="Ponta dos Coatis, Catsul" smooth=7 highlight="2026 Catsul" ytitle="7-day mean water level" units="m" hlcolor="--chart-navy" name="guaiba-level-seasonal" caption="The usual year of the Guaíba: 7-day mean water level at Ponta dos Coatis (1984–2025) and Catsul (2020–2026), with the mean of all years and, shaded, the middle half of the years (darker band) and most of them (10–90%, lighter band); 2026 (Catsul) on top." credit="Data: ANA, stations 87500020 (Ponta dos Coatis) and 87242000 (Catsul, telemetry)" >}}
+{{< seasonal src="https://data.possantti.net/blog/guaiba-seasons/coatis-level-daily.json, https://data.possantti.net/blog/guaiba-seasons/catsul-level-daily-mean.json" labels="Ponta dos Coatis, Catsul" smooth=7 highlight="2026 Catsul" ytitle="7-day mean water level" units="m" hlcolor="--chart-muted" hlnames="2026" name="guaiba-level-seasonal" caption="The usual year of the Guaíba: 7-day mean water level at Ponta dos Coatis (1984–2025) and Catsul (2020–2026), with the mean of all years and, shaded, the middle half of the years (darker band) and most of them (10–90%, lighter band); in grey, 2026 at Catsul." credit="Data: ANA, stations 87500020 (Ponta dos Coatis) and 87242000 (Catsul, telemetry)" >}}
 
 ## Mysteries
 
@@ -91,6 +91,8 @@ I think we can say that yes, **the Guaíba is seasonal**, with a wet season betw
 But we can also state a mystery: how is a pattern like this possible? If rain is spread almost evenly through the year, how does this seasonal pattern emerge? One of the things I love most about science, and about hydrology too, is mysteries like this.
 
 Well, of course I have my hypotheses to explain it. Air temperature, as we know, is much higher in summer, which surely evaporates part of the rainwater (and scorches our crops and houseplants). Likewise, we know very well that in winter our towels go mouldy in the bathroom, from all the damp and cold (and no clothes ever dry properly).
+
+{{< seasonal src="https://data.possantti.net/blog/guaiba-seasons/poa-temperature-daily.json" smooth=7 color="--chart-hot" ytitle="7-day mean air temperature" units="°C" name="porto-alegre-temperature-seasonal" caption="The usual year of temperature in Porto Alegre: 7-day mean of the daily mean air temperature, 1961 to 2024, with the mean of all years and, shaded, the middle half of the years (darker band) and most of them (10–90%, lighter band)." credit="Data: INMET, station 83967 (Porto Alegre)" >}}
 
 Another, supporting, hypothesis is that summer rains are much more intense, and little of them soaks into the soil. In winter, gentler rains build up a large body of water in the soil, which slowly drains and feeds the Guaíba through the spring.
 
