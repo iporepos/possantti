@@ -1,3 +1,11 @@
+- 2026-12-23: Rain lilac settled at hue -10 deg from the original, per the user (-15 too blue, -12 lost the red, -8 not blue enough): --chart-bar #8a83c6 (dark #9190d6); --chart-bar-deep #4d43a8 (dark #c5c4ff).
+- 2026-12-23: Rain lilac bluer still, per the user: hue -15 deg from the original. --chart-bar #8483c6 (dark #9094d6); --chart-bar-deep #4543a8 (dark #c4c8ff).
+- 2026-12-23: Rain lilac a bit bluer, per the user: hue -8 deg, same lightness/saturation. --chart-bar #9583c6 -> #8c83c6 (dark #9d90d6 -> #9490d6); --chart-bar-deep #5e43a8 -> #5143a8 (dark #cfc4ff -> #c7c4ff).
+- 2026-12-23: seasonal x axis z 10, per the user: inward ticks drawn over the bars / bands.
+- 2026-12-23: seasonal type=bar with monthly data uses a category x axis (12 slots): ticks (alignWithLabel) and month labels centred on the bars, per the user. Line mode and daily data keep the time axis.
+- 2026-12-23: seasonal monthly points (and bars) now at the exact middle of their month (halfway to the next month start; was start + 14 d), per the user.
+- 2026-12-23: seasonal gains type=bar, per the user (rain reads better as bars): bars at the mean/median, whiskers (custom series, line + caps in linecolor) over the innermost band (IQR 25-75 by default); legend bar swatch + I-beam icon; hover shows that band only; CSV keeps all bands. Guaíba rain seasonal switched to type=bar, captions reworded (en, pt-br: "nas hastes"). Style guide: param row + example on new rain-monthly.json (monthly sums of rain.json).
+- 2026-12-23: Guaíba post tagged "Guaíba Lake" (en) / "Lago Guaíba" (pt-br), per the user, matching the river-or-lake posts.
 - 2026-12-23: Timelapse-with-chart play button left-aligned with the photo, per the user: .fs-controls margin-left 0; the play-to-rail gap now carries the plot left margin (32px; 14px narrow) so the rail still lines up with the plot.
 - 2026-12-23: Frame-slider play/pause button gets a square 1.5px border in currentColor (follows hover / playing colour), per the user: it was too subtle. box-sizing border-box keeps the 30px the rail alignment counts on; focus ring moved outside the border.
 - 2026-12-23: Timelapse chart 50% closer to the photo, per the user: gap 30px -> 15px (.fs-chart margin-top 10 -> 0; bare plot TOP 20 -> 15).
