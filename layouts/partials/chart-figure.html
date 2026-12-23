@@ -36,7 +36,7 @@
   {{ $credit := $c.Get "credit" | default "" }}
   {{ $credit = replaceRE `(?i)\(c\)` "" $credit | replaceRE `©` "" | strings.TrimSpace }}
   <figcaption class="post-caption" style="width: {{ $widthCaption }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }}; text-align: {{ $alignCaption }};">
-    {{ with $caption }}<span class="caption">{{ . }}</span><span class="separator"> — </span>{{ end }}
+    {{ partial "caption-text.html" (dict "title" ($c.Get "title") "title_sep" ($c.Get "title_sep") "caption" $caption) }}
     <span class="credit">©&nbsp;{{ with $credit }}{{ . }}{{ else }}<em>Undefined</em>{{ end }}</span>
   </figcaption>
 </figure>

@@ -16,6 +16,8 @@ Figure with image, caption, and credit. `layouts/shortcodes/img.html` → `layou
 |-----------------|-------------------------|---------------------------------------------------------------------------------------------------------|
 | `src`           | —                       | Image URL (absolute or site-relative). Required unless `key` is set.                                   |
 | `key`           | —                       | Lookup into `data/images.yaml` — supplies `src`/`alt`/`caption`/`credit`/`width` as fallbacks. Required unless `src` is set. |
+| `title`         | `""`                    | Bold hook phrase before the caption, for readers skimming the post. Also read from `images.yaml`. |
+| `title_sep`     | `.`                     | Separator between title and caption. Punctuation (`.` `:` `;` `,`) sits on the title with a space after; anything else (`\|`, `–`, `—`) is padded with a space each side. |
 | `caption`       | `""`                    | Caption text.                                                                                            |
 | `credit`        | `""` → italic "Undefined" | Credit text. Any existing `(c)`/`©` is stripped; output is always prefixed with a single `©`.        |
 | `alt`           | `""`                    | Alt text.                                                                                                |
@@ -31,6 +33,17 @@ Figure with image, caption, and credit. `layouts/shortcodes/img.html` → `layou
 ```
 
 {{< img src="https://photos.possantti.net/covers/canela-1.jpg" caption="Caracol Falls — Canela's iconic landmark." >}}
+
+<p class="sg-subheading"><code>title</code> and <code>title_sep</code> — bold hook before the caption</p>
+
+```text
+{{</* img src="..." title="Caracol Falls" caption="..." */>}}
+{{</* img src="..." title="Caracol Falls" title_sep="|" caption="..." */>}}
+```
+
+{{< img src="https://photos.possantti.net/covers/canela-1.jpg" title="Caracol Falls" caption="A reader in a hurry gets the point from the bold title; the caption carries the detail. Default separator is a period, as journals use when there is no figure number." >}}
+
+{{< img src="https://photos.possantti.net/covers/canela-1.jpg" title="Caracol Falls" title_sep="|" caption="Same figure with title_sep=\"|\"." >}}
 
 <p class="sg-subheading"><code>width=40</code> — caption mirrors image width by default</p>
 
@@ -101,6 +114,7 @@ Photos go in the shortcode body, one per line: `image` or `image | alt`. The ima
 | `ratio`         | `auto`          | Frame shape: `auto` (the first photo's), or `w:h` such as `1:1`, `4:5`, `3:2`. Setting it avoids a jump in height while the first photo loads. |
 | `fit`           | `cover`         | Photos of another shape: `cover` crops them to the frame (as Instagram does); `contain` shows them whole, on panel-coloured bands. |
 | `start`         | `1`             | Photo shown first, 1-based.                                                                                      |
+| `title`, `title_sep` | `""`, `.`  | Bold hook before the caption. Same behavior as `img`.                                                           |
 | `caption`       | `""`            | One caption for the whole album. Same behavior as `img`.                                                        |
 | `credit`        | `""` → italic "Undefined" | Same normalization as `img`.                                                                          |
 | `width`         | `70%`           | Same as `img`.                                                                                                   |
@@ -197,6 +211,7 @@ Drag-to-reveal comparison slider (e.g. draft vs. final, before vs. after treatme
 | `ruler`         | `after`         | Which image's aspect ratio sizes the box: `before` \| `after`. The other image is cropped (`object-fit: cover`) to fill it. |
 | `direction`     | `horizontal`    | Drag axis: `horizontal` \| `vertical`.                                                                          |
 | `position`      | `50`            | Initial reveal position, 0–100.                                                                                  |
+| `title`, `title_sep` | `""`, `.`  | Bold hook before the caption. Same behavior as `img`.                                                           |
 | `caption`       | `""`            | Caption text. Same behavior as `img`.                                                                           |
 | `credit`        | `""` → italic "Undefined" | Credit text. Same normalization as `img`: any existing `(c)`/`©` is stripped; output is always prefixed with a single `©`. |
 | `width`         | `100%`          | Slider width. Same as `img`: bare numbers are treated as percent (`width=80` == `"80%"`); any other CSS unit (e.g. `"500px"`) passes through unchanged. |
@@ -286,6 +301,7 @@ Frames go in the shortcode body, one per line: `label | image`. The image is a `
 | `start`         | `1`             | Frame shown on load, 1-based.                                                                                    |
 | `loop`          | `restart`       | Play loop: `restart` jumps back to the first frame; `bounce` runs back and forth (the `variable` default).       |
 | `gif`           | `low`           | GIF download size: `low` (640px, 128 colours), `mid` (800px, 128), `hi` (1080px, 256), at most the photo's own width. 11 photos with a chart: about 1.7 / 2.6 / 5.3 MB. |
+| `title`, `title_sep` | `""`, `.`  | Bold hook before the caption. Same behavior as `img`.                                                           |
 | `caption`       | `""`            | Caption text. Same behavior as `img`.                                                                           |
 | `credit`        | `""` → italic "Undefined" | Same normalization as `img`.                                                                          |
 | `width`         | `100%`          | Same as `before_after`.                                                                                         |
@@ -549,7 +565,7 @@ Colours come from the `--chart-*` variables in `static/css/custom.css` (data in 
 | `height`      | `380px`   | Chart height (one record; a stack's height is the sum of its panels).                                 |
 | `name`        | `series`  | Download file name (CSV, PNG).                                                                        |
 | `follow`      | none      | `id` of a timelapse elsewhere on the page: a marker on the line jumps to the date of the frame shown; a click on the chart jumps the slider. For photos and chart in one figure, use the timelapse's `series` instead. |
-| `caption`, `credit`, `width`, `align`, `width_caption`, `align_caption` | as `img` | Same behaviour and defaults as `img` (`width` 100%). The caption is also the chart's screen-reader label. |
+| `title`, `title_sep`, `caption`, `credit`, `width`, `align`, `width_caption`, `align_caption` | as `img` | Same behaviour and defaults as `img` (`width` 100%). The caption is also the chart's screen-reader label. |
 
 <p class="sg-subheading">Stacked panels — <code>stack</code> + <code>panel</code></p>
 
@@ -649,7 +665,7 @@ Data is either a named-series object, `{ "meta": { "ytitle", "units" }, "series"
 | `height`      | `440px`        | Chart height.                                                                                         |
 | `legend`      | `left`         | `left` \| `right`: corner of the legend, at the top inside the plot; `right` when an early-year peak hides under it. |
 | `name`        | `ensemble`     | CSV file name.                                                                                        |
-| `caption`, `credit`, `width`, …   | as `img`       | Same as `timeseries`.                                                                    |
+| `title`, `caption`, `credit`, `width`, … | as `img` | Same as `timeseries`.                                                                    |
 
 <p class="sg-subheading"><code>highlight="Station 17"</code> — 50 named monthly series</p>
 
@@ -701,7 +717,7 @@ Data is the same as `ensemble` with `fold=year`: plain `[date, value]` arrays, d
 | `hlcolor`     | series 2–4     | Highlighted years' colours, comma list in their order (`hlcolor="--chart-navy"`).                     |
 | `height`      | `400px`        | Chart height.                                                                                         |
 | `name`        | `seasonal`     | Download file name (CSV, PNG).                                                                        |
-| `caption`, `credit`, `width`, …   | as `img`       | Same as `timeseries`.                                                                    |
+| `title`, `caption`, `credit`, `width`, … | as `img` | Same as `timeseries`.                                                                    |
 
 <p class="sg-subheading"><code>smooth=7 highlight="2026, 2010"</code> — 31 years of daily streamflow, two years against the usual range</p>
 

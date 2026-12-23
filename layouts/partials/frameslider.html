@@ -12,6 +12,8 @@
 {{ if and $series (not $fid) }}{{ $fid = printf "tl-%d" .ctx.Ordinal }}{{ end }}
 {{ $data := site.Data.images }}
 {{ $caption := .caption }}
+{{ $title := .title }}
+{{ $titleSep := .title_sep }}
 {{ $gifName := .gif_name | default "timelapse" }}
 {{ $gifRes := .gif | default "low" }}
 
@@ -174,12 +176,7 @@
   </div>
 
   <figcaption class="post-caption" style="width: {{ $widthCaption }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }}; text-align: {{ $alignCaption }};">
-    {{ with $caption }}
-      <span class="caption">{{ . }}</span>
-    {{ end }}
-    {{ if $caption }}
-      <span class="separator"> — </span>
-    {{ end }}
+    {{ partial "caption-text.html" (dict "title" $title "title_sep" $titleSep "caption" $caption) }}
     <span class="credit">©&nbsp;{{ if $creditIsUndefined }}<em>{{ $cleanCredit }}</em>{{ else }}{{ $cleanCredit }}{{ end }}</span>
   </figcaption>
 </figure>

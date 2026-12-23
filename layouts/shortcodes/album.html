@@ -21,7 +21,7 @@
               | "contain" (whole photo, panel-coloured bands). Default: cover.
     start     Photo shown first, 1-based. Default: 1.
   Params — shared with `img` (same behaviour/defaults as that shortcode):
-    caption, credit, width (default "70%"), align, width_caption, align_caption.
+    title, title_sep, caption, credit, width (default "70%"), align, width_caption, align_caption.
 */}}
 {{ $lang := site.Language.Lang }}
 {{ $caption := .Get "caption" | default "" }}
@@ -83,7 +83,7 @@
   </div>
 
   <figcaption class="post-caption" style="width: {{ $widthCaption }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }}; text-align: {{ $alignCaption }};">
-    {{ with $caption }}<span class="caption">{{ . }}</span><span class="separator"> — </span>{{ end }}
+    {{ partial "caption-text.html" (dict "title" ($.Get "title") "title_sep" ($.Get "title_sep") "caption" $caption) }}
     <span class="credit">©&nbsp;{{ if $creditIsUndefined }}<em>{{ $credit }}</em>{{ else }}{{ $credit }}{{ end }}</span>
   </figcaption>
 </figure>

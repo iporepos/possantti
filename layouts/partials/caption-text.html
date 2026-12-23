@@ -1,0 +1,27 @@
+{{/*
+  layouts/partials/caption-text.html — the text part of every figure caption, before the credit:
+  bold title, title separator, caption, then the " — " that leads into the credit.
+  Shared by img, album, before_after, the frame sliders and the charts.
+
+    {{ partial "caption-text.html" (dict "title" $title "title_sep" $titleSep "caption" $caption) }}
+
+  title      Bold hook phrase before the caption, for readers skimming the post. Default: none.
+  title_sep  Separator between title and caption. Default "." (as journals, with no figure
+             number). Trimmed, then punctuation (. : ; ,) sits on the title with a space after;
+             anything else ("|", "–", "—") gets a plain space each side. A title that already
+             ends in punctuation (". ? ! … : ;") keeps its own and takes no punctuation separator,
+             so "Is it?" does not become "Is it?." and "Done." does not become "Done..".
+  caption    Caption text. Default: none.
+*/}}
+{{ $title := strings.TrimSpace (.title | default "") }}
+{{ $caption := .caption | default "" }}
+{{ $sep := strings.TrimSpace (.title_sep | default ".") }}
+{{ if in (slice "." ":" ";" ",") $sep }}
+  {{ $sep = cond (findRE `[.?!…:;]$` $title) " " (printf "%s " $sep) }}
+{{ else }}
+  {{ $sep = printf " %s " $sep }}
+{{ end }}
+{{- with $title }}<span class="caption-title">{{ . }}</span>{{ end -}}
+{{- if and $title $caption }}<span class="title-separator">{{ $sep }}</span>{{ end -}}
+{{- with $caption }}<span class="caption">{{ . }}</span>{{ end -}}
+{{- if or $title $caption }}<span class="separator"> — </span>{{ end -}}

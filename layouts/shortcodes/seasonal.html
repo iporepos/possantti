@@ -42,7 +42,7 @@
     29 Feb is dropped (it has no slot on the common year). Linear axis only: the bands are stacked areas.
 
   Params — shared with `img` (same behaviour/defaults as that shortcode):
-    caption, credit, width (default "100%"), align, width_caption, align_caption.
+    title, title_sep, caption, credit, width (default "100%"), align, width_caption, align_caption.
 */}}
 {{ $id := printf "sea-%d" .Ordinal }}
 {{ $srcs := slice }}{{ range split (.Get "src") "," }}{{ $s := strings.TrimSpace . }}{{ with $.Page.Resources.Get $s }}{{ $s = .RelPermalink }}{{ end }}{{ $srcs = $srcs | append $s }}{{ end }}

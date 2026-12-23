@@ -65,7 +65,7 @@
               Default: "low".
 
   Params — shared with `img` (same behavior/defaults as that shortcode):
-    caption, credit, width (default "100%"), align, width_caption, align_caption.
+    title, title_sep, caption, credit, width (default "100%"), align, width_caption, align_caption.
 */}}
 {{ partial "frameslider.html" (dict
   "frames" .Inner
@@ -87,6 +87,8 @@
   "autoplay" (.Get "autoplay")
   "interval" (.Get "interval")
   "start" (.Get "start")
+  "title" (.Get "title")
+  "title_sep" (.Get "title_sep")
   "caption" (.Get "caption")
   "credit" (.Get "credit")
   "width" (.Get "width")

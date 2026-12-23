@@ -18,6 +18,8 @@
     position      Initial reveal position, 0-100. Default: "50" (centered).
 
   Params — shared with `img` (same behavior/defaults as that shortcode):
+    title          Bold hook phrase before the caption, as `img`. Default: "" (none).
+    title_sep      Separator between title and caption, as `img`. Default: ".".
     caption        Caption text. Default: "" (none).
     credit         Credit text. Any "(c)"/"©" already in the string is stripped; the
                    output is always prefixed with a single "©", defaulting to italic
@@ -36,6 +38,8 @@
   "after" (.Get "after")
   "before_label" (.Get "before_label")
   "after_label" (.Get "after_label")
+  "title" (.Get "title")
+  "title_sep" (.Get "title_sep")
   "caption" (.Get "caption")
   "credit" (.Get "credit")
   "width" (.Get "width")

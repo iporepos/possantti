@@ -50,14 +50,17 @@
 {{/* Resolve caption + credit */}}
 {{/* ---------------------------------- */}}
 
+{{ $defaultTitle := "" }}
 {{ $defaultCaption := "" }}
 {{ $defaultCredit := "" }}
 
 {{ if $hasKey }}
+  {{ with $img.title }}{{ $defaultTitle = index . $lang | default (index . "en") }}{{ end }}
   {{ $defaultCaption = index $img.caption $lang | default (index $img.caption "en") }}
   {{ $defaultCredit = index $img.credit $lang | default (index $img.credit "en") }}
 {{ end }}
 
+{{ $title := .title | default $defaultTitle }}
 {{ $caption := .caption | default $defaultCaption }}
 
 {{/* No alt given: fall back to the caption (every figure on the site has one),
@@ -142,13 +145,7 @@
 
   <figcaption class="post-caption" style="width: {{ $widthCaption }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }}; text-align: {{ $alignCaption }};">
 
-    {{ with $caption }}
-      <span class="caption">{{ . }}</span>
-    {{ end }}
-
-    {{ if $caption }}
-      <span class="separator"> — </span>
-    {{ end }}
+    {{ partial "caption-text.html" (dict "title" $title "title_sep" .title_sep "caption" $caption) }}
 
     <span class="credit">©&nbsp;{{ if $creditIsUndefined }}<em>{{ $cleanCredit }}</em>{{ else }}{{ $cleanCredit }}{{ end }}</span>
 

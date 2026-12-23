@@ -55,6 +55,8 @@
 {{ $beforeLabel := .before_label | default "Before" }}
 {{ $afterLabel := .after_label | default "After" }}
 {{ $caption := .caption }}
+{{ $title := .title }}
+{{ $titleSep := .title_sep }}
 
 {{/* No alt in images.yaml: "<label>: <caption>", so the two images differ. */}}
 {{ with $caption | plainify }}
@@ -138,12 +140,7 @@
   </div>
 
   <figcaption class="post-caption" style="width: {{ $widthCaption }}; margin-left: {{ $marginLeft }}; margin-right: {{ $marginRight }}; text-align: {{ $alignCaption }};">
-    {{ with $caption }}
-      <span class="caption">{{ . }}</span>
-    {{ end }}
-    {{ if $caption }}
-      <span class="separator"> — </span>
-    {{ end }}
+    {{ partial "caption-text.html" (dict "title" $title "title_sep" $titleSep "caption" $caption) }}
     <span class="credit">©&nbsp;{{ if $creditIsUndefined }}<em>{{ $cleanCredit }}</em>{{ else }}{{ $cleanCredit }}{{ end }}</span>
   </figcaption>
 </figure>

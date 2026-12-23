@@ -41,7 +41,7 @@
                  slider to the nearest frame. Default: none.
 
   Params — shared with `img` (same behaviour/defaults as that shortcode):
-    caption, credit, width (default "100%"), align, width_caption, align_caption.
+    title, title_sep, caption, credit, width (default "100%"), align, width_caption, align_caption.
 */}}
 {{/* one record: the shortcode's own params make the single panel (height 0 = fill the chart) */}}
 {{ $lines := partial "timeseries-lines.html" (dict "page" .Page "src" (.Get "src") "labels" (.Get "labels") "color" (.Get "color")) }}

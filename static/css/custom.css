@@ -1041,6 +1041,11 @@ html.dark {
   color: #888;
 }
 
+/* img `title`: bold hook phrase before the caption, for readers skimming the post */
+.post-caption .caption-title {
+  font-weight: 700;
+}
+
 /* Separator spacing */
 .wrapper.post .post-featured figcaption.post-caption .separator {
   margin: 0 0.2rem;

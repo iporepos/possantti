@@ -6,6 +6,11 @@
     src            Image URL (absolute or site-relative). Required unless `key` is set.
     key            Lookup key into data/images.yaml (site.Data.images) — supplies src/alt/caption/credit/width
                    as fallbacks, each overridable by the params below. Required unless `src` is set.
+    title          Bold hook phrase shown before the caption, so a reader skimming the post gets the
+                   point of the figure at a glance. Default: "" (none), or the key's title from images.yaml.
+    title_sep      Separator between title and caption. Punctuation (". : ; ,") sits on the title with
+                   a space after; anything else ("|", "–", "—") is padded with a space on each side.
+                   Spaces passed in are dropped. Default: "." (as journals, with no figure number).
     caption        Caption text. Default: "" (none), or the key's caption from images.yaml.
     credit         Credit text. Any "(c)"/"©" already in the string is stripped; the output is always
                    prefixed with a single "©", defaulting to italic "Undefined" when empty.
@@ -22,6 +27,8 @@
 {{ partial "img.html" (dict
   "key" (.Get "key")
   "src" (.Get "src")
+  "title" (.Get "title")
+  "title_sep" (.Get "title_sep")
   "caption" (.Get "caption")
   "credit" (.Get "credit")
   "alt" (.Get "alt")

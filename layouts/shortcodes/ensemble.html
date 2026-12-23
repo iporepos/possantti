@@ -32,7 +32,7 @@
     name         CSV file name. Default: ensemble.
 
   Params — shared with `img` (same behaviour/defaults as that shortcode):
-    caption, credit, width (default "100%"), align, width_caption, align_caption.
+    title, title_sep, caption, credit, width (default "100%"), align, width_caption, align_caption.
 */}}
 {{ $id     := printf "ens-%d" .Ordinal }}
 {{ $fold   := eq (printf "%v" (.Get "fold")) "year" }}
