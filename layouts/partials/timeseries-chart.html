@@ -36,7 +36,7 @@
   const PD = P.map((_, i) => D.filter((_, j) => S[j].i === i));
   const multi = P.some(q => q.lines.length > 1);                // a legend, above the plot
   const name = s => (s.q.lines.length > 1 && s.label) || s.q.ytitle || s.label || `value ${S.indexOf(s) + 1}`;
-  const colOf = (s, p) => s.color || (s.q.type === "bar" ? p.bar : p.series[s.k % p.series.length] || p.line);
+  const colOf = (s, p) => tsColor(s.color) || (s.q.type === "bar" ? p.bar : p.series[s.k % p.series.length] || p.line);
   const el = document.getElementById("{{ $id }}");
   const title = q => [q.ytitle, q.units && `(${q.units})`].filter(Boolean).join(" ");
   const t = row => +new Date(row[0]);

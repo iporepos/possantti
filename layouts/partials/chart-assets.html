@@ -26,6 +26,8 @@
     tsRes, tsStamp the data's time resolution (month | day | time) and a readable date at it
     tsPNG      PNG download of a chart (2x, page background, no zoom slider); tsBg, tsSave its parts
     tsVal      readout value: page number format plus units, when the chart has any
+    tsColor    a `color` param value: a --chart-* variable name ("--chart-navy") is read from the
+               CSS on every call, so it follows dark mode; anything else (hex, rgb) is kept
 */}}
 <script defer id="echarts-js" src="{{ "js/vendor/echarts-5.6.0/echarts.min.js" | relURL }}"></script>
 <script>
@@ -70,6 +72,8 @@
              series: [v("line"), v("series2"), v("series3"), v("series4")],   // lines of a multi-record panel
              muted: v("muted"), hot: v("hot"), tip: v("tip-bg"), edge: v("tip-border"), font: v("font") };
   };
+  window.tsColor = c => c && c.startsWith("--")
+    ? getComputedStyle(document.documentElement).getPropertyValue(c).trim() : c;
   // numbers in the page language (en-gb 1,234.5; pt-br 1.234,5); CSV downloads keep plain dots
   const nf = new Intl.NumberFormat(document.documentElement.lang || undefined, { maximumFractionDigits: 3 });
   window.tsNum = v => v == null || v === "" || isNaN(v) ? "–" : nf.format(v);

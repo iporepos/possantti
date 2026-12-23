@@ -542,7 +542,7 @@ Colours come from the `--chart-*` variables in `static/css/custom.css` (data in 
 | `logmin`      | auto      | Bottom of the Y axis in log scale, e.g. `0.1`. Default: the power of ten under the smallest positive value, so zero flows don't break the axis. |
 | `download`    | `true`    | `false` hides the CSV download.                                                                       |
 | `png`         | `true`    | `false` hides the PNG (image) download.                                                               |
-| `color`       | accent    | Line colour, plain hex or rgb (ECharts can't read CSS `light-dark()`); with several `src`, a comma list of plain hex. Default: the site accent, then `--chart-series2`…`4` for the next lines: logo colours, moss, indigo and olive (khaki, lavender and sand in dark mode). |
+| `color`       | accent    | Line colour, plain hex or rgb (ECharts can't read CSS `light-dark()`); with several `src`, a comma list of plain hex or `--chart-*` names, which follow dark mode (an empty slot keeps the default: `color=", --chart-navy"`). Default: the site accent, then `--chart-series2`…`4` for the next lines: logo colours, moss, indigo and olive (khaki, lavender and sand in dark mode). |
 | `fill`        | `0.12`    | Area opacity under the line; `0` by default with several `src` (fills would overlap).                  |
 | `height`      | `380px`   | Chart height (one record; a stack's height is the sum of its panels).                                 |
 | `name`        | `series`  | Download file name (CSV, PNG).                                                                        |
@@ -692,7 +692,9 @@ Data is the same as `ensemble` with `fold=year`: plain `[date, value]` arrays, d
 | `highlight`   | none           | Years on top, comma list: `"2026, 2024"`, or `"2026 Catsul, 2023 Ponta dos Coatis"` with several records. Colours `--chart-series2`…`4` in order (logo moss, indigo, olive; khaki, lavender, sand in dark mode). Up to three read well. |
 | `ytitle`, `units` | none       | Y-axis title "ytitle (units)"; the units also follow the hover values.                                |
 | `download`, `png` | `true`     | `false` hides the CSV / PNG download.                                                                 |
-| `color`       | accent         | Line and band colour, plain hex or rgb.                                                               |
+| `color`       | accent         | Line and band colour, plain hex or rgb, or a `--chart-*` name that follows dark mode (`color="--chart-bar"`: the rainfall lilac). |
+| `linecolor`   | `color`        | The line alone, when it should be stronger than the bands (`linecolor="--chart-bar-deep"`).          |
+| `hlcolor`     | series 2–4     | Highlighted years' colours, comma list in their order (`hlcolor="--chart-navy"`).                     |
 | `height`      | `400px`        | Chart height.                                                                                         |
 | `name`        | `seasonal`     | Download file name (CSV, PNG).                                                                        |
 | `caption`, `credit`, `width`, …   | as `img`       | Same as `timeseries`.                                                                    |

@@ -24,9 +24,13 @@
                  compared with the other years. Up to three read well. Default: none.
     ytitle, units  Y-axis title "ytitle (units)"; the units also follow the values in the hover box.
     download, png  false hides the CSV / PNG download. Default: true.
-    color        Line and band colour, plain hex or rgb. Default: the site accent (--chart-line).
-                 Highlighted years take --chart-series2, 3, 4 in order (logo moss, indigo, olive;
-                 khaki, lavender, sand in dark mode), then the hot colour.
+    color        Line and band colour, plain hex or rgb, or a --chart-* name that follows dark mode
+                 (color="--chart-bar": the rainfall lilac). Default: the site accent (--chart-line).
+    linecolor    The line's own colour, when it should be stronger than the bands (same forms as
+                 color: linecolor="--chart-bar-deep"). Default: color.
+    hlcolor      Colours of the highlighted years, comma list in their order (hex or --chart-*
+                 names; an empty slot keeps the default). Default: --chart-series2, 3, 4 (logo moss,
+                 indigo, olive; khaki, lavender, sand in dark mode), then the hot colour.
     height       Chart height. Default: 400px.
     name         Download file name (CSV, PNG). Default: seasonal.
     29 Feb is dropped (it has no slot on the common year). Linear axis only: the bands are stacked areas.
@@ -92,10 +96,12 @@
   const fmt = v => v == null ? "–" : nf.format(v), val = v => v == null ? "–" : fmt(v) + (units ? " " + units : "");
 
   const el = document.getElementById("{{ $id }}"), color = "{{ .Get "color" }}";
+  const lcolor = "{{ .Get "linecolor" }}";
+  const HLC = {{ .Get "hlcolor" | default "" }}.split(",").map(c => c.trim());
   let c = null, ctl = null;
   const build = () => {
     const narrow = tsNarrow(el), p = tsPal(), { left, right, panel, axis, ylabel, yname, text, tip } = tsLook(p, narrow);
-    const hi = color || p.line, hc = k => p.series[k + 1] || p.hot;
+    const hi = tsColor(color) || p.line, hc = k => tsColor(HLC[k]) || p.series[k + 1] || p.hot;
     ctl?.row.classList.toggle("narrow", narrow);
     const series = [];
     // bands: a transparent base at the low percentile, the band stacked on it (high - low), widest first
@@ -107,8 +113,9 @@
                     lineStyle: { opacity: 0 }, areaStyle: { color: hi, opacity: op },
                     data: xs.map((x, i) => { const [a, b] = stats[i].b[k]; return [px(x), a == null ? null : r3(b - a)]; }) });
     });
-    series.push({ type: "line", name: CEN, data: xs.map((x, i) => [px(x), stats[i].c]), color: hi, z: 5,
-                  symbol: monthly ? "circle" : "none", symbolSize: 5, lineStyle: { color: hi, width: 2.4 } });
+    const lc = tsColor(lcolor) || hi;
+    series.push({ type: "line", name: CEN, data: xs.map((x, i) => [px(x), stats[i].c]), color: lc, z: 5,
+                  symbol: monthly ? "circle" : "none", symbolSize: 5, lineStyle: { color: lc, width: 2.4 } });
     HLS.forEach((h, k) => series.push({ type: "line", name: h, data: xs.map((x, i) => [px(x), hlv[k][i]]), color: hc(k), z: 6 + k,
                           symbol: monthly ? "circle" : "none", symbolSize: 4, lineStyle: { color: hc(k), width: 1.8 } }));
     const legendData = [CEN, ...HLS,
