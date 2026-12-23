@@ -533,8 +533,10 @@ html.dark .carousel-item {
   position: relative;
   width: 30px;
   height: 30px;
+  box-sizing: border-box;          /* the border stays inside the 30px the rail alignment counts on */
   padding: 0;
-  border: 0;
+  border: 1.5px solid currentColor; /* square frame, takes the hover / playing colour */
+  border-radius: 0;
   background: none;
   color: inherit;
   cursor: pointer;
@@ -543,7 +545,7 @@ html.dark .carousel-item {
 .fs-play[aria-pressed="true"] { color: var(--chart-line); }
 .fs-play:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
 /* Play triangle, drawn with borders so it doesn't depend on a font glyph. */
@@ -569,13 +571,14 @@ html.dark .carousel-item {
   transform: translate(-150%, -50%);
 }
 
-/* Timelapse with a chart (`series`): the slider rail lines up with the plot area above it,
-   so the handle sits right under the marker. Rail start = margin + 30px play + 8px gap + 10px
-   track padding = the chart's left margin (72px; 54px narrow, tsLook); rail end = margin + 10px
-   = its right margin (18px; 10px narrow). Tight under the chart, which draws no date labels. */
-.frameslider.has-chart .fs-controls { margin: 2px 8px 0 24px; }
-.frameslider.has-chart.fs-narrow .fs-controls { margin-left: 6px; margin-right: 0; }
-.frameslider.has-chart .fs-chart { margin-top: 10px; }
+/* Timelapse with a chart (`series`): the play button sits at the photo's left edge and the slider
+   rail lines up with the plot area above it, so the handle sits right under the marker. Rail start
+   = 30px play + gap + 10px track padding = the chart's left margin (72px: gap 32; 54px narrow:
+   gap 14; tsLook); rail end = -10px margin + 10px track padding = the photo's right edge, where
+   the plot ends too (no right margin in a timelapse). Tight under the chart, which draws no date labels. */
+.frameslider.has-chart .fs-controls { margin: 2px -10px 0 0; gap: 32px; }
+.frameslider.has-chart.fs-narrow .fs-controls { gap: 14px; }
+.frameslider.has-chart .fs-chart { margin-top: 0; }   /* the gap to the photo is the plot top (15px, TOP in timeseries-chart.html) */
 
 .fs-track {
   flex: 1;
@@ -688,8 +691,8 @@ html.dark .carousel-item {
   --chart-axis: #6b7886;       /* axis lines, ticks, tick labels, control row */
   --chart-text: #434648;       /* axis titles, tooltips, median line */
   --chart-line: var(--accent); /* single record, ensemble highlight */
-  --chart-bar: #9583c6;        /* bar panels (rainfall): lilac */
-  --chart-bar-deep: #5e43a8;   /* a stronger lilac, for a line over lilac bands */
+  --chart-bar: #8a83c6;        /* bar panels (rainfall): blue-leaning lilac */
+  --chart-bar-deep: #4d43a8;   /* a stronger lilac, for a line over lilac bands */
   --chart-muted: #7b8794;      /* ensemble background series */
   --chart-hot: #c2571a;        /* ensemble series under the cursor */
   /* 2nd-4th line of a multi-record timeseries (1st: --chart-line, the accent): logo colours
@@ -708,8 +711,8 @@ html.dark {
   --chart-grid: #262935;
   --chart-axis: #767f87;
   --chart-text: #babdc4;
-  --chart-bar: #9d90d6;
-  --chart-bar-deep: #cfc4ff;
+  --chart-bar: #9190d6;
+  --chart-bar-deep: #c5c4ff;
   --chart-muted: #8a929b;
   --chart-hot: #ff9a5c;
   --chart-series2: #cbc9ac;    /* logo khaki, lavender, sand */
@@ -725,8 +728,8 @@ html.dark {
     --chart-grid: #262935;
     --chart-axis: #767f87;
     --chart-text: #babdc4;
-    --chart-bar: #9d90d6;
-    --chart-bar-deep: #cfc4ff;
+    --chart-bar: #9190d6;
+    --chart-bar-deep: #c5c4ff;
     --chart-muted: #8a929b;
     --chart-hot: #ff9a5c;
     --chart-series2: #cbc9ac;    /* logo khaki, lavender, sand */
@@ -779,6 +782,9 @@ html.dark {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
+
+/* Timeseries reset, first in the control row: clears the legend highlight, back to the opening window. */
+.ts-ctl button.ts-reset { display: flex; }
 
 /* Ensemble hover readout (the series under the cursor and its nearest value). */
 .ts-tip {
