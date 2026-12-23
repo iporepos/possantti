@@ -88,6 +88,100 @@ An empty/missing credit falls back to italic "Undefined"; an existing `(c)` or `
 
 {{< img key="basin_map" >}}
 
+## album
+
+Several photos in one figure, like an Instagram post: one photo at a time, swiped on touch screens, stepped with the side arrows, the dots or the arrow keys; one caption for all. Past 5 photos the dots shrink toward the ends, as on Instagram: 3 full-size dots around the photo shown, then a smaller and a tiny one on each side. `layouts/shortcodes/album.html` + `static/js/album.js` (no library: a sideways-scrolling track that snaps one photo at a time).
+
+Photos go in the shortcode body, one per line: `image` or `image | alt`. The image is a `data/images.yaml` key (which also brings its alt text), a page-bundle file, a site path or a URL. Without an alt, each photo gets "Photo n / N: caption".
+
+<p class="sg-subheading">Parameters</p>
+
+| Param           | Default         | Description                                                                                                      |
+|-----------------|-----------------|------------------------------------------------------------------------------------------------------------------|
+| `ratio`         | `auto`          | Frame shape: `auto` (the first photo's), or `w:h` such as `1:1`, `4:5`, `3:2`. Setting it avoids a jump in height while the first photo loads. |
+| `fit`           | `cover`         | Photos of another shape: `cover` crops them to the frame (as Instagram does); `contain` shows them whole, on panel-coloured bands. |
+| `start`         | `1`             | Photo shown first, 1-based.                                                                                      |
+| `caption`       | `""`            | One caption for the whole album. Same behavior as `img`.                                                        |
+| `credit`        | `""` → italic "Undefined" | Same normalization as `img`.                                                                          |
+| `width`         | `70%`           | Same as `img`.                                                                                                   |
+| `align`         | `left`          | Same as `img`.                                                                                                   |
+| `width_caption` | mirrors `width` | Same as `img`.                                                                                                   |
+| `align_caption` | `left`          | Same as `img`.                                                                                                   |
+
+<p class="sg-subheading">Default — keys from <code>data/images.yaml</code>, the first photo's shape</p>
+
+```text
+{{</* album caption="..." credit="..." */>}}
+Photo_Possantti_2025_c
+Photo_Possantti_2025_d
+Photo_Possantti_2025_e
+{{</* /album */>}}
+```
+
+{{< album caption="Lake Guaíba, Porto Alegre, 2025: ripples in the fall and the winter, reflections in the fall." credit="Iporã Possantti" >}}
+Photo_Possantti_2025_c
+Photo_Possantti_2025_d
+Photo_Possantti_2025_e
+{{< /album >}}
+
+<p class="sg-subheading">Many photos — the dots shrink toward the ends</p>
+
+```text
+{{</* album ratio="4:3" caption="..." credit="..." */>}}
+Photo_Possantti_2023_a
+...nine photos...
+Photo_Possantti_2026_mato-fino_b
+{{</* /album */>}}
+```
+
+{{< album ratio="4:3" caption="Water, 2023–2026: Garapiá Falls, the Morro do Osso and Borussia creeks, the creek at Cave Park, Lake Guaíba and Mato Fino Falls." credit="Iporã Possantti" >}}
+Photo_Possantti_2023_a
+Photo_Possantti_2023_b
+Photo_Possantti_2024_a
+Photo_Possantti_2024_c
+Photo_Possantti_2025_a
+Photo_Possantti_2025_c
+Photo_Possantti_2025_d
+Photo_Possantti_2025_e
+Photo_Possantti_2026_mato-fino_b
+{{< /album >}}
+
+<p class="sg-subheading"><code>ratio="1:1"</code> — square frame, photos cropped to fill it</p>
+
+```text
+{{</* album ratio="1:1" width=50 caption="..." credit="..." */>}}
+Photo_Possantti_2023_a
+Photo_Possantti_2023_b
+Photo_Possantti_2024_a
+Photo_Possantti_2024_c
+{{</* /album */>}}
+```
+
+{{< album ratio="1:1" width=50 caption="Garapiá Falls (2023), Morro do Osso Creek and the creek at Borussia Hill (2024)." credit="Iporã Possantti" >}}
+Photo_Possantti_2023_a
+Photo_Possantti_2023_b
+Photo_Possantti_2024_a
+Photo_Possantti_2024_c
+{{< /album >}}
+
+<p class="sg-subheading"><code>ratio="1:1" fit="contain"</code> — the same, whole photos on bands</p>
+
+```text
+{{</* album ratio="1:1" fit="contain" width=50 caption="..." credit="..." */>}}
+Photo_Possantti_2023_a
+Photo_Possantti_2023_b
+Photo_Possantti_2024_a
+Photo_Possantti_2024_c
+{{</* /album */>}}
+```
+
+{{< album ratio="1:1" fit="contain" width=50 caption="Garapiá Falls (2023), Morro do Osso Creek and the creek at Borussia Hill (2024)." credit="Iporã Possantti" >}}
+Photo_Possantti_2023_a
+Photo_Possantti_2023_b
+Photo_Possantti_2024_a
+Photo_Possantti_2024_c
+{{< /album >}}
+
 ## before_after
 
 Drag-to-reveal comparison slider (e.g. draft vs. final, before vs. after treatment). Pure CSS clip-path reveal + a small JS drag/keyboard handler — no external library. `layouts/shortcodes/before_after.html` → `layouts/partials/before-after.html`.
