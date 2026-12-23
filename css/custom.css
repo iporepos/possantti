@@ -255,6 +255,7 @@ html.dark .carousel-item {
 
 .baf-stage {
   position: relative;
+  isolation: isolate; /* keeps the handle and tags' z-index inside, below the sticky navbar (z-index 3) */
   overflow: hidden;
   border-radius: 0;
   cursor: ew-resize;
@@ -384,6 +385,7 @@ html.dark .carousel-item {
 }
 .album-stage {
   position: relative;
+  isolation: isolate; /* keeps the arrows' z-index inside, below the sticky navbar */
 }
 .album-track {
   display: flex;
@@ -687,6 +689,7 @@ html.dark .carousel-item {
   --chart-text: #434648;       /* axis titles, tooltips, median line */
   --chart-line: var(--accent); /* single record, ensemble highlight */
   --chart-bar: #9583c6;        /* bar panels (rainfall): lilac */
+  --chart-bar-deep: #5e43a8;   /* a stronger lilac, for a line over lilac bands */
   --chart-muted: #7b8794;      /* ensemble background series */
   --chart-hot: #c2571a;        /* ensemble series under the cursor */
   /* 2nd-4th line of a multi-record timeseries (1st: --chart-line, the accent): logo colours
@@ -695,6 +698,7 @@ html.dark .carousel-item {
   --chart-series2: #414640;
   --chart-series3: #5b6c9b;
   --chart-series4: #8f8d6a;
+  --chart-navy: #1f3fa6;       /* a vivid navy, for a record that must not read as the accent */
   --chart-tip-bg: #fff;
   --chart-tip-border: #d9d5cc;
   --chart-font: 'Source Sans 3', sans-serif;
@@ -705,11 +709,13 @@ html.dark {
   --chart-axis: #767f87;
   --chart-text: #babdc4;
   --chart-bar: #9d90d6;
+  --chart-bar-deep: #cfc4ff;
   --chart-muted: #8a929b;
   --chart-hot: #ff9a5c;
   --chart-series2: #cbc9ac;    /* logo khaki, lavender, sand */
   --chart-series3: #d6dbf5;
   --chart-series4: #cebb9c;
+  --chart-navy: #8c9cff;
   --chart-tip-bg: #1b1d25;
   --chart-tip-border: #4a4d56;
 }
@@ -720,11 +726,13 @@ html.dark {
     --chart-axis: #767f87;
     --chart-text: #babdc4;
     --chart-bar: #9d90d6;
+    --chart-bar-deep: #cfc4ff;
     --chart-muted: #8a929b;
     --chart-hot: #ff9a5c;
     --chart-series2: #cbc9ac;    /* logo khaki, lavender, sand */
     --chart-series3: #d6dbf5;
     --chart-series4: #cebb9c;
+    --chart-navy: #8c9cff;
     --chart-tip-bg: #1b1d25;
     --chart-tip-border: #4a4d56;
     }
