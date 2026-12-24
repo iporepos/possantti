@@ -18,7 +18,7 @@ project_domain: "Hydrology"
 project_category: "Scientific Illustration"
 project_status: "on-going"
 project_tools: ["Inkscape", "Blender", "Python", "QGIS", "LaTeX", "Cloudflare"]
-project_team: ["Günter Blöschl, Murugesu Sivapalan, Peter Troch (authors)", "Pedro Chaffe, Alberto Viglione, Ralf Merz (reviewers)", "Carolina Rezende Fachin (software developer)", "Mariana Froner (illustrator, technical support, early project phase)"]
+project_team: ["Günter Blöschl, Murugesu Sivapalan, Peter Troch (authors)", "Pedro Chaffe, Alberto Viglione, Ralf Merz (reviewers)"]
 categories: ["projects"]
 tags: ["illustration", "textbook", "hydrology", "3D rendering", "Wiley", "open source"] 
 ---
