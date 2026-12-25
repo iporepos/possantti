@@ -131,6 +131,16 @@
 - id: "single.table_of_contents"
   translation: "Sumário"
 
+## SIDEBAR ##
+- id: "sidebar.toggle"
+  translation: "Mostrar ou ocultar a barra lateral"
+
+- id: "sidebar.next"
+  translation: "Próxima"
+
+- id: "sidebar.previous"
+  translation: "Anterior"
+
 ## FOOTER ##
 - id: "footer.go_to_top"
   translation: "Ir para cima"

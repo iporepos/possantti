@@ -67,7 +67,7 @@ $bold-weight: 600;
 // $black-weight: 900; // uncomment if necessary
 
 //////////////// 4.Responsive design (media queries) /////////////////
-$wide-size: 1260px; // navbar's rendered max-width = $wide-size - 60px = 1200px, matching .blog-container's max-width (projects/blog grid)
+$wide-size: 1260px; // used by the theme's navbar; ours spans the window (_custom.scss)
 $narrow-size: 720px;
 
 // Padding unit
@@ -104,6 +104,7 @@ $on-widescreen: 1152px;
 @import "dark";
 @import "listpage";
 @import "custom";
+@import "sidebar";
 
 {{ with .Site.Params.goToTop }}
 @import "goToTop";

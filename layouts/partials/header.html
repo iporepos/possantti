@@ -71,6 +71,16 @@
                 {{ partial "svgs/sun.svg" (dict "height" 21 "width" 21 "class" "mode-sunny" "title" "LIGHT") . }}
                 {{ partial "svgs/sun.svg" (dict "height" 21 "width" 21 "class" "mode-moon" "title" "DARK") . }}
             </a>
+            {{/* Shows / hides the sidebar (layouts/partials/sidebar.html), on pages that have one */}}
+            {{ if .Params.sidebar }}
+            <button id="sidebar-toggle" type="button" aria-controls="page-sidebar" aria-expanded="true" aria-label="{{ T "sidebar.toggle" }}" title="{{ T "sidebar.toggle" }}">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><rect class="pane" x="15" y="4.5" width="6" height="15"/></svg>
+            </button>
+            <script>
+                // a closed sidebar stays closed on the next page: set before the page is drawn, so it doesn't flash
+                try { if (localStorage.getItem("sidebar") === "closed") document.documentElement.dataset.sidebar = "closed"; } catch {}
+            </script>
+            {{ end }}
         </div>
     </nav>
 </div>

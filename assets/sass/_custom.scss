@@ -349,14 +349,14 @@ html.dark .navbar .menu {
 }
 
 @media screen and (min-width: $on-tablet) {
-  // Wide width: the navbar line, the home carousel and the projects/blog grids
-  // all span min(1200px, window - 2 x 30px) (see static/css/custom.css).
+  // The navbar spans the whole window, 30px from each edge, so the sidebar button sits over the
+  // sidebar (_sidebar.scss). The home carousel and the projects/blog grids keep their own width,
+  // min(1200px, window - 2 x 30px) (see static/css/custom.css).
   .navbar {
     box-sizing: border-box;
     width: calc(100% - #{$spacing-full * 2});
-    max-width: $wide-size - $spacing-full * 2;
-    // No side inset, so the logo (left) and the last menu item (right) sit
-    // exactly on the grid's edges; the theme adds .3rem padding + 1rem logo margin.
+    max-width: none;
+    // No side inset of its own; the theme adds .3rem padding + 1rem logo margin.
     padding-left: 0;
     padding-right: 0;
     position: sticky;

@@ -1,0 +1,45 @@
+{{/*
+  layouts/partials/sidebar.html — the bar on the right of a reading page.
+
+  On when the page's `sidebar` param is true: set in its header, or for a whole area in the
+  `cascade` of the area's _index.md (a page's own header wins). Off when nothing is set.
+
+  Blocks, each left out when it has nothing to show:
+    .sb-here   where I am: the headings of this page; static/js/sidebar.js marks the one being read
+    .sb-go     where I can go: for the guide, all its pages (by `weight`, under their `group`)
+  A map of the linked pages is planned as a third block, below .sb-go.
+
+  A full-height panel on the window's right edge, in the free space beside the centred text, so opening
+  and closing it never moves the text. The
+  button is in header.html; closed = <html data-sidebar="closed">, remembered in the browser.
+  Windows under 1240px have no margin for it: there the "Outline" box at the top of the page
+  (toc.html) stands in for .sb-here, and .sb-go comes after the text. Styles: assets/sass/_sidebar.scss.
+*/}}
+{{ $page := . }}
+{{ $toc := .TableOfContents | replaceRE ` id="TableOfContents"` "" }}
+{{ $hasToc := in $toc "<li>" }}
+{{ $go := slice }}
+{{ if eq .Section "guide" }}{{ $go = .CurrentSection.RegularPages.ByWeight }}{{ end }}
+
+<aside id="page-sidebar" class="sidebar{{ if not $go }} no-go{{ end }}">
+  <div class="sb-in">
+    {{ if $hasToc }}
+    <div class="sb-here">
+      <p class="sb-title"><a href="#" title="{{ T "footer.go_to_top" }}">{{ T "single.table_of_contents" }}</a></p>
+      {{ $toc | safeHTML }}
+    </div>
+    {{ end }}
+    {{ with $go }}
+    <nav class="sb-go" aria-label="{{ $page.CurrentSection.Title }}">
+      <p class="sb-title"><a href="{{ $page.CurrentSection.RelPermalink }}"{{ if eq $page $page.CurrentSection }} aria-current="page"{{ end }}>{{ $page.CurrentSection.Title }}</a></p>
+      {{ $group := "" }}
+      <ul>
+        {{ range . }}
+        {{ if ne .Params.group $group }}{{ $group = .Params.group }}<li class="sb-group">{{ $group }}</li>{{ end }}
+        <li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+    {{ end }}
+  </div>
+</aside>

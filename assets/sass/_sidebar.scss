@@ -1,0 +1,174 @@
+// Sidebar of reading pages (layouts/partials/sidebar.html), its navbar button, and the
+// previous / next links after the text (page-nav.html).
+
+$sidebar-from: 1240px; // narrowest window with room beside the 660px text
+
+.sidebar,
+.page-nav {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: $fs-sm;
+  line-height: 1.4;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    &:hover { color: var(--accent); }
+  }
+}
+
+.sidebar {
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    margin: 0;
+    padding: 0;
+  }
+  li a {
+    display: block;
+    padding: 0.2rem 0 0.2rem 0.75rem;
+    border-left: 2px solid transparent;
+    overflow-wrap: anywhere;
+  }
+  code {
+    font-size: 0.95em;
+    padding: 0;
+    background: none;
+    color: inherit;
+  }
+  a.on,
+  li a[aria-current="page"] {
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+  .sb-title {
+    margin: 0 0 0.35rem;
+    font-weight: $bold-weight;
+  }
+  .sb-group {
+    margin: 0.6rem 0 0.1rem;
+    padding-left: 0.75rem;
+    font-size: $fs-xs;
+    color: $gray;
+  }
+  .sb-go .sb-title + ul > .sb-group:first-child { margin-top: 0; }
+}
+
+// Without the margin (phones, tablets, narrow windows): the outline box at the top of the page
+// stands in for .sb-here, and .sb-go follows the text.
+@media (max-width: #{$sidebar-from - 1px}) {
+  #sidebar-toggle,
+  .sidebar .sb-here,
+  .sidebar.no-go { display: none; }
+
+  .sidebar {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid $bloquote-border;
+    font-size: $fs-base;
+  }
+  .sidebar li a {   // finger-sized rows
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+}
+
+@media (min-width: $sidebar-from) {
+  .has-sidebar .toc { display: none; }
+
+  // a panel on the window's right edge, full height, under the navbar. It takes the free space
+  // beside the centred text, up to 340px, so the text never has to move
+  :root { --sidebar-w: clamp(250px, calc((100vw - 660px) / 2 - 40px), 340px); }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2; // the navbar is 3
+    box-sizing: border-box;
+    width: var(--sidebar-w);
+    padding-top: 53px; // the navbar's height
+    border-left: 1px solid $bloquote-border;
+    background-color: rgba(0, 0, 0, 0.025);
+  }
+  .sb-in {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 1.5rem 30px 2rem 1.5rem; // 30px: in line with the navbar's right edge
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  // the go-to-top button stays clear of the open panel; without room between it and the text it is
+  // left out, and the "Outline" title goes to the top instead
+  html:not([data-sidebar="closed"]) body:has(.sidebar) #totop {
+    right: calc(var(--sidebar-w) + 25px);
+    @media (max-width: 1539px) { display: none; }
+  }
+
+  .sb-here + .sb-go {
+    margin-top: 1.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid $bloquote-border;
+  }
+  .sb-here li li a { padding-left: 1.5rem; }
+  .sb-here li li li a { padding-left: 2.25rem; }
+  .sb-here.fold li:not(.open) > ul { display: none; }
+
+  html[data-sidebar="closed"] .sidebar { display: none; }
+
+  #sidebar-toggle {
+    display: flex;
+    margin-left: 0.8rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $black;
+    opacity: 0.7;
+    cursor: pointer;
+    &:hover { opacity: 1; }
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .pane { fill: currentColor; fill-opacity: 0.35; }
+  }
+  html[data-sidebar="closed"] #sidebar-toggle .pane { fill: none; }
+}
+
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  font-size: $fs-base;
+
+  small {
+    display: block;
+    font-size: $fs-xs;
+    color: $gray;
+  }
+  a[rel="next"] {
+    margin-left: auto;
+    text-align: right;
+  }
+}
+
+@mixin sidebar-dark {
+  .sidebar .sb-group,
+  .page-nav small { color: $dark-gray; }
+  .sidebar,
+  .sb-here + .sb-go { border-color: $dark-bloquote-border; }
+  @media (min-width: $sidebar-from) {
+    .sidebar { background-color: rgba(255, 255, 255, 0.025); }
+  }
+  #sidebar-toggle { color: $dark-white; }
+}
+@media print { .sidebar, .page-nav { display: none; } }
+html.dark { @include sidebar-dark; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light) { @include sidebar-dark; }
+}

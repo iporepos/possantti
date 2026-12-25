@@ -132,6 +132,16 @@
 - id: "single.table_of_contents"
   translation: "Outline"
 
+## SIDEBAR ##
+- id: "sidebar.toggle"
+  translation: "Show or hide the sidebar"
+
+- id: "sidebar.next"
+  translation: "Next"
+
+- id: "sidebar.previous"
+  translation: "Previous"
+
 ## FOOTER ##
 - id: "footer.go_to_top"
   translation: "Go to top"
