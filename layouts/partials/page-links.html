@@ -1,0 +1,43 @@
+{{/* How the posts and projects of a language connect: one record, used by the related lists
+     (related-pages.html) and the page map (pagegraph shortcode). Call it cached, once per language:
+       partialCached "page-links.html" . site.Language.Lang
+     Returns { nodes: [{ id, page, tags, picks }], edges: [{ a, b, link, tags, score }] } (a, b: ids such as
+     "blog/the-wave").
+
+     A real link (link = true, 5 points) is a link in the text of either page (plain or `ref`), or a hidden
+     one: the other page named in the header, `related: ["blog/the-wave"]`. Both kinds are pooled over the
+     languages: one found in any translation counts in all. Shared tags (per language) come second:
+     2 / (number of posts and projects with the tag) for each, so a rare tag says more. */}}
+{{ $nodes := slice }}{{ $count := newScratch }}
+{{ range where site.RegularPages "Section" "in" (slice "blog" "projects") }}
+  {{ $page := . }}
+  {{ $id := printf "%s/%s" .Section (path.Base .File.Dir) }}
+  {{ $tags := apply (.Params.tags | default slice) "lower" "." | uniq }}
+  {{ range $tags }}{{ $count.Add . 1 }}{{ end }}
+  {{ $picks := slice }}
+  {{ range .Params.related }}
+    {{ $pick := site.GetPage (printf "/%s" (strings.Trim . "/")) }}
+    {{ if and $pick $pick.IsPage (in (slice "blog" "projects") $pick.Section) }}
+      {{ if ne $pick $page }}{{ $picks = $picks | append (printf "%s/%s" $pick.Section (path.Base $pick.File.Dir)) }}{{ end }}
+    {{ else }}{{ warnf "%s: related page %q not found (use area/folder, e.g. blog/the-wave)" $page.File.Path . }}{{ end }}
+  {{ end }}
+  {{ $text := .RawContent }}
+  {{ range .Translations }}
+    {{ $text = printf "%s\n%s" $text .RawContent }}
+    {{ range .Params.related }}{{ with site.GetPage (printf "/%s" (strings.Trim . "/")) }}
+      {{ if and .IsPage (ne . $page) (in (slice "blog" "projects") .Section) }}{{ $picks = $picks | append (printf "%s/%s" .Section (path.Base .File.Dir)) }}{{ end }}
+    {{ end }}{{ end }}
+  {{ end }}
+  {{ $nodes = $nodes | append (dict "id" $id "page" . "tags" $tags "picks" ($picks | uniq) "text" $text "mention" (printf `\b%s(?:[^\w-]|$)` $id)) }}
+{{ end }}
+
+{{ $edges := slice }}
+{{ range $i, $a := $nodes }}{{ range $j, $b := $nodes }}{{ if lt $i $j }}
+  {{ $shared := intersect $a.tags $b.tags }}
+  {{ $link := or (in $a.picks $b.id) (in $b.picks $a.id) (gt (len (findRE $b.mention $a.text 1)) 0) (gt (len (findRE $a.mention $b.text 1)) 0) }}
+  {{ if or $link $shared }}
+    {{ $score := cond $link 5.0 0.0 }}{{ range $shared }}{{ $score = add $score (div 2.0 ($count.Get .)) }}{{ end }}
+    {{ $edges = $edges | append (dict "a" $a.id "b" $b.id "link" $link "tags" $shared "score" $score) }}
+  {{ end }}
+{{ end }}{{ end }}{{ end }}
+{{ return dict "nodes" $nodes "edges" $edges }}
