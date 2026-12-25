@@ -1,0 +1,17 @@
+{{/* First page of the guide (content/en/guide/_index.md): a normal page of text with the sidebar,
+     not a grid of cards. The guide's other pages use layouts/_default/single.html. */}}
+{{ define "main" }}
+<div class="wrapper post{{ if .Params.sidebar }} has-sidebar{{ end }}">
+    <main class="page-content" aria-label="Content">
+        <article>
+            <header class="header"><h1 class="header-title">{{ .Title }}</h1></header>
+            {{ partial "toc.html" . }}
+            <div class="page-content">
+                {{ .Content }}
+            </div>
+            {{ if .Params.sidebar }}{{ partial "page-nav.html" . }}{{ end }}
+        </article>
+    </main>
+    {{ if .Params.sidebar }}{{ partial "sidebar.html" . }}{{ end }}
+</div>
+{{ end }}

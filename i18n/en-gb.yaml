@@ -149,8 +149,8 @@
 - id: "footer.disclaimer"
   translation: "Based on <a href=\"https://github.com/hugo-sid/hugo-blog-awesome\" target=\"_blank\" rel=\"noopener\">Hugo blog awesome</a>."
 
-- id: "footer.styleguide"
-  translation: "Style Guide"
+- id: "footer.guide"
+  translation: "Guide"
 
 ## ERRORS ##
 - id: "errors.404"

@@ -149,16 +149,6 @@ h1, h2, h3, h4, h5, h6 {
   font-family: 'Source Sans 3', sans-serif;
 }
 
-// Bold lead-in lines standing in for sub-headings that should stay out of the ToC
-// (keeps heading-like look without being an actual <h3-6> that'd show up in the outline)
-.sg-subheading {
-  display: block;
-  font-family: 'Source Sans 3', sans-serif;
-  font-weight: 700;
-  margin-top: 1.5rem;
-  margin-bottom: 0.25rem;
-}
-
 .navbar, .menu, .menu-link {
   font-family: 'Source Sans 3', sans-serif;
 }
