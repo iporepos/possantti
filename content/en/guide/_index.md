@@ -26,6 +26,7 @@ How to use this site's own building blocks: what each one shows, its options, an
 | what a usual year looks like | [`seasonal`](/guide/seasonal/) |
 | how two variables relate | [`scatter`](/guide/scatter/) |
 | how three variables relate | [`scatter3d`](/guide/scatter3d/) |
+| how posts and projects connect | [`pagegraph`](/guide/pagegraph/) |
 | an equation | [`$ … $`](/guide/writing/#equations) |
 | a video | [`ytvideo`](/guide/writing/#video) |
 | code | [fenced blocks](/guide/writing/#code-blocks) |
@@ -63,7 +64,7 @@ sidebar: false
 
 With nothing set, a page has no sidebar.
 
-On posts and projects, "where to go next" is a list of five related pages. Hugo picks them by the links between pages and the tags they share. To choose some yourself, name them in the header as area and folder: they come first, in your order, and the rest of the list is filled as usual.
+On posts and projects, "where to go next" is a list of five related pages. Hugo picks them by the links between pages and the tags they share. To choose some yourself, name them in the header as area and folder: they come first, in your order, and the rest of the list is filled as usual. A pick is a real link, like one in the text: it counts for both pages, in both languages, so write it once. It also draws a solid line on the [map of pages](/guide/pagegraph/).
 
 ```yaml
 related: ["blog/the-wave", "projects/floods-2024"]

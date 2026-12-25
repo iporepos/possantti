@@ -1,0 +1,41 @@
+---
+title: "pagegraph"
+description: "A map of how posts and projects connect."
+group: "Charts"
+weight: 75
+---
+
+A map of the site's posts and projects: every page is a dot, every connection a line. Hover a dot to see its neighbours, drag it and the map follows, click it to open the page. On a phone, the first tap shows the name and the second opens the page. Hugo makes the map at every build, in the language of the page; pages with no connection are left out, except the one you are on. `layouts/shortcodes/pagegraph.html` → `static/js/pagegraph.js` (no library), with the connections from `layouts/partials/page-links.html`.
+
+## Two kinds of line
+
+- **Link**, solid: one page links to the other in its text, or names it in its header. Both look the same, and a link in one language counts in both.
+- **Shared tag**, thin: the two pages have a tag in common. Each page keeps only its strongest ones, and a rare tag is stronger than a common one.
+
+To connect two pages without a link in the text, name one in the header of the other:
+
+```yaml
+related: ["blog/the-wave", "projects/floods-2024"]
+```
+
+## In the sidebar
+
+Posts and projects have the same map in their sidebar, with a ring on the page being read, and names on hover. It shows the whole site. If it gets crowded one day, `mapSteps` in `hugo.toml` limits it, on every page at once, to so many steps from the page being read.
+
+## Parameters
+
+| Param | Default | Description |
+|---|---|---|
+| `tags` | `2` | Tag lines each page keeps. A page can show more when others choose it. `0` shows links only. |
+| `steps` | `0` | How far the map goes from the page it is on, counted in lines. `0` shows every connected page. On posts and projects only. |
+| `names` | `8` | Names always shown, for the most connected pages. The others appear on hover. |
+| `height` | `440px` | Height of the map. |
+| `title`, `caption`, `credit`, `width`, … | as `img` | [Common to every figure](/guide/#common-to-every-figure). |
+
+## Example
+
+```text
+{{</* pagegraph caption="..." credit="..." */>}}
+```
+
+{{< pagegraph caption="Posts and projects on this site, and how they connect." credit="Iporã Possantti" >}}
