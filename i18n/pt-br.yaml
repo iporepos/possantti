@@ -144,6 +144,18 @@
 - id: "blog.title"
   translation: "Blog"
 
+- id: "pagegraph.label"
+  translation: "Mapa de posts e projetos conectados"
+
+- id: "pagegraph.link"
+  translation: "Link"
+
+- id: "pagegraph.tag"
+  translation: "Tag em comum"
+
+- id: "sidebar.map"
+  translation: "Conexões"
+
 - id: "sidebar.next"
   translation: "Próxima"
 

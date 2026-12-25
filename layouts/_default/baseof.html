@@ -16,5 +16,6 @@
     <script src="{{ partial "static-url.html" "js/album.js" }}"></script>
     <script src="{{ partial "static-url.html" "js/mode-toggle.js" }}"></script>
     {{ if partial "has-sidebar.html" . }}<script src="{{ partial "static-url.html" "js/sidebar.js" }}"></script>{{ end }}
+    {{ if or (.HasShortcode "pagegraph") (and (in (slice "blog" "projects") .Section) (partial "has-sidebar.html" .)) }}<script src="{{ partial "static-url.html" "js/pagegraph.js" }}"></script>{{ end }}
     </body>
 </html>

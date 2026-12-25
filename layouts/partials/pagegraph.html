@@ -1,0 +1,13 @@
+{{/* The map box itself, for the `pagegraph` shortcode and the sidebar: the connections of page-links.html as
+     data for static/js/pagegraph.js. Args: page, tags (tag lines each page keeps), names (always shown),
+     steps (how far from the page itself, in lines; 0 = every connected page), height. */}}
+{{ $all := partialCached "page-links.html" .page site.Language.Lang }}
+{{ $at := dict }}{{ $nodes := slice }}
+{{ range $i, $n := $all.nodes }}
+  {{ $at = merge $at (dict $n.id $i) }}
+  {{ $nodes = $nodes | append (dict "title" ($n.page.Title | plainify | htmlUnescape) "url" $n.page.RelPermalink "area" $n.page.Section "date" ($n.page.Date.Format "2006-01-02")) }}
+{{ end }}
+{{ $edges := slice }}
+{{ range $all.edges }}{{ $edges = $edges | append (dict "a" (index $at .a) "b" (index $at .b) "link" .link "score" .score) }}{{ end }}
+{{ $O := dict "nodes" $nodes "edges" $edges "tags" .tags "names" .names "steps" .steps "here" .page.RelPermalink }}
+<div class="pagegraph" role="group" aria-label="{{ T "pagegraph.label" }}" style="height:{{ .height | safeCSS }}"><script type="application/json">{{ $O | jsonify | safeJS }}</script></div>

@@ -823,6 +823,44 @@ html.dark {
   line-height: 1.4;
 }
 
+/* Map of linked pages (`pagegraph` shortcode, static/js/pagegraph.js): posts as circles, projects as
+   squares, real links solid, shared tags thin and pale. Colours after the logo (blue, green, lilac), made
+   luminous like fireflies by colour alone: bright dots and links, dim tag lines. */
+:root { --pg-post: #3f57c4; --pg-project: #5c8c14; --pg-link: #8f63d8; --pg-tag: #8a9aa8; }
+html.dark { --pg-post: #8fb2ff; --pg-project: #d6f56a; --pg-link: #b592ff; --pg-tag: #66728c; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light) { --pg-post: #8fb2ff; --pg-project: #d6f56a; --pg-link: #b592ff; --pg-tag: #66728c; }
+}
+.pagegraph { --pg-bg: var(--chart-panel); background: var(--pg-bg); }
+.pagegraph > svg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+.pg-dot { fill: var(--pg-post); }
+.pg-dot.projects { fill: var(--pg-project); }
+.pg-node .pg-dot { stroke: var(--pg-bg); stroke-width: 2; }
+.pg-line { stroke: var(--pg-tag); stroke-width: 1; stroke-opacity: 0.6; }
+.pg-line.link { stroke: var(--pg-link); stroke-width: 2.5; stroke-opacity: 1; }
+.pg-node { cursor: pointer; outline: none; touch-action: none; }
+.pg-node.here .pg-dot,
+.pg-node:focus-visible .pg-dot { stroke: var(--chart-text); stroke-width: 2.5; }
+.pg-line.mine:not(.link) { stroke-opacity: 1; }   /* the lines of the page being read */
+.pg-hit { fill: transparent; }
+.pg-name {
+  visibility: hidden;   /* not display: none, the script measures the text */
+  pointer-events: none;
+  text-anchor: middle;
+  font-family: var(--chart-font);
+  font-size: var(--fs-sm);
+  fill: var(--chart-text);
+  stroke: var(--pg-bg);   /* a halo, so lines don't cut through the words */
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+.pg-name.on { visibility: visible; }
+.pagegraph .lit .pg-node:not(.on),
+.pagegraph .lit .pg-line:not(.on) { opacity: 0.2; }
+.pg-key { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 8px 0 0; font-size: var(--fs-sm); color: var(--chart-axis); }
+.page-content .pg-key { font-family: var(--chart-font); }
+.pg-key span { display: inline-flex; align-items: center; gap: 6px; }
+
 /* Mobile: `img`, `before_after`, `timelapse`, `variable` and `ytvideo` always span the full text
    column. The `width` / `width_caption` / `align` params are a desktop-only
    affordance, so the inline styles the partials emit are overridden here

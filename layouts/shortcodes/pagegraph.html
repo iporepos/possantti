@@ -1,0 +1,28 @@
+{{/*
+  pagegraph — a map of the site's posts and projects: each page a dot, each connection a line. Solid lines
+  are real links (in the text, or hidden ones: `related` in a page's header); thin pale ones are shared
+  tags, only the strongest few of each page. Pages with no line are left out. Hover (or tap) a dot to
+  bring out its neighbours, drag it and the map follows, click to open the page.
+
+  No library: static/js/pagegraph.js, loaded by baseof.html only where there is a map. The sidebar shows
+  the same map around the current page (layouts/partials/pagegraph.html, `mapSteps` in hugo.toml). The
+  connections come from layouts/partials/page-links.html, the same record as the sidebar's related list,
+  so the map is up to date at every build, in the language of the page. Docs: /guide/pagegraph/.
+
+    {{< pagegraph caption="..." credit="..." >}}
+
+  Params:
+    tags      Tag lines each page keeps, its strongest. A page can show more if others choose it.
+              0 = real links only. Default: 2.
+    steps     How far the map goes from the page it is on, in lines. Default: 0, every connected page.
+              Works on posts and projects only.
+    names     Names always shown, for the most connected pages; the others show on hover. Default: 8.
+    height    Height of the map. Default: 440px.
+    title, title_sep, caption, credit, width (default "100%"), align, width_caption, align_caption: as `img`.
+*/}}
+{{ $tags := printf "%v" (.Get "tags") }}{{ if not (findRE `^\d+$` $tags) }}{{ $tags = "2" }}{{ end }}{{/* 0 is a value, not "unset" */}}
+
+{{ partial "chart-figure.html" (dict "part" "open" "ctx" .) }}
+{{ partial "pagegraph.html" (dict "page" .Page "tags" (int $tags) "names" (int (.Get "names" | default 8)) "steps" (int (.Get "steps" | default 0)) "height" (.Get "height" | default "440px")) }}
+{{ partial "pagegraph-key.html" . }}
+{{ partial "chart-figure.html" (dict "part" "close" "ctx" .) }}
