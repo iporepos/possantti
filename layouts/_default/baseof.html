@@ -15,6 +15,6 @@
     <script src="{{ partial "static-url.html" "js/frameslider.js" }}"></script>
     <script src="{{ partial "static-url.html" "js/album.js" }}"></script>
     <script src="{{ partial "static-url.html" "js/mode-toggle.js" }}"></script>
-    {{ if .Params.sidebar }}<script src="{{ partial "static-url.html" "js/sidebar.js" }}"></script>{{ end }}
+    {{ if partial "has-sidebar.html" . }}<script src="{{ partial "static-url.html" "js/sidebar.js" }}"></script>{{ end }}
     </body>
 </html>

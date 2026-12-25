@@ -1,0 +1,34 @@
+{{/* The posts and projects closest to a page, best first, in its language: how the sidebar's "where I can
+     go" is chosen. The author's own picks come first, in their order: `related: ["blog/the-wave"]` in the
+     page's header (area/folder; a pick that doesn't exist is skipped with a warning at build). The rest is
+     ranked: a link between the two, in either direction, counts most; then shared tags, a rare tag
+     more than a common one; the newer page wins a tie. Returns every page with some connection (the caller
+     takes the first few), so a map of the neighbourhood can use the same list later. */}}
+{{ $page := . }}
+{{ $tags := apply (.Params.tags | default slice) "lower" "." }}
+{{ $pool := where site.RegularPages "Section" "in" (slice "blog" "projects") }}
+{{/* how many posts and projects carry each of this page's tags */}}
+{{ $count := newScratch }}
+{{ range $pool }}{{ range intersect $tags (apply (.Params.tags | default slice) "lower" ".") }}{{ $count.Add . 1 }}{{ end }}{{ end }}
+{{/* a link is any mention of the page's address, "blog/the-wave", in the text: plain links and `ref` alike */}}
+{{ $link := printf `\b%s/%s(?:[^\w-]|$)` .Section (path.Base .File.Dir) }}
+{{ $found := slice }}
+{{ range $pool }}
+  {{ if ne . $page }}
+    {{ $score := 0.0 }}
+    {{ range intersect $tags (apply (.Params.tags | default slice) "lower" ".") }}
+      {{ $score = add $score (div 2.0 ($count.Get .)) }}
+    {{ end }}
+    {{ if or (findRE (printf `\b%s/%s(?:[^\w-]|$)` .Section (path.Base .File.Dir)) $page.RawContent 1) (findRE $link .RawContent 1) }}{{ $score = add $score 5.0 }}{{ end }}
+    {{ if gt $score 0.0 }}{{ $found = $found | append (dict "page" . "rank" (printf "%09.4f %s" $score (.Date.Format "2006-01-02"))) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $pages := slice }}
+{{ range .Params.related }}
+  {{ $pick := site.GetPage (printf "/%s" (strings.Trim . "/")) }}
+  {{ if and $pick (in (slice "blog" "projects") $pick.Section) $pick.IsPage }}
+    {{ if and (ne $pick $page) (not (in $pages $pick)) }}{{ $pages = $pages | append $pick }}{{ end }}
+  {{ else }}{{ warnf "%s: related page %q not found (use area/folder, e.g. blog/the-wave)" $page.File.Path . }}{{ end }}
+{{ end }}
+{{ range sort $found "rank" "desc" }}{{ if not (in $pages .page) }}{{ $pages = $pages | append .page }}{{ end }}{{ end }}
+{{ return $pages }}

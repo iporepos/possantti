@@ -76,7 +76,7 @@
                 <svg class="mode-sunny" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>LIGHT</title><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>
             </a>
             {{/* Shows / hides the sidebar (layouts/partials/sidebar.html), on pages that have one */}}
-            {{ if .Params.sidebar }}
+            {{ if partial "has-sidebar.html" . }}
             <button id="sidebar-toggle" type="button" aria-controls="page-sidebar" aria-expanded="true" aria-label="{{ T "sidebar.toggle" }}" title="{{ T "sidebar.toggle" }}">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><rect class="pane" x="15" y="4.5" width="6" height="15"/></svg>
             </button>

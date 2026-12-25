@@ -1,0 +1,4 @@
+{{/* true when a page shows the sidebar: its `sidebar` param is on (own header, or the cascade of its
+     area's _index.md) and it is a page to read. An area's own list page gets the param from its cascade
+     too, so lists are left out, except the guide's first page. */}}
+{{ return and (eq .Params.sidebar true) (or .IsPage (and .IsSection (eq .Section "guide"))) }}

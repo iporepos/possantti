@@ -135,6 +135,15 @@
 - id: "sidebar.toggle"
   translation: "Mostrar ou ocultar a barra lateral"
 
+- id: "sidebar.related"
+  translation: "Relacionados"
+
+- id: "sidebar.recent"
+  translation: "Recentes"
+
+- id: "blog.title"
+  translation: "Blog"
+
 - id: "sidebar.next"
   translation: "Próxima"
 

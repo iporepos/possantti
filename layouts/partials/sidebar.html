@@ -1,12 +1,13 @@
 {{/*
   layouts/partials/sidebar.html — the bar on the right of a reading page.
 
-  On when the page's `sidebar` param is true: set in its header, or for a whole area in the
+  Shown or not: has-sidebar.html. On when the page's `sidebar` param is true: set in its header, or for a whole area in the
   `cascade` of the area's _index.md (a page's own header wins). Off when nothing is set.
 
   Blocks, each left out when it has nothing to show:
     .sb-here   where I am: the headings of this page; static/js/sidebar.js marks the one being read
-    .sb-go     where I can go: for the guide, all its pages (by `weight`, under their `group`)
+    .sb-go     where I can go: for the guide, all its pages (by `weight`, under their `group`); for posts
+               and projects, 5 related ones (the page's own `related` list first, then the closest: related-pages.html), or the 3 latest if none is related
   A map of the linked pages is planned as a third block, below .sb-go.
 
   A full-height panel on the window's right edge, in the free space beside the centred text, so opening
@@ -18,10 +19,27 @@
 {{ $page := . }}
 {{ $toc := .TableOfContents | replaceRE ` id="TableOfContents"` "" }}
 {{ $hasToc := in $toc "<li>" }}
-{{ $go := slice }}
-{{ if eq .Section "guide" }}{{ $go = .CurrentSection.RegularPages.ByWeight }}{{ end }}
+{{/* .sb-go: a title and groups of pages */}}
+{{ $title := "" }}{{ $url := "" }}{{ $groups := slice }}
+{{ if eq .Section "guide" }}
+  {{ $title = .CurrentSection.Title }}{{ $url = .CurrentSection.RelPermalink }}
+  {{ $names := slice }}{{ range .CurrentSection.RegularPages.ByWeight }}{{ $names = $names | append .Params.group }}{{ end }}
+  {{ range $names | uniq }}{{ $groups = $groups | append (dict "name" . "pages" (where $page.CurrentSection.RegularPages.ByWeight "Params.group" .)) }}{{ end }}
+{{ else if in (slice "blog" "projects") .Section }}
+  {{ $title = T "sidebar.related" }}
+  {{ $pages := first 5 (partial "related-pages.html" .) }}
+  {{ if not $pages }}
+    {{ $title = T "sidebar.recent" }}
+    {{ $pages = first 3 (where (where site.RegularPages.ByDate.Reverse "Section" .Section) "RelPermalink" "ne" .RelPermalink) }}
+  {{ end }}
+  {{ $areas := slice }}{{ range $pages }}{{ $areas = $areas | append .Section }}{{ end }}
+  {{ range $areas | uniq }}{{/* the area of the first page leads */}}
+    {{ $of := where $pages "Section" . }}
+    {{ if $of }}{{ $groups = $groups | append (dict "name" (T (printf "%s.title" .)) "pages" $of) }}{{ end }}
+  {{ end }}
+{{ end }}
 
-<aside id="page-sidebar" class="sidebar{{ if not $go }} no-go{{ end }}">
+<aside id="page-sidebar" class="sidebar{{ if not $groups }} no-go{{ end }}">
   <div class="sb-in">
     {{ if $hasToc }}
     <div class="sb-here">
@@ -29,14 +47,14 @@
       {{ $toc | safeHTML }}
     </div>
     {{ end }}
-    {{ with $go }}
-    <nav class="sb-go" aria-label="{{ $page.CurrentSection.Title }}">
-      <p class="sb-title"><a href="{{ $page.CurrentSection.RelPermalink }}"{{ if eq $page $page.CurrentSection }} aria-current="page"{{ end }}>{{ $page.CurrentSection.Title }}</a></p>
-      {{ $group := "" }}
+    {{ with $groups }}
+    <nav class="sb-go" aria-label="{{ $title }}">
+      <p class="sb-title">{{ if $url }}<a href="{{ $url }}"{{ if eq $page $page.CurrentSection }} aria-current="page"{{ end }}>{{ $title }}</a>{{ else }}{{ $title }}{{ end }}</p>
       <ul>
         {{ range . }}
-        {{ if ne .Params.group $group }}{{ $group = .Params.group }}<li class="sb-group">{{ $group }}</li>{{ end }}
-        <li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+        <li class="sb-group">{{ .name }}</li>
+        {{ range .pages }}<li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+        {{ end }}
         {{ end }}
       </ul>
     </nav>

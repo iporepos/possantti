@@ -1,7 +1,12 @@
-{{/* Previous / next page after the text, for areas read in order (the guide, by `weight`). The area's
-     first page counts as the start. Called with layouts/partials/sidebar.html. */}}
+{{/* Previous / next page after the text: the guide in reading order (`weight`, its first page as the
+     start), posts and projects by date (previous = older). Goes with layouts/partials/sidebar.html. */}}
+{{ $all := slice }}
 {{ if eq .Section "guide" }}
-  {{ $all := slice .CurrentSection }}{{ range .CurrentSection.RegularPages.ByWeight }}{{ $all = $all | append . }}{{ end }}
+  {{ $all = slice .CurrentSection }}{{ range .CurrentSection.RegularPages.ByWeight }}{{ $all = $all | append . }}{{ end }}
+{{ else if in (slice "blog" "projects") .Section }}
+  {{ range (where site.RegularPages "Section" .Section).ByDate }}{{ $all = $all | append . }}{{ end }}
+{{ end }}
+{{ if $all }}
   {{ $at := 0 }}{{ range $i, $p := $all }}{{ if eq $p $ }}{{ $at = $i }}{{ end }}{{ end }}
   <nav class="page-nav">
     {{ if gt $at 0 }}{{ with index $all (sub $at 1) }}<a rel="prev" href="{{ .RelPermalink }}"><small>← {{ T "sidebar.previous" }}</small>{{ .Title }}</a>{{ end }}{{ end }}

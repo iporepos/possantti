@@ -136,6 +136,15 @@
 - id: "sidebar.toggle"
   translation: "Show or hide the sidebar"
 
+- id: "sidebar.related"
+  translation: "Related"
+
+- id: "sidebar.recent"
+  translation: "Recent"
+
+- id: "blog.title"
+  translation: "Blog"
+
 - id: "sidebar.next"
   translation: "Next"
 

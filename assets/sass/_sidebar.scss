@@ -77,6 +77,7 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
 
 @media (min-width: $sidebar-from) {
   .has-sidebar .toc { display: none; }
+  .has-sidebar .page-content a { overflow-wrap: anywhere; } // a bare long URL would run under the panel
 
   // a panel on the window's right edge, full height, under the navbar. It takes the free space
   // beside the centred text, up to 340px, so the text never has to move
