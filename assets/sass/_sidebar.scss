@@ -53,7 +53,49 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
     font-size: $fs-xs;
     color: $gray;
   }
+  .sb-here {
+    details { cursor: auto; } // the theme makes all of it a hand
+    summary {   // the title folds and unfolds the outline
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      cursor: pointer;
+      &::-webkit-details-marker { display: none; }
+      &::after {   // chevron
+        content: "";
+        width: 0.35em;
+        height: 0.35em;
+        border: solid currentColor;
+        border-width: 0 1.5px 1.5px 0;
+        transform: rotate(-45deg);
+        transition: transform 0.15s;
+      }
+      &:hover { color: var(--accent); }
+    }
+    details[open] summary { margin-bottom: 0.35rem; }
+    details[open] summary::after { transform: translateY(-15%) rotate(45deg); }
+  }
   .sb-go .sb-title + ul > .sb-group:first-child { margin-top: 0; }
+}
+
+.sb-map {
+  --map-h: 180px;
+  .sb-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .pg-key {
+    gap: 0 8px;
+    margin-top: 6px;
+    font-size: $fs-xs;
+    span { gap: 4px; }
+    svg[width="22"] { width: 13px; } // short samples, so the legend keeps to one line
+  }
+  .pagegraph { border: 1px solid $bloquote-border; } // a framed window, on the charts' panel colour
 }
 
 // Without the margin (phones, tablets, narrow windows): the outline box at the top of the page
@@ -69,6 +111,7 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
     border-top: 1px solid $bloquote-border;
     font-size: $fs-base;
   }
+  .sb-map { --map-h: 220px; margin-top: 1.25rem; }
   .sidebar li a {   // finger-sized rows
     padding-top: 0.45rem;
     padding-bottom: 0.45rem;
@@ -81,7 +124,7 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
 
   // a panel on the window's right edge, full height, under the navbar. It takes the free space
   // beside the centred text, up to 340px, so the text never has to move
-  :root { --sidebar-w: clamp(250px, calc((100vw - 660px) / 2 - 40px), 340px); }
+  :root { --sidebar-w: clamp(234px, calc((100vw - 660px) / 2 - 56px), 340px); }
 
   .sidebar {
     position: fixed;
@@ -98,18 +141,29 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
   .sb-in {
     box-sizing: border-box;
     height: 100%;
-    padding: 1.5rem 30px 2rem 1.5rem; // 30px: in line with the navbar's right edge
+    padding: 1.5rem 30px 1.5rem 1.5rem; // 30px: in line with the navbar's right edge
+    display: flex;
+    flex-direction: column;
+  }
+  .sb-lists {   // scrolls when the window is short; the map below it always shows
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
   }
-  // the go-to-top button stays clear of the open panel; without room between it and the text it is
-  // left out, and the "Outline" title goes to the top instead
+  // the go-to-top button, the same with the panel open or closed: closed, it is in the window's corner;
+  // open, in the strip between the text and the panel, never closer than 12px to the panel
+  body:has(.sidebar) #totop svg { width: 28px; height: 28px; }
   html:not([data-sidebar="closed"]) body:has(.sidebar) #totop {
-    right: calc(var(--sidebar-w) + 25px);
-    @media (max-width: 1539px) { display: none; }
+    right: unquote("max(var(--sidebar-w) + 12px, (100vw - 660px) / 4 + var(--sidebar-w) / 2 - 14px)"); // unquote: CSS max, not Sass's
+    @media (min-width: 1540px) { right: calc((100vw - 660px) / 2 - 60px); }
   }
 
+  .sb-map {
+    flex: none;
+    margin-top: 1.25rem;
+    @media (max-height: 700px) { --map-h: 150px; margin-top: 0.9rem; } // short laptop windows: leave room for the lists
+  }
   .sb-here + .sb-go {
     margin-top: 1.25rem;
     padding-top: 1.1rem;
@@ -162,6 +216,7 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
   .sidebar .sb-group,
   .page-nav small { color: $dark-gray; }
   .sidebar,
+  .sb-map .pagegraph,
   .sb-here + .sb-go { border-color: $dark-bloquote-border; }
   @media (min-width: $sidebar-from) {
     .sidebar { background-color: rgba(255, 255, 255, 0.025); }

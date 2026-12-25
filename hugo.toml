@@ -41,6 +41,9 @@ enableRobotsTXT = true # layouts/robots.txt: allow all crawlers (incl. AI search
   # Home logo wall ("Let's work together"), layouts/partials/logos.html:
   # "on" = always shown, "off" = hidden, "draft" = only on the local `hugo server`.
   logoWall = "on"
+  # Map in the sidebar of posts and projects: 0 = the whole site, or how many steps it goes from the
+  # page being read (2 to 4, once the site has so many pages that the map gets crowded).
+  mapSteps = 0
 
 [taxonomies]
   category = "categories"

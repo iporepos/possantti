@@ -8,7 +8,10 @@
     .sb-here   where I am: the headings of this page; static/js/sidebar.js marks the one being read
     .sb-go     where I can go: for the guide, all its pages (by `weight`, under their `group`); for posts
                and projects, 5 related ones (the page's own `related` list first, then the closest: related-pages.html), or the 3 latest if none is related
-  A map of the linked pages is planned as a third block, below .sb-go.
+    .sb-map    the map: all posts and projects, this one marked, or only those up to `mapSteps` steps away
+               (hugo.toml). See pagegraph.html
+  .sb-here and .sb-go share .sb-lists, which scrolls when the window is short, so the map stays in view.
+  The outline starts open; where there is a map, sidebar.js folds it if the three do not fit in the window.
 
   A full-height panel on the window's right edge, in the free space beside the centred text, so opening
   and closing it never moves the text. The
@@ -19,6 +22,7 @@
 {{ $page := . }}
 {{ $toc := .TableOfContents | replaceRE ` id="TableOfContents"` "" }}
 {{ $hasToc := in $toc "<li>" }}
+{{ $hasMap := in (slice "blog" "projects") .Section }}
 {{/* .sb-go: a title and groups of pages */}}
 {{ $title := "" }}{{ $url := "" }}{{ $groups := slice }}
 {{ if eq .Section "guide" }}
@@ -41,10 +45,13 @@
 
 <aside id="page-sidebar" class="sidebar{{ if not $groups }} no-go{{ end }}">
   <div class="sb-in">
+    <div class="sb-lists">
     {{ if $hasToc }}
     <div class="sb-here">
-      <p class="sb-title"><a href="#" title="{{ T "footer.go_to_top" }}">{{ T "single.table_of_contents" }}</a></p>
-      {{ $toc | safeHTML }}
+      <details open>
+        <summary class="sb-title">{{ T "single.table_of_contents" }}</summary>
+        {{ $toc | safeHTML }}
+      </details>
     </div>
     {{ end }}
     {{ with $groups }}
@@ -58,6 +65,14 @@
         {{ end }}
       </ul>
     </nav>
+    {{ end }}
+    </div>
+    {{ if $hasMap }}
+    <div class="sb-map">
+      <p class="sb-title"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="3.2" cy="3.2" r="2"/><circle cx="12.8" cy="3.2" r="2"/><circle cx="8" cy="13.2" r="2"/><path d="M4.6 4.6 8 8M11.4 4.6 8 8M8 8v3.2"/></g><circle cx="8" cy="8" r="1.7" fill="currentColor"/></svg>{{ T "sidebar.map" }}</p>
+      {{ partial "pagegraph.html" (dict "page" . "tags" 2 "names" 0 "steps" site.Params.mapSteps "height" "var(--map-h)") }}
+      {{ partial "pagegraph-key.html" . }}
+    </div>
     {{ end }}
   </div>
 </aside>
