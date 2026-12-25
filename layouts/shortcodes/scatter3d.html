@@ -1,0 +1,434 @@
+{{/*
+  scatter3d — x-y-z triplets as dots in a box the reader can turn, in groups compared by colour (the 3D
+  sibling of `scatter`). Drag to rotate, Shift + drag to move; the 3D | XY | XZ | YZ buttons turn the box
+  to the opening angle or square-on to two of the axes; Reset restores the opening angle and highlight.
+  Click a group (legend or dot) to highlight it, again to clear. On touch, a sideways drag rotates and an
+  up-down swipe still scrolls the page. No zoom, linear axes.
+
+  No 3D library: the points are projected here (parallel projection, so the flat views are true plots)
+  and painted on a canvas, which sits inside the same ECharts as the other charts (box, legend, readout,
+  PNG). ECharts itself only holds the dot under the cursor, so clouds of many thousands still turn. Shared code: layouts/partials/chart-assets.html (loaded in the head by
+  custom-head.html) and layouts/partials/chart-figure.html. Full docs + example: /styleguide/.
+
+    {{< scatter3d src="budyko.json" view="35,20" caption="..." credit="..." >}}
+
+  Params — chart:
+    src          { "meta": { "xtitle", "xunits", "ytitle", "yunits", "ztitle", "zunits" },
+                   "groups": { name: [[x, y, z, "label"], ...] } }, or a plain [[x, y, z, "label"], ...]
+                 array (one group); the label is optional. Several files: a comma list. Required.
+    labels       With several src: group names for the plain arrays, comma list in the same order. Default: A, B…
+    xtitle, xunits, ytitle, yunits, ztitle, zunits  Axis titles and units. The call wins over meta.
+    view         Opening angle — "turn,tilt" in degrees (0,0 faces XZ; tilt 90 looks straight down),
+                 or xy | xz | yz. Default: 30,25.
+    spin         Slow rotation until the reader steps in — true (6 degrees per second), or a speed (negative
+                 turns the other way). Pauses under the mouse and off screen; a drag, tap or button stops it,
+                 Reset starts it again. Never under reduced motion. Default: false.
+    highlight    Group drawn in colour, every other group in grey. Default: none (every group in colour).
+    color        Group colours, comma list in group order, as in `scatter`.
+    size         Dot diameter in px. Default: by number of dots — 8 (up to 300), 6 (up to 3000), 4.
+    opacity      Dot opacity, 0–1. Default: by number of dots — 0.85, 0.6, 0.35.
+    download     Show the CSV download (group, label, x, y, z) — true | false. Default: true.
+    png          Show the PNG (image, at the current angle) download — true | false. Default: true.
+    height       Largest chart height; a narrow chart gets shorter to fit the box. Default: 480px.
+    name         Download file name. Default: scatter3d.
+
+  Params — shared with `img` (same behaviour/defaults as that shortcode):
+    title, title_sep, caption, credit, width (default "100%"), align, width_caption, align_caption.
+*/}}
+{{ $id := printf "s3-%d" .Ordinal }}
+{{ $srcs := slice }}{{ range split (.Get "src") "," }}{{ $s := strings.TrimSpace . }}{{ with $.Page.Resources.Get $s }}{{ $s = .RelPermalink }}{{ end }}{{ $srcs = $srcs | append $s }}{{ end }}
+{{ $labels := slice }}{{ range split (.Get "labels" | default "") "," }}{{ $labels = $labels | append (strings.TrimSpace .) }}{{ end }}
+{{ $colors := slice }}{{ range split (.Get "color" | default "") "," }}{{ $colors = $colors | append (strings.TrimSpace .) }}{{ end }}
+{{ $spin := printf "%v" (.Get "spin" | default "false") }}
+{{ if eq $spin "true" }}{{ $spin = "6" }}{{ else if eq $spin "false" }}{{ $spin = "0" }}{{ end }}
+{{ $O := dict
+  "spin" (float $spin)
+  "src" $srcs "labels" $labels "colors" $colors
+  "titles" (slice (.Get "xtitle" | default "") (.Get "ytitle" | default "") (.Get "ztitle" | default ""))
+  "units" (slice (.Get "xunits" | default "") (.Get "yunits" | default "") (.Get "zunits" | default ""))
+  "view" (printf "%v" (.Get "view" | default "30,25") | lower)
+  "highlight" (.Get "highlight" | default "")
+  "size" (.Get "size" | default 0 | float) "opacity" (.Get "opacity" | default 0 | float)
+  "dl" (ne (printf "%v" (.Get "download")) "false")
+  "png" (ne (printf "%v" (.Get "png")) "false")
+  "name" (.Get "name" | default "scatter3d")
+}}
+
+{{ partial "chart-figure.html" (dict "part" "open" "ctx" .) }}
+<div id="{{ $id }}" role="img" aria-label="{{ .Get "caption" | default (.Get "ztitle") | plainify }}" style="width:100%;height:{{ .Get "height" | default "480px" }};touch-action:pan-y"></div>
+<script>
+(async () => {
+  const O = {{ $O }};
+  const raws = await Promise.all(O.src.map(async u => (await fetch(u)).json()));
+
+  // groups in file order, as in `scatter`
+  const groups = [], meta = (!Array.isArray(raws[0]) && raws[0].meta) || {};
+  raws.forEach((raw, r) => {
+    const add = (name, pts) => groups.push({ name, pts: pts.filter(q => [0, 1, 2].every(a => q[a] != null && isFinite(q[a]))) });
+    if (Array.isArray(raw)) add(O.labels[r] || (raws.length > 1 ? String.fromCharCode(65 + r) : ""), raw);
+    else Object.entries(raw.groups || {}).forEach(([n, pts]) => add(n, pts));
+  });
+  const named = groups.length > 1 || groups[0]?.name;
+  const n = groups.reduce((a, g) => a + g.pts.length, 0);
+  const title = ["x", "y", "z"].map((a, i) => O.titles[i] || meta[a + "title"] || "");
+  const units = ["x", "y", "z"].map((a, i) => O.units[i] || meta[a + "units"] || "");
+
+  const size = O.size || (n <= 300 ? 8 : n <= 3000 ? 6 : 4);
+  const alpha = O.opacity || (n <= 300 ? 0.85 : n <= 3000 ? 0.6 : 0.35);
+
+  // each axis: round bounds and ticks; the box runs from -1 to 1 along every axis
+  const axes = [0, 1, 2].map(a => {
+    let lo = Infinity, hi = -Infinity;
+    for (const g of groups) for (const q of g.pts) { if (q[a] < lo) lo = q[a]; if (q[a] > hi) hi = q[a]; }
+    if (lo > hi) { lo = 0; hi = 1; }
+    const raw = (hi - lo) / 5 || 1, e = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * e).find(s => s >= raw * 0.999) || raw;
+    const i0 = Math.floor(lo / step), i1 = Math.max(Math.ceil(hi / step), i0 + 1);
+    const at = v => 2 * (v / step - i0) / (i1 - i0) - 1;
+    return { at, ticks: Array.from({ length: i1 - i0 + 1 }, (_, i) => +((i0 + i) * step).toPrecision(12)) };
+  });
+  const dots = groups.flatMap((g, k) => g.pts.map((q, i) => ({ k, i, u: axes.map((ax, a) => ax.at(q[a])) })));
+
+  // views: turn (az) and tilt (el) in degrees. xz looks along y, yz along x, xy straight down
+  const FLAT = { xy: { az: 0, el: 90 }, xz: { az: 0, el: 0 }, yz: { az: 90, el: 0 } };
+  const parsed = O.view.split(",").map(Number);
+  const home = FLAT[O.view] || (parsed.length === 2 && parsed.every(isFinite)
+    ? { az: parsed[0], el: Math.max(-90, Math.min(90, parsed[1])) } : { az: 30, el: 25 });
+  const views = { "3d": FLAT[O.view] ? { az: 30, el: 25 } : home, ...FLAT };
+  const cam = { ...home, dx: 0, dy: 0 };                              // dx, dy: how far the reader moved the box, px
+  const mod = a => ((a % 360) + 540) % 360 - 180;
+  const isAt = v => Math.abs(mod(cam.az - v.az)) < 0.01 && Math.abs(cam.el - v.el) < 0.01 && !cam.dx && !cam.dy;
+
+  const deflt = O.highlight || null;
+  let pick = deflt, moving = false, look = null;
+  const colOf = (k, p) => tsColor(O.colors[k]) || [...p.series, p.bar, p.hot][k % 6];
+  const el = document.getElementById("{{ $id }}");
+  const maxH = el.clientHeight;
+  let ctl = null, c = null;
+
+  const measure = document.createElement("canvas").getContext("2d");
+  const textW = (s, fs, font) => { measure.font = `${fs}px ${font}`; return measure.measureText(s).width; };
+
+  // the legend above the plot, as in `scatter`
+  const legend = (p, narrow) => {
+    if (!named) return { items: [], rows: 0 };
+    const fs = narrow ? 11 : 12, rowH = fs + 10;
+    let x = 0, row = 0;
+    const items = groups.flatMap((gr, k) => {
+      const w = 14 + textW(gr.name, fs, p.font);
+      if (x && x + w > el.clientWidth - 20) { x = 0; row++; }
+      const at = 10 + x, y = 6 + row * rowH, d = pick != null && gr.name !== pick;
+      x += w + 16;
+      return [
+        { id: `lg-dot-${k}`, type: "circle", z: 100, silent: true, shape: { cx: at + 4, cy: y + fs / 2 + 1, r: 4 },
+          style: { fill: d ? p.muted : colOf(k, p), opacity: d ? 0.6 : 1 } },
+        { id: `lg-text-${k}`, type: "text", z: 100, silent: true, x: at + 14, y, style: { text: gr.name, fill: d ? p.axis : p.text, font: `${fs}px ${p.font}` } },
+        { id: `lg-hit-${k}`, type: "rect", z: 101, shape: { x: at - 4, y: y - 4, width: w + 8, height: fs + 8 }, style: { fill: "transparent" },
+          cursor: "pointer", onclick: () => choose(gr.name) }
+      ];
+    });
+    return { items, rows: row + 1, rowH };
+  };
+
+  // the camera: screen right (r), screen up (u) and the direction to the viewer (d), fitted to the canvas
+  const project = () => {
+    const a = cam.az * Math.PI / 180, e = cam.el * Math.PI / 180;
+    const [sa, ca, se, ce] = [Math.sin(a), Math.cos(a), Math.sin(e), Math.cos(e)].map(v => Math.abs(v) < 1e-9 ? 0 : v);
+    const r = [ca, sa, 0], u = [-sa * se, ca * se, ce], d = [sa * ce, -ca * ce, se];
+    const W = el.clientWidth, H = el.clientHeight, span = v => Math.abs(v[0]) + Math.abs(v[1]) + Math.abs(v[2]);
+    // one scale for every turn at this tilt, so the box doesn't pulse as it goes round; within 10 degrees of
+    // a flat view it grows to fill the chart
+    const { top, bottom, left } = look, flat = Math.max(...d.map(Math.abs));
+    const w = Math.max(0, 1 - Math.acos(Math.min(1, flat)) / (Math.PI / 18)), right = look.right + (look.rightFlat - look.right) * w;
+    const fit = (sr, su) => Math.min((W - left - right) / (2 * sr), (H - top - bottom) / (2 * su));
+    const free = fit(Math.SQRT2, Math.SQRT2 * Math.abs(se) + ce);
+    const S = Math.max(10, free + (fit(span(r), span(u)) - free) * w);
+    const cx = left + (W - left - right) / 2 + cam.dx, cy = top + (H - top - bottom) / 2 + cam.dy;
+    const dot = (v, q) => v[0] * q[0] + v[1] * q[1] + v[2] * q[2];
+    return { r, u, d, S, cx, cy, xy: q => [cx + S * dot(r, q), cy - S * dot(u, q)], depth: q => dot(d, q) };
+  };
+
+  // the box: the three walls behind the dots with their grid, then ticks and titles on the outer edges
+  const box = V => {
+    const { p, narrow } = look, out = [], fs = narrow ? 11 : 12, tfs = narrow ? 12 : 13;
+    const back = V.d.map(v => v >= 0 ? -1 : 1);
+    const pt = (a, va, b, vb, w, vw) => { const q = [0, 0, 0]; q[a] = va; q[b] = vb; q[w] = vw; return V.xy(q); };
+    // ECharts reuses elements by position in the list, so a line can follow a label: always reset its place
+    const still = { x: 0, y: 0, rotation: 0, silent: true };
+    const line = (A, B, stroke) => out.push({ type: "line", ...still, shape: { x1: A[0], y1: A[1], x2: B[0], y2: B[1] }, style: { stroke, lineWidth: 1, fill: null } });
+    const text = (s, x, y, rotation, fill, size, align) => out.push({ type: "text", silent: true, x, y, rotation,
+      style: { text: s, fill, font: `${size}px ${p.font}`, align, verticalAlign: "middle" } });
+
+    for (const w of [0, 1, 2]) {
+      const [a, b] = [0, 1, 2].filter(i => i !== w), s = back[w];
+      out.push({ type: "polygon", ...still, style: { fill: p.panel },
+        shape: { points: [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => pt(a, i, b, j, w, s)) } });
+    }
+    for (const w of [0, 1, 2]) {
+      const [a, b] = [0, 1, 2].filter(i => i !== w), s = back[w];
+      for (const t of axes[a].ticks) line(pt(a, axes[a].at(t), b, -1, w, s), pt(a, axes[a].at(t), b, 1, w, s), p.grid);
+      for (const t of axes[b].ticks) line(pt(a, -1, b, axes[b].at(t), w, s), pt(a, 1, b, axes[b].at(t), w, s), p.grid);
+    }
+    for (const a of [0, 1, 2]) {
+      const [b, w] = [0, 1, 2].filter(i => i !== a);
+      const len = 2 * V.S * Math.hypot(V.r[a], V.u[a]);
+      if (len < 40) continue;                                          // seen end-on: nothing to read
+      // of the two outer edges along this axis, the lower one; the left one when the axis stands up
+      const upright = Math.abs(V.u[a]) > Math.abs(V.r[a]);
+      const [vb, vw] = [[-back[b], back[w]], [back[b], -back[w]]].sort((m, q) => {
+        const M = pt(a, 0, b, m[0], w, m[1]), Q = pt(a, 0, b, q[0], w, q[1]);
+        return upright ? M[0] - Q[0] : Q[1] - M[1];
+      })[0];
+      const A = pt(a, -1, b, vb, w, vw), B = pt(a, 1, b, vb, w, vw), mid = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+      const dx = (B[0] - A[0]) / len, dy = (B[1] - A[1]) / len;
+      let nx = -dy, ny = dx;                                           // outward normal, away from the box centre
+      if (nx * (mid[0] - V.cx) + ny * (mid[1] - V.cy) < 0) { nx = -nx; ny = -ny; }
+      line(A, B, p.axis);
+      const labels = axes[a].ticks.map(t => tsNum(t)), wide = Math.max(...labels.map(s => textW(s, fs, p.font)));
+      const align = nx < -0.4 ? "right" : nx > 0.4 ? "left" : "center";
+      // skip labels when the axis is foreshortened
+      const need = Math.min((wide + 10) / Math.max(Math.abs(dx), 0.01), (fs + 6) / Math.max(Math.abs(dy), 0.01));
+      const every = Math.max(1, Math.ceil(need / (len / (labels.length - 1))));
+      axes[a].ticks.forEach((t, i) => {
+        const T = pt(a, axes[a].at(t), b, vb, w, vw);
+        line(T, [T[0] - 5 * nx, T[1] - 5 * ny], p.axis);
+        if (i % every === 0) text(labels[i], T[0] + nx * 8, T[1] + ny * (8 + fs / 2), 0, p.axis, fs, align);
+      });
+      const name = [title[a] || "xyz"[a], units[a] && `(${units[a]})`].filter(Boolean).join(" ");
+      let rot = Math.atan2(-dy, dx);
+      if (rot > Math.PI / 2 + 0.01) rot -= Math.PI; else if (rot < -Math.PI / 2 + 0.01) rot += Math.PI;
+      const off = 8 + Math.abs(nx) * wide * (align === "center" ? 0.5 : 1) + Math.abs(ny) * fs + 6 + tfs / 2;
+      text(name, mid[0] + nx * off, mid[1] + ny * off, rot, p.text, tfs, "center");
+    }
+    return out;
+  };
+
+  // dots far to near, so near ones cover far ones; a highlighted group goes over the greys. Near dots are
+  // a little larger, except square-on, where size would read as a value
+  const place = V => {
+    const cue = 0.14 * Math.min(1, (1 - Math.max(...V.d.map(Math.abs))) / 0.1);
+    const list = dots.map(o => {
+      const z = V.depth(o.u), [x, y] = V.xy(o.u), dim = pick != null && groups[o.k].name !== pick;
+      return { x, y, k: o.k, i: o.i, dim, s: size * (1 + cue * z), z: dim ? z - 10 : z };
+    });
+    return list.sort((a, b) => a.z - b.z);
+  };
+
+  // the cloud, painted by hand: ECharts makes an object of every dot, too slow for big clouds.
+  // At rest at 2x or more, so the PNG stays sharp
+  const sheet = document.createElement("canvas"), pen = sheet.getContext("2d", { willReadFrequently: n > 300 });
+  // big clouds are blended pixel by pixel: thousands of canvas circles per frame are too slow
+  const rgb = col => {
+    const g = rgb.g ||= Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+    g.clearRect(0, 0, 1, 1); g.fillStyle = col; g.fillRect(0, 0, 1, 1);
+    return g.getImageData(0, 0, 1, 1).data;
+  };
+  const dab = (list, k) => {
+    const W = sheet.width, H = sheet.height, img = pen.createImageData(W, H), px = img.data;
+    const live = look.cols.map(rgb), grey = rgb(look.p.muted);
+    for (const q of list) {
+      const col = q.dim ? grey : live[q.k], op = q.dim ? Math.min(alpha, 0.5) : alpha;
+      const x = q.x * k - 0.5, y = q.y * k - 0.5, R = q.s * k / 2;
+      const x0 = Math.max(0, Math.ceil(x - R - 0.5)), x1 = Math.min(W - 1, Math.floor(x + R + 0.5));
+      const y0 = Math.max(0, Math.ceil(y - R - 0.5)), y1 = Math.min(H - 1, Math.floor(y + R + 0.5));
+      for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) {
+        const cover = R + 0.5 - Math.sqrt((i - x) * (i - x) + (j - y) * (j - y));   // soft edge, one pixel wide
+        if (cover <= 0) continue;
+        const o = 4 * (j * W + i), src = op * Math.min(1, cover), under = px[o + 3] / 255 * (1 - src), sum = src + under;
+        px[o] = (col[0] * src + px[o] * under) / sum;
+        px[o + 1] = (col[1] * src + px[o + 1] * under) / sum;
+        px[o + 2] = (col[2] * src + px[o + 2] * under) / sum;
+        px[o + 3] = 255 * sum;
+      }
+    }
+    pen.putImageData(img, 0, 0);
+  };
+  const paint = list => {
+    const { p, cols } = look, k = moving ? devicePixelRatio || 1 : Math.max(2, devicePixelRatio || 1);
+    const W = el.clientWidth, H = el.clientHeight;
+    sheet.width = Math.round(W * k); sheet.height = Math.round(H * k);     // also clears it
+    pen.setTransform(k, 0, 0, k, 0, 0);
+    if (n <= 300) for (const q of list) {
+      pen.fillStyle = q.dim ? p.muted : cols[q.k]; pen.globalAlpha = q.dim ? Math.min(alpha, 0.5) : alpha;
+      pen.beginPath(); pen.arc(q.x, q.y, q.s / 2, 0, 2 * Math.PI); pen.fill(); pen.stroke();
+    }
+    else dab(list, k);
+    return { type: "image", x: 0, y: 0, rotation: 0, silent: true, style: { image: sheet, x: 0, y: 0, width: W, height: H } };
+  };
+
+  // the dot under the cursor (the nearest within reach; the front one on a tie), the only real ECharts dot
+  let shown = [], hot = null;
+  const hit = (x, y) => {
+    let best = null, near = Infinity;
+    for (const q of shown) {
+      const d = Math.hypot(q.x - x, q.y - y);
+      if (d <= q.s / 2 + 3 && d <= near) { near = d; best = q; }
+    }
+    return best;
+  };
+  const hotDot = () => ({ id: "hot", type: "scatter", z: 3, data: !hot ? [] : [{ value: [hot.x, hot.y], k: hot.k, i: hot.i,
+    symbolSize: hot.s * 1.6, itemStyle: { color: hot.dim ? look.p.muted : look.cols[hot.k], borderColor: look.p.panel, borderWidth: 0.8 } }] });
+  const hover = q => {
+    if (q === hot) return;
+    hot = q;
+    c.setOption({ series: [hotDot()] });
+    c.dispatchAction(q ? { type: "showTip", seriesIndex: 1, dataIndex: 0 } : { type: "hideTip" });
+  };
+
+  // one frame: only the box and the dots change
+  let V = null;
+  const frame = () => {
+    V = project();
+    shown = place(V); hot = null;
+    const children = [...box(V), paint(shown)];
+    return [{ id: "box", type: "custom", silent: true, z: 1, tooltip: { show: false }, data: [[0, 0]],
+              renderItem: () => ({ type: "group", children }) }, hotDot()];
+  };
+  let queued = 0;
+  const draw = () => { queued ||= requestAnimationFrame(() => { queued = 0; c.setOption({ series: frame() }); }); };
+
+  // the whole option from the current palette, size and highlight
+  const build = () => {
+    const narrow = tsNarrow(el), p = tsPal(), { text, tip } = tsLook(p, narrow), lg = legend(p, narrow);
+    look = { p, narrow, cols: groups.map((_, k) => colOf(k, p)), top: lg.rows ? 16 + lg.rows * lg.rowH : 16,
+             bottom: narrow ? 46 : 52, left: narrow ? 52 : 72, right: narrow ? 42 : 72, rightFlat: narrow ? 16 : 72 };
+    // when the width limits the box, drop the height it can't use
+    const W = el.clientWidth, tilt = Math.abs(home.el) * Math.PI / 180;
+    const need = look.top + look.bottom + Math.max(W - look.left - look.rightFlat,
+      (W - look.left - look.right) / Math.SQRT2 * (Math.SQRT2 * Math.sin(tilt) + Math.cos(tilt)));
+    el.style.height = Math.round(Math.min(maxH, need)) + "px";
+    c.resize();
+    ctl.row.classList.toggle("narrow", narrow);
+    const px = { type: "value", show: false, min: 0 };                 // canvas pixels as the coordinates
+    return {
+      animation: false, textStyle: text,
+      tooltip: { trigger: "item", triggerOn: "none", ...tip, confine: true,
+        formatter: q => {
+          const g = groups[q.data.k], v = g.pts[q.data.i], esc = s => String(s).replace(/[&<>"]/g, ch => `&#${ch.charCodeAt(0)};`);
+          const head = v[3] || g.name;
+          return (head ? `<b>${esc(head)}</b><br>` : "") +
+            (v[3] && g.name ? `<span style="color:${q.color}">●</span> ${esc(g.name)}<br>` : "") +
+            [0, 1, 2].map(a => `${esc(title[a] || "xyz"[a])}: ${esc(tsVal(v[a], units[a]))}`).join("<br>");
+        } },
+      grid: { left: 0, right: 0, top: 0, bottom: 0 },
+      xAxis: { ...px, max: el.clientWidth }, yAxis: { ...px, max: el.clientHeight, inverse: true },
+      graphic: lg.items, series: frame()
+    };
+  };
+  const redraw = () => { c.setOption(build(), true); chips(); };
+
+  const choose = g => { halt(); if (!named) return; pick = pick === g ? null : g; redraw(); };
+
+  // turn to a view, the short way round (at once under reduced motion)
+  let tween = 0;
+  const turn = (to, then) => {
+    spinning = false;
+    cancelAnimationFrame(tween);
+    const from = { ...cam }, by = mod(to.az - from.az), t0 = performance.now();
+    const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500;
+    moving = true;
+    const tick = now => {
+      const t = ms ? Math.min(1, Math.max(0, (now - t0) / ms)) : 1, s = t * t * (3 - 2 * t);
+      Object.assign(cam, { az: from.az + by * s, el: from.el + (to.el - from.el) * s, dx: from.dx * (1 - s), dy: from.dy * (1 - s) });
+      if (t < 1) tween = requestAnimationFrame(tick);
+      else { Object.assign(cam, to, { dx: 0, dy: 0 }); moving = false; chips(); then?.(); }
+      draw();
+    };
+    tween = requestAnimationFrame(tick);
+  };
+
+  // the opening spin: a slow turn that shows the box is 3D, until the reader steps in
+  const speed = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : O.spin;
+  let spinning = false, over = false, seen = false, last = 0;
+  const spin = now => {
+    tween = requestAnimationFrame(spin);
+    if (now - last < 30) return;                                       // about 30 frames a second is plenty
+    cam.az = mod(cam.az + speed * Math.min(now - last, 100) / 1000);
+    last = now; moving = true; draw();
+  };
+  // run or pause, by whether the chart is on screen and free of the mouse
+  const pace = () => {
+    cancelAnimationFrame(tween);
+    if (spinning && seen && !over) { last = performance.now(); tween = requestAnimationFrame(spin); }
+    else if (moving) { moving = false; draw(); }
+  };
+  const start = () => { if (speed) { spinning = true; pace(); chips(); } };
+  const halt = () => { if (spinning) { spinning = false; pace(); chips(); } };
+
+  // controls: the views on the left, Reset once anything differs from the opening state; downloads in the corner
+  ctl = tsControls("{{ $id }}", { download: O.dl, png: O.png, scale: false });
+  ctl.row.style.marginLeft = ctl.row.style.marginRight = "0";
+  const btn = (label, onclick) => Object.assign(document.createElement("button"), { type: "button", textContent: label, onclick });
+  const vb = Object.entries(views).map(([k, v]) => ({ v, b: btn(k.toUpperCase(), () => turn(v)) }));
+  const reset = btn(tsT.reset, () => { if (pick !== deflt) { pick = deflt; redraw(); } turn(home, start); });
+  ctl.left.append(...vb.map(x => x.b), reset);
+  const chips = () => {
+    vb.forEach(({ v, b }) => { const on = !spinning && isAt(v); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    reset.style.display = pick === deflt && (speed ? spinning : isAt(home)) ? "none" : "";
+  };
+
+  await tsReady;
+  c = echarts.init(el, null, { locale: tsLocale });
+  redraw();
+  tsOnTheme(redraw);
+  addEventListener("resize", redraw);
+  if (speed) {
+    start();
+    new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; if (spinning) pace(); }, { threshold: 0.3 }).observe(el);
+    el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { over = true; if (spinning) pace(); } });
+    el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { over = false; if (spinning) pace(); } });
+    ctl.row.addEventListener("click", halt, true);                     // any button, before its own action
+  }
+
+  // drag = rotate, Shift + drag = move. The pointer is captured only once it has really moved, so clicks
+  // still reach the dots and the legend
+  let drag = null;
+  el.addEventListener("pointerdown", e => {
+    if (e.button || !e.isPrimary) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false };
+  });
+  el.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) {
+      if (Math.hypot(dx, dy) < 5) return;
+      spinning = false;
+      cancelAnimationFrame(tween);
+      drag.on = moving = true;
+      el.setPointerCapture(e.pointerId);
+      c.dispatchAction({ type: "hideTip" });
+    }
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (e.shiftKey) { cam.dx += dx; cam.dy += dy; }
+    else { cam.az = mod(cam.az - dx * 0.4); cam.el = Math.max(-90, Math.min(90, cam.el + dy * 0.4)); }
+    draw(); chips();
+  });
+  const drop = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.on) { moving = false; draw(); }
+    drag = null;
+  };
+  el.addEventListener("pointerup", drop);
+  el.addEventListener("pointercancel", drop);
+  const zr = c.getZr();
+  let hovering = 0;
+  zr.on("mousemove", e => {
+    const { offsetX: x, offsetY: y } = e;
+    cancelAnimationFrame(hovering);
+    hovering = requestAnimationFrame(() => { if (!moving) hover(hit(x, y)); });
+    if (!e.target) zr.setCursorStyle(drag?.on ? "grabbing" : "grab");
+  });
+  zr.on("globalout", () => { cancelAnimationFrame(hovering); hover(null); });
+  zr.on("click", e => {
+    halt();                                                              // a tap anywhere stops the spin; legend rows have their own click
+    const q = e.offsetY > look.top - 8 && hit(e.offsetX, e.offsetY);
+    if (q) choose(groups[q.k].name);
+  });
+
+  ctl.png = () => { moving = false; c.setOption({ series: frame() }); tsPNG(c, O.name); };   // at rest = sharp
+  const cell = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
+  ctl.download = () => tsCSV(O.name, ["group", "label", ...title.map((t, a) => t || "xyz"[a])].map(cell),
+    groups.flatMap(g => g.pts.map(q => [cell(g.name), cell(q[3]), q[0], q[1], q[2]])));
+})();
+</script>
+{{ partial "chart-figure.html" (dict "part" "close" "ctx" .) }}
