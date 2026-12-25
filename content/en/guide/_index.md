@@ -62,3 +62,9 @@ sidebar: false
 ```
 
 With nothing set, a page has no sidebar.
+
+On posts and projects, "where to go next" is a list of five related pages. Hugo picks them by the links between pages and the tags they share. To choose some yourself, name them in the header as area and folder: they come first, in your order, and the rest of the list is filled as usual.
+
+```yaml
+related: ["blog/the-wave", "projects/floods-2024"]
+```
