@@ -8,7 +8,7 @@
 {{ $image2x := $image.Fill "140x140 center webp" }}
 {{ $image3x := $image.Fill "600x600 center webp" }}
 
-<div class="wrapper about-page">
+<div class="wrapper about-page{{ if partial "has-sidebar.html" . }} has-sidebar{{ end }}">
 
   <section class="about">
 
@@ -53,6 +53,8 @@
   {{ end }}
 
 </section>
+
+{{ if partial "has-sidebar.html" . }}{{ partial "sidebar.html" . }}{{ end }}
 
 </div>
 

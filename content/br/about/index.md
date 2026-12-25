@@ -1,6 +1,7 @@
 ---
 title: "Sobre"
 layout: "about"
+sidebar: true
 ---
 
 ## Motivações
