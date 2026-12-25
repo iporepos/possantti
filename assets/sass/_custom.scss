@@ -177,6 +177,13 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+// Light/dark icon (header.html): drawn in the heading colour, like the menu links.
+.menu a#mode { color: $black; }
+html.dark .menu a#mode { color: $dark-white; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .menu a#mode { color: $dark-white; }
+}
+
 // Site name in the navbar: heading colour, like the author name on the home
 // page (it inherited the lighter body text colour). Hover keeps it too.
 .navbar-sitename,

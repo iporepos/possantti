@@ -68,8 +68,12 @@
                 {{ end }}
             </ul>
             <a id="mode" href="#">
-                {{ partial "svgs/sun.svg" (dict "height" 21 "width" 21 "class" "mode-sunny" "title" "LIGHT") . }}
-                {{ partial "svgs/sun.svg" (dict "height" 21 "width" 21 "class" "mode-moon" "title" "DARK") . }}
+                {{/* The icon shows the mode in use, as in Sphinx: a sun in light, a crescent moon in dark. The
+                     theme's classes say the opposite (they name the mode a click leads to, like the titles):
+                     .mode-moon is the one shown in light mode, .mode-sunny in dark. Paths only, since the
+                     theme's CSS repaints circles and lines. Same stroke as the sidebar icon below. */}}
+                <svg class="mode-moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>DARK</title><path d="M7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="mode-sunny" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>LIGHT</title><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>
             </a>
             {{/* Shows / hides the sidebar (layouts/partials/sidebar.html), on pages that have one */}}
             {{ if .Params.sidebar }}
