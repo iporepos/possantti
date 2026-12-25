@@ -804,6 +804,51 @@ Data: `{"meta": {"xtitle", "xunits", "ytitle", "yunits"}, "groups": {"South": [[
 {{< scatter src="scatter-cloud.json" scale=log xtitle="Variable X" ytitle="Variable Y" name="scatter-cloud" caption="15 000 pairs from a long-tailed distribution, no groups, no labels: the dots fade so the cloud reads as density." credit="Synthetic sample data" >}}
 
 
+## scatter3d
+
+Three variables as dots in a box the reader can turn, in groups compared by colour: the 3D sibling of `scatter`. Drag to rotate, Shift + drag to move the box. The buttons under the chart go to the opening angle (3D) or square-on to two of the axes (XY, XZ, YZ), and Reset restores the opening angle and highlight. Hover a dot for its readout; click a group, in the legend or on any of its dots, to highlight it. On a phone, a sideways drag rotates and an up-down swipe scrolls the page. No zoom and no log scale for now. `layouts/shortcodes/scatter3d.html` → `layouts/partials/chart-assets.html` + `chart-figure.html`; no 3D library: the dots are projected and painted in the shortcode, inside an ECharts chart (box, legend, readout).
+
+Data: as in `scatter`, with a third value: `{"meta": {"xtitle", "xunits", "ytitle", "yunits", "ztitle", "zunits"}, "groups": {"South": [[x, y, z, "label"], ...], ...}}`, or a plain `[[x, y, z], ...]` array. Tested to 20 000 dots, where it still turns but less smoothly; mind the file size too (5570 labelled dots are 200 KB).
+
+<p class="sg-subheading">Parameters</p>
+
+| Param         | Default        | Description                                                                                         |
+|---------------|----------------|-------------------------------------------------------------------------------------------------------|
+| `src`         | required       | Groups file or plain `[[x, y, z, "label"], ...]` array; a comma list of files.                       |
+| `view`        | `30,25`        | Opening angle: `"turn,tilt"` in degrees (`0,0` faces XZ, tilt 90 looks straight down), or `xy` \| `xz` \| `yz`. |
+| `spin`        | `false`        | Slow rotation until the reader steps in: `true` (6° per second) or a speed, negative for the other way. Pauses under the mouse and off screen; a drag, tap or button stops it, Reset starts it again. Off under reduced motion. |
+| `xtitle`, `xunits`, `ytitle`, `yunits`, `ztitle`, `zunits` | meta | Axis titles and units. The call wins over meta.            |
+| `labels`, `highlight`, `color`, `size`, `opacity` | as `scatter` | Same as `scatter`.                                                    |
+| `download`, `png` | `true`     | `false` hides the CSV / the PNG download. The PNG keeps the current angle.                           |
+| `height`      | `480px`        | Largest chart height; a narrow chart (phones) gets shorter to fit the box.                            |
+| `name`        | `scatter3d`    | Download file name (CSV, PNG).                                                                        |
+| `title`, `caption`, `credit`, `width`, … | as `img` | Same as `timeseries`.                                                                    |
+
+<p class="sg-subheading"><code>spin=true</code> — 180 catchments in three climates, default angle, turning slowly at first</p>
+
+```text
+{{</* scatter3d src="scatter3d-catchments.json" spin=true caption="..." credit="..." */>}}
+```
+
+{{< scatter3d src="scatter3d-catchments.json" spin=true name="scatter3d-catchments" caption="Rain, potential evapotranspiration and runoff at 180 catchments in three climates. Drag to turn the box: the dots lie on one curved sheet, the water balance." credit="Synthetic sample data" >}}
+
+<p class="sg-subheading">5570 dots, one per municipality in Brazil — a large cloud</p>
+
+```text
+{{</* scatter3d src="https://data.possantti.net/blog/guide/scatter3d-municipalities.json" view="-35,20" caption="..." credit="..." */>}}
+```
+
+{{< scatter3d src="https://data.possantti.net/blog/guide/scatter3d-municipalities.json" view="-35,20" name="scatter3d-municipalities" caption="As many dots as Brazil has municipalities, in its five regions; the values are invented. Click a region to bring it out of the cloud." credit="Synthetic sample data" >}}
+
+<p class="sg-subheading">Plain array, 20 000 dots — the edge case</p>
+
+```text
+{{</* scatter3d src="https://data.possantti.net/blog/guide/scatter3d-lorenz.json" view="35,15" xtitle="X" ytitle="Y" ztitle="Z" caption="..." credit="..." */>}}
+```
+
+{{< scatter3d src="https://data.possantti.net/blog/guide/scatter3d-lorenz.json" view="35,15" xtitle="X" ytitle="Y" ztitle="Z" name="scatter3d-lorenz" caption="20 000 states of the Lorenz system, a simple model of convection: two wings that only separate from some angles." credit="Computed from the Lorenz equations" >}}
+
+
 ## Equations
 
 Math is rendered by [KaTeX](https://katex.org/) 0.16.9, loaded from a CDN by
