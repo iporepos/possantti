@@ -27,6 +27,7 @@ How to use this site's own building blocks: what each one shows, its options, an
 | how two variables relate | [`scatter`](/guide/scatter/) |
 | how three variables relate | [`scatter3d`](/guide/scatter3d/) |
 | a value over a territory, with zoom | [`datamap`](/guide/datamap/) |
+| several variables or dates over a territory, to explore | [`datamaplab`](/guide/datamaplab/) |
 | one of my Google maps, with its layers | [`mymaps`](/guide/mymaps/) |
 | how posts and projects connect | [`pagegraph`](/guide/pagegraph/) |
 | an equation | [`$ … $`](/guide/writing/#equations) |

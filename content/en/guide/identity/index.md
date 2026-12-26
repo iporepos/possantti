@@ -46,6 +46,7 @@ These set their sizes in their own code, outside the six above:
 | `datamap`: city names | 12 px (9 pt) | 12 px (9 pt) |
 | `datamap`: scale bar, corner coordinates | **11 px (8.25 pt)** | **11 px (8.25 pt)** |
 | `datamap`: colour bar title, tick labels | 14 px, 12 px | 14 px, 12 px |
+| `datamaplab`: menus; histogram title, readout, tick labels | 14 px; 14, 13, 12 px | 16 px; 14, 13, 12 px |
 
 A chart in a narrow figure (`width=60`) uses its phone sizes on a computer too.
 
