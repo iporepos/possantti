@@ -20,6 +20,7 @@ project_tools: ["Python", "QGIS", "SAGA", "PCRaster", "GDAL", "LaTeX"]
 project_team: ["Guilherme Fernandes Marques (coordinator, IPH/UFRGS)", "Fernando Jorge Corrêa Magalhães Filho (IPH/UFRGS)"]
 categories: ["projects"]
 tags: ["water security", "drought", "payment for ecosystem services", "reservoirs", "multicriteria", "USLE"]
+related: ["projects/pes-venancio-aires"]
 ---
 
 {{< project_header >}}
