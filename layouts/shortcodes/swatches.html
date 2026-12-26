@@ -1,0 +1,13 @@
+{{/*
+  swatches — a table of colours for the guide's Visual identity page: each one on the light and on the dark
+  page. One per line, `name | light | dark | role`; "-" where a mode has none. Styles: .sw in custom.css.
+*/}}
+<table class="sw">
+<thead><tr><th>Name</th><th>Light</th><th>Dark</th><th>Used for</th></tr></thead>
+<tbody>
+{{ range split (trim .Inner "\n\r ") "\n" }}{{ $c := apply (split . "|") "strings.TrimSpace" "." }}{{ if ge (len $c) 4 }}
+<tr><td>{{ index $c 0 | $.Page.RenderString }}</td>
+{{ range $m, $h := slice (index $c 1) (index $c 2) }}<td>{{ if ne $h "-" }}<span class="sw-on{{ if $m }} dk{{ end }}"><i style="background: {{ $h | safeCSS }}"></i></span><code>{{ $h }}</code>{{ end }}</td>{{ end }}
+<td>{{ index $c 3 | $.Page.RenderString }}</td></tr>
+{{ end }}{{ end }}
+</tbody></table>

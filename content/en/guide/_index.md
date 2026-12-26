@@ -33,6 +33,8 @@ How to use this site's own building blocks: what each one shows, its options, an
 | a video | [`ytvideo`](/guide/writing/#video) |
 | code | [fenced blocks](/guide/writing/#code-blocks) |
 
+For fonts, text sizes and colours, see [Visual identity](/guide/identity/).
+
 ## Common to every figure
 
 These work the same way in every image, slider, chart and video. Each page lists only what differs.

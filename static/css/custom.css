@@ -248,6 +248,12 @@ html.dark .carousel-item {
   display: block;
 }
 
+/* Colour table of the Visual identity guide page (`swatches`): each colour on its own page background */
+.sw code { font-size: var(--fs-sm); }
+.sw-on { display: inline-block; padding: 6px; margin-right: 8px; vertical-align: middle; background: #f2f0ec; border: 1px solid #d9d5cc; }
+.sw-on.dk { background: #1a1a1a; border-color: #4a4d56; }
+.sw-on i { display: block; width: 44px; height: 20px; }
+
 /* Google My Maps embed (`mymaps`); its shape comes inline, from `ratio` */
 .mymaps {
   display: block;
