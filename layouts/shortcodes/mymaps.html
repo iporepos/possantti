@@ -1,0 +1,21 @@
+{{/*
+  mymaps — one of my Google My Maps, embedded, in the same figure and caption block as the charts.
+  Everything in the map (layers, colours, pop-ups) is edited in My Maps, and the page follows. The map
+  must be shared as "anyone with the link". Docs + live example: /guide/mymaps/.
+
+    {{< mymaps id="1F2r9aE2ikmUPdplswcceL57m57tfWlQ" caption="..." credit="..." >}}
+
+  Params:
+    id        The map's id (the `mid` in its address), or the whole address or embed link. Required.
+    center    Opening centre, "latitude,longitude"; needs `zoom` too. Default: the view saved in My Maps.
+    zoom      Opening zoom, 1 (world) to 20 (street).
+    ratio     Shape of the map, width:height ("16:9", "2:1"). Default: "4:3". At least 360px tall, for phones.
+    title, title_sep, caption, credit, width, align, width_caption, align_caption: as in `img`.
+*/}}
+{{ $id := .Get "id" | default "" }}{{ with findRESubmatch `[?&;]mid=([\w-]+)` $id 1 }}{{ $id = index . 0 1 }}{{ end }}
+{{ if not (findRE `^[\w-]+$` $id) }}{{ errorf "mymaps: needs the id or address of a My Maps map: %s" .Position }}{{ end }}
+{{ $q := printf "mid=%s&ehbc=2E312F" $id }}
+{{ if and (.Get "center") (.Get "zoom") }}{{ $q = printf "%s&ll=%s&z=%v" $q (replace (.Get "center") " " "") (.Get "zoom") }}{{ end }}
+{{ partial "chart-figure.html" (dict "part" "open" "ctx" .) }}
+<iframe class="mymaps" src="https://www.google.com/maps/d/embed?{{ $q | safeURL }}" title="{{ .Get "title" | default (.Get "caption") | default "Google My Maps" | markdownify | plainify }}" style="aspect-ratio: {{ replace (.Get "ratio" | default "4:3") ":" " / " | safeCSS }};" loading="lazy" allowfullscreen></iframe>
+{{ partial "chart-figure.html" (dict "part" "close" "ctx" .) }}

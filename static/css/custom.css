@@ -248,6 +248,14 @@ html.dark .carousel-item {
   display: block;
 }
 
+/* Google My Maps embed (`mymaps`); its shape comes inline, from `ratio` */
+.mymaps {
+  display: block;
+  width: 100%;
+  min-height: 360px;
+  border: 0;
+}
+
 /* Before/after comparison slider */
 .before-after {
   margin: 2rem auto;
