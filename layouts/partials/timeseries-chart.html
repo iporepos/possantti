@@ -101,12 +101,12 @@
   // the marker: filled dot with its value, dashed line down the panel (no animation: it jumps, as the photos do)
   const markSeries = p => {
     const col = colOf(S[LI], p), s = shots[cur];
-    // the plot runs to the photo's right edge: near it the value goes left of the dot, not cut off
-    const edge = bare && s && echarts.number.parseDate(s[0]) > first + 0.94 * (last - first);
     return { id: "fs-mark", type: "scatter", xAxisIndex: L, yAxisIndex: L, data: s ? [s] : [], z: 20,
              symbolSize: 10, itemStyle: { color: col, borderColor: p.panel, borderWidth: 2 }, animation: false, silent: true,
-             label: { show: true, position: edge ? "left" : "top", distance: 8, color: p.text, fontFamily: p.font, fontWeight: "bold",
-                      backgroundColor: p.panel, padding: [2, 4], formatter: q => tsVal(q.value[1], P[L].units) },
+             // the value to the left of the dot, always inside the plot; by the y axis there is no room, so right
+             label: { show: true, position: "left", distance: 8, color: p.text, fontFamily: p.font, fontWeight: "bold",
+                      textBorderColor: p.panel, textBorderWidth: 3, formatter: q => tsVal(q.value[1], P[L].units) },
+             labelLayout: q => q.labelRect.x < tsLook(p, tsNarrow(el)).left ? { x: q.rect.x + q.rect.width + 8, align: "left" } : {},
              markLine: { silent: true, symbol: "none", animation: false, label: { show: false },
                          lineStyle: { color: col, type: "dashed", width: 1, opacity: 0.7 },
                          data: s ? [{ xAxis: s[0] }] : [] } };
@@ -176,9 +176,17 @@
       tooltip: { trigger: "axis", ...tip, formatter: ps => (ps = ps.filter(q => q.seriesIndex < S.length &&            // records of a multi-record panel: only those with a value that day
         !(S[q.seriesIndex].q.lines.length > 1 && q.value?.[1] == null))).length ? [tsStamp(ps[0].axisValue, res), ...ps.map(q =>
         `${q.marker}${name(S[q.seriesIndex])}<b style="float:right;margin-left:20px">${tsVal(q.value[1], S[q.seriesIndex].q.units)}</b>`)].join("<br>") : "",
-        // inside a timelapse the plot is small: just the value and unit, styled as the marker's label
-        ...(bare && { backgroundColor: p.panel, borderWidth: 0, padding: [2, 4], extraCssText: "box-shadow:none;border-radius:0",
+        // inside a timelapse the plot is small: just the value and unit, as the marker's label: plain text with a
+        // thin outline, to the left of the point (right of it by the y axis)
+        ...(bare && { backgroundColor: "transparent", borderWidth: 0, padding: 0, transitionDuration: 0,
+                      extraCssText: `box-shadow:none;border-radius:0;line-height:1;-webkit-text-stroke:3px ${p.panel};paint-order:stroke fill`,
                       textStyle: { color: p.text, fontFamily: p.font, fontWeight: "bold", fontSize: 12 },
+                      position: (at, ps, dom, r, { contentSize: [w, h] }) => {
+                        const q = [].concat(ps).find(q => q.seriesIndex < S.length && q.value?.[1] != null);
+                        if (!q) return at;
+                        const [x, y] = c.convertToPixel({ seriesIndex: q.seriesIndex }, q.value);
+                        return [x - 13 - w < left ? x + 13 : x - 13 - w, y - h / 2];
+                      },
                       formatter: ps => (ps = ps.filter(q => q.seriesIndex < S.length && q.value?.[1] != null)).length
                         ? ps.map(q => tsVal(q.value[1], S[q.seriesIndex].q.units)).join("<br>") : "" }) },
       axisPointer: { link: [{ xAxisIndex: "all" }] },
