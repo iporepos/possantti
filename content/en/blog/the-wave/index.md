@@ -23,7 +23,7 @@ What gave me the heaviest doses of _dopamine_ in this whole AI agent business wa
 
 The animation below, for example, was prototyped in a few hours with the help of AI. But hold on: not all of those hours were spent in front of a computer. For some of them I was lying in a _hammock_, half asleep, sending voice messages. For others I was taking a break from a run on the Guaíba waterfront, also sending voice messages. In the end, yes, there was some office work, with the data connected. But the focus, unlike in the pre-AI era, was always **the story to be told with the data**.
 
-{{< timelapse width=60 width_caption=100 labels="ends" tag=false autoplay=true interval=400 caption="Daily rain at the gauges and water levels of the Taquari River, Guaíba Lake and Laguna dos Patos, 28 April to 25 May 2024. Each water level is shown relative to its own level on 28 April." credit="Iporã Possantti" >}}
+{{< timelapse width=60 width_caption=100 labels="ends" tag=false autoplay=true interval=400 caption="Daily rain at the gauges and water levels of the Taquari River, Guaíba Lake and Laguna dos Patos, 28 April to 25 May 2024. Each water level is shown relative to its own level on 28 April." credit="Iporã Possantti; Data: ANA" >}}
 2024-04-28 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-28-en.jpg
 2024-04-29 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-29-en.jpg
 2024-04-30 | https://images.possantti.net/story/animations/patos-2024/brh-gauge-rain-stage-lagoa-dos-patos-2024-04-30-en.jpg
@@ -66,7 +66,7 @@ Nice. But with all this power comes an irresistible urge to keep asking. What di
 
 CHIRPS, a dataset that blends infrared satellite estimates with station records into rainfall maps every five days and every month, shows May 2024 with two dark bands over South America: one over Rio Grande do Sul and Santa Catarina, the other along the equator, from Colombia to the Guianas and the northern Amazon. Both passed 400 mm in the month. Yet the rain map cannot say which of the two was the disaster, because a wet month at the equator and one in the subtropics belong to different climates.
 
-{{< timelapse width=60 width_caption=100 tag=false start=5 caption="Monthly rainfall over South America in 2024. Opens on May." credit="Iporã Possantti, data: CHIRPS" >}}
+{{< timelapse width=60 width_caption=100 tag=false start=5 caption="Monthly rainfall over South America in 2024. Opens on May." credit="Iporã Possantti; Data: CHIRPS" >}}
 Jan | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-01-en.jpg
 Feb | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-02-en.jpg
 Mar | https://images.possantti.net/story/animations/chirps-rain-south-america-2024-03-en.jpg
@@ -83,7 +83,7 @@ Dec | https://images.possantti.net/story/animations/chirps-rain-south-america-20
 
 The standardized precipitation index (SPI) solves this by comparing each place with its own history. SPI-3 adds up the rain of the last three months and expresses it as a distance from the local normal for those same months, in units close to standard deviations. In May 2024 the equatorial band nearly disappears, sitting near zero and sometimes below it, while much of Rio Grande do Sul reaches +2 to +3. A value of +2 already means roughly the wettest 2% of what the local climate produces.
 
-{{< timelapse width=60 width_caption=100 tag=false start=5 caption="Standardized precipitation index over three months (SPI-3), South America, 2024. Blue is wetter than the local normal, brown is drier. Opens on May." credit="Iporã Possantti, data: CHIRPS" >}}
+{{< timelapse width=60 width_caption=100 tag=false start=5 caption="Standardized precipitation index over three months (SPI-3), South America, 2024. Blue is wetter than the local normal, brown is drier. Opens on May." credit="Iporã Possantti; Data: CHIRPS" >}}
 Jan | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-01-en.jpg
 Feb | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-02-en.jpg
 Mar | https://images.possantti.net/story/animations/chirps-spi3-south-america-2024-03-en.jpg
@@ -105,7 +105,7 @@ Rain becomes a flood through rivers, and that is where the data gets thin. Brazi
 
 So I delineated them. With the help of AI, _of course_. In the last month, a heuristic built on topological databases such as HydroSHEDS traced the catchments of **5,983 stations**; how it works is a story for the next post.
 
-{{< variable name="Catchment area" width=60 width_caption=100 tag=false start=3 caption="Catchments of the ANA gauging stations, by drainage area." credit="Iporã Possantti, data: ANA, HydroSHEDS" >}}
+{{< variable name="Catchment area" width=60 width_caption=100 tag=false start=3 caption="Catchments of the ANA gauging stations, by drainage area." credit="Iporã Possantti; Data: ANA, HydroSHEDS" >}}
 <100      | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-0-100-km2-en.jpg
 100–1k    | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-100-1000-km2-en.jpg
 1k–10k    | https://images.possantti.net/story/animations/ana-gauged-catchments-south-america-1000-10000-km2-en.jpg
