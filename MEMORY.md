@@ -1,3 +1,4 @@
+- 2026-12-25: Hidden link between the two CORSAN projects (Venâncio Aires and Encruzilhada do Sul), per the user.
 - 2026-12-25: Hidden link between the Gramado and Canela projects, per the user.
 - 2026-12-25: The page being read is a square in the centre of the map, per the user, instead of a circle with a ring; colour still says post or project, size still says how connected.
 - 2026-12-25: Link lines on the map of pages thinner (1.5px, was 2.5; tag lines 1px), per the user: too heavy in the sidebar, the colour tells them apart.
