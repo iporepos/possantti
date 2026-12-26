@@ -1,0 +1,49 @@
+{{/*
+  datamaplab — a `datamap` the reader can play with: a menu of variables or dates, a histogram that is also the
+  colour bar, a choice of colours and classes, and a larger view over the page.
+  Code: static/js/datamaplab.js, on top of static/js/datamap.js (the map itself, shared with `datamap`).
+
+    {{< datamaplab src="rs.json" caption="..." credit="..." >}}
+    rain    | Annual rainfall | mm         | buda_r, buda_r
+    djf     | Dec–Feb         | mm         | buda_r, buda_r | Rainfall by season
+    jja     | Jun–Aug         | mm         | buda_r, buda_r | Rainfall by season
+    density | People          | people/km² | lapaz_r        |                    | 0,5,10,20,50,100
+    {{< /datamaplab >}}
+
+  One line per variable, the first one shown on opening:
+    column | title | units | colour map | group | breaks
+    Only the column is required. Variables of one group (the dates of one variable) share the class limits, so
+    their colours compare. `breaks`: the limits themselves, both ends included; the reader can still switch.
+
+    Colour map: a second name, after a comma, is the one for dark mode, as `cmap_dark` in `datamap`.
+
+  Params, besides those of `datamap` (src, label, classes, edges, base, zoom, download, png, name,
+  title, caption, credit, width, align…):
+    ratio     Shape of the map, width:height. Default: 3:2, so that map, histogram and controls together are about
+              square and fit a computer screen; about square on phones. A given ratio is kept everywhere.
+    cmap      Colour map of the lines that give none. Default: devon_r.
+    cmaps     The other colour maps on the menu, comma list. Default: devon,lapaz,buda,batlow,bamako.
+*/}}
+{{ $src := .Get "src" }}{{ with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end }}
+{{ $cmap := .Get "cmap" | default "devon_r" }}
+{{ $vars := slice }}
+{{ range split (.Inner | htmlUnescape) "\n" }}{{ with strings.TrimSpace . }}
+  {{ $f := slice }}{{ range split (printf "%s|||||" .) "|" }}{{ $f = $f | append (strings.TrimSpace .) }}{{ end }}
+  {{ $c := split (index $f 3 | default $cmap) "," }}{{ $dark := "" }}{{ if gt (len $c) 1 }}{{ $dark = strings.TrimSpace (index $c 1) }}{{ end }}
+  {{ $breaks := slice }}{{ range split (index $f 5) "," }}{{ with strings.TrimSpace . }}{{ $breaks = $breaks | append (float .) }}{{ end }}{{ end }}
+  {{ $vars = $vars | append (dict "value" (index $f 0) "title" (index $f 1 | default (index $f 0)) "units" (index $f 2) "cmap" (strings.TrimSpace (index $c 0)) "dark" $dark "group" (index $f 4) "breaks" $breaks) }}
+{{ end }}{{ end }}
+{{ if not $vars }}{{ errorf "datamaplab: no variables between the tags, in %s" .Position }}{{ end }}
+{{ $ratio := 0.0 }}{{ with .Get "ratio" | default "3:2" }}{{ $r := split (printf "%v" .) ":" }}{{ $ratio = float (index $r 0) }}{{ if gt (len $r) 1 }}{{ $ratio = div $ratio (float (index $r 1)) }}{{ end }}{{ end }}
+{{ $O := dict "ratio" $ratio "auto" (not (.Get "ratio")) "src" $src "base" (.Get "base" | default "https://data.possantti.net/blog/guide/south-america.json")
+  "label" (.Get "label" | default "name") "classes" (.Get "classes" | default 6 | int)
+  "edges" (ne (printf "%v" (.Get "edges")) "false") "zoom" (.Get "zoom" | default 12 | float) "height" (.Get "height" | default 560 | int)
+  "dl" (ne (printf "%v" (.Get "download")) "false") "png" (ne (printf "%v" (.Get "png")) "false") "name" (.Get "name" | default "map") }}
+{{ $t := dict }}{{ range slice "variable" "previous" "next" "settings" "larger" "close" "colours" "reverse" "classes" "number" "own" "round" "equal" }}{{ $t = merge $t (dict . (i18n (printf "lab.%s" .))) }}{{ end }}
+{{ $lab := dict "vars" $vars "cmaps" (split (.Get "cmaps" | default "devon,lapaz,buda,batlow,bamako") ",") "t" $t }}
+{{ partial "chart-figure.html" (dict "part" "open" "ctx" .) }}
+<div class="datamaplab" id="dml-{{ .Ordinal }}" data-lab="{{ $lab | jsonify }}"><div class="dml-body">
+<div class="datamap" data-lab id="dml-{{ .Ordinal }}-map" data-map="{{ $O | jsonify }}"><canvas role="img" aria-label="{{ .Get "caption" | plainify }}"></canvas><div class="ts-tip"></div></div>
+<div class="dml-hist"><canvas role="img" aria-label="{{ i18n "lab.histogram" }}"></canvas></div>
+</div></div>
+{{ partial "chart-figure.html" (dict "part" "close" "ctx" .) }}

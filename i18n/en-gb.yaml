@@ -279,3 +279,45 @@
 
 - id: "chart.weekdays_abbr"
   translation: "Sun,Mon,Tue,Wed,Thu,Fri,Sat"
+
+- id: "lab.variable"
+  translation: "Variable"
+
+- id: "lab.previous"
+  translation: "Previous variable"
+
+- id: "lab.next"
+  translation: "Next variable"
+
+- id: "lab.settings"
+  translation: "Colours and classes"
+
+- id: "lab.larger"
+  translation: "Larger view"
+
+- id: "lab.close"
+  translation: "Close"
+
+- id: "lab.colours"
+  translation: "Colours"
+
+- id: "lab.reverse"
+  translation: "Reversed"
+
+- id: "lab.classes"
+  translation: "Classes"
+
+- id: "lab.number"
+  translation: "Number of classes"
+
+- id: "lab.own"
+  translation: "Set by the author"
+
+- id: "lab.round"
+  translation: "Equal steps"
+
+- id: "lab.equal"
+  translation: "Equal counts"
+
+- id: "lab.histogram"
+  translation: "Histogram of the values on the map, with their colours"

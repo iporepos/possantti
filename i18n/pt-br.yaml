@@ -278,3 +278,45 @@
 
 - id: "chart.weekdays_abbr"
   translation: "dom,seg,ter,qua,qui,sex,sáb"
+
+- id: "lab.variable"
+  translation: "Variável"
+
+- id: "lab.previous"
+  translation: "Variável anterior"
+
+- id: "lab.next"
+  translation: "Próxima variável"
+
+- id: "lab.settings"
+  translation: "Cores e classes"
+
+- id: "lab.larger"
+  translation: "Ampliar"
+
+- id: "lab.close"
+  translation: "Fechar"
+
+- id: "lab.colours"
+  translation: "Cores"
+
+- id: "lab.reverse"
+  translation: "Invertidas"
+
+- id: "lab.classes"
+  translation: "Classes"
+
+- id: "lab.number"
+  translation: "Número de classes"
+
+- id: "lab.own"
+  translation: "Definidas pelo autor"
+
+- id: "lab.round"
+  translation: "Passos iguais"
+
+- id: "lab.equal"
+  translation: "Contagens iguais"
+
+- id: "lab.histogram"
+  translation: "Histograma dos valores do mapa, com suas cores"

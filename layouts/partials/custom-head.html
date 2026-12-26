@@ -2,6 +2,7 @@
 {{ partial "og-image.html" . }}
 {{/* ECharts + shared helpers for the `timeseries` / `stack` / `ensemble` / `seasonal` / `scatter` / `scatter3d` chart shortcodes (and a
      timelapse with a `series` chart), only where used. */}}
-{{ if or (.HasShortcode "timeseries") (.HasShortcode "stack") (.HasShortcode "ensemble") (.HasShortcode "seasonal") (.HasShortcode "scatter") (.HasShortcode "scatter3d") (.HasShortcode "datamap")
+{{ if or (.HasShortcode "timeseries") (.HasShortcode "stack") (.HasShortcode "ensemble") (.HasShortcode "seasonal") (.HasShortcode "scatter") (.HasShortcode "scatter3d") (.HasShortcode "datamap") (.HasShortcode "datamaplab")
          (and (.HasShortcode "timelapse") (findRE `\{\{<\s*timelapse[^>]*\sseries=` .RawContent)) }}{{ partial "chart-assets.html" . }}{{ end }}
-{{ if .HasShortcode "datamap" }}<script defer src="{{ "js/vendor/crameri.js" | relURL }}"></script><script defer src="{{ "js/datamap.js" | relURL }}"></script>{{ end }}
+{{ if or (.HasShortcode "datamap") (.HasShortcode "datamaplab") }}<script defer src="{{ "js/vendor/crameri.js" | relURL }}"></script><script defer src="{{ "js/datamap.js" | relURL }}"></script>{{ end }}
+{{ if .HasShortcode "datamaplab" }}<script defer src="{{ "js/datamaplab.js" | relURL }}"></script>{{ end }}
