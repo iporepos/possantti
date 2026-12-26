@@ -7,7 +7,7 @@ weight: 20
 
 ## timelapse
 
-Step through a set of same-size images by date (daily rain maps, satellite scenes) instead of an animated GIF: drag or click the date track, use the arrow keys (`Home`/`End` jump to the ends), or press play. Small JS handler, no external library. `layouts/shortcodes/timelapse.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js` (shared with `variable`). The film-strip button downloads the slider as a GIF: every frame with its tag (and the chart, when there is one) plus the credit, at the play interval; photos on another host need a CORS rule there.
+Step through a set of same-size images by date (daily rain maps, satellite scenes) instead of an animated GIF: drag or click the date track, use the arrow keys (`Home`/`End` jump to the ends), or press play. Small JS handler, no external library. `layouts/shortcodes/timelapse.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js` (shared with `variable`). The film-strip button downloads the slider as a GIF: every frame with its tag, the chart when there is one, the slider with its labels and the credit (no buttons), at the play interval; photos on another host need a CORS rule there.
 
 Frames go in the shortcode body, one per line: `label | image`. The image is a `data/images.yaml` key or a direct URL/path. The label is shown on the image tag and under the track; dates (`YYYY-MM-DD`, `YYYY-MM`, `YYYY`) read as "10 Oct 2026", "Apr 2024", "2026" (see `dates`), anything else as written.
 
@@ -194,7 +194,7 @@ For long series (30-odd frames) the in-between tick labels would be a random-loo
 
 ## variable
 
-Step through a set of same-size images along a variable instead of time (maps by catchment size, return period, scenario). Same figure, controls and parameters as `timelapse`; only the defaults differ. Both shortcodes are thin wrappers over one engine: `layouts/shortcodes/variable.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js`. The film-strip button downloads the slider as a GIF: every frame with its tag (and the chart, when there is one) plus the credit, at the play interval; photos on another host need a CORS rule there.
+Step through a set of same-size images along a variable instead of time (maps by catchment size, return period, scenario). Same figure, controls and parameters as `timelapse`; only the defaults differ. Both shortcodes are thin wrappers over one engine: `layouts/shortcodes/variable.html` → `layouts/partials/frameslider.html` + `static/js/frameslider.js`. The film-strip button downloads the slider as a GIF: every frame with its tag, the chart when there is one, the slider with its labels and the credit (no buttons), at the play interval; photos on another host need a CORS rule there.
 
 ### Parameters
 

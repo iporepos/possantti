@@ -322,9 +322,6 @@
 
   ctl.png = () => tsPNG(c, "{{ $c.Get "name" | default "series" }}");
 
-  // inside a timelapse the PNG is what the reader sees: the photo shown with its date tag, the chart
-  // under it (marker on that date), a credit line. A photo on another host must allow it (a CORS rule
-  // there, e.g. R2); without one the browser won't let the page read it, and the button saves the chart alone.
   // inside a timelapse: the GIF download (static/js/frameslider.js) draws the chart under each photo
   // from this canvas, and its button sits in the control row, after the PNG one
   if (bare) {
@@ -336,6 +333,9 @@
     (ctl.row.querySelector("[data-png]") || ctl.row.lastElementChild).after(gb);
   }
 
+  // inside a timelapse the PNG is what the reader sees: photo, date tag, chart, slider and credit. A photo
+  // on another host must allow it (a CORS rule there, e.g. R2); without one the browser won't let the page
+  // read it, and the button saves the chart alone.
   if (bare) ctl.png = async () => {
     const name = "{{ $c.Get "name" | default "series" }}";
     try {
@@ -345,27 +345,7 @@
         im.src = shown.src + (shown.src.includes("?") ? "&" : "?") + "export";
       } else im.src = shown.src;
       await im.decode();
-      const k = 2, p = tsPal(), bg = tsBg(), W = el.clientWidth * k, ph = Math.round(W * im.naturalHeight / im.naturalWidth);
-      const chart = c.getRenderedCanvas({ pixelRatio: k, backgroundColor: bg });
-      const gap = 10 * k, foot = 28 * k;
-      const cv = Object.assign(document.createElement("canvas"), { width: W, height: ph + gap + chart.height + foot });
-      const g = cv.getContext("2d");
-      g.fillStyle = bg; g.fillRect(0, 0, cv.width, cv.height);
-      g.drawImage(im, 0, 0, W, ph);
-      // the date tag, as on the page (.fs-tag: white caps on 55% black)
-      const tag = fsFig.querySelector(".fs-tag");
-      if (tag) {
-        const t = tag.textContent.trim().toUpperCase();
-        g.font = `${12 * k}px ${p.font}`; g.letterSpacing = `${0.36 * k}px`; g.textBaseline = "middle";
-        g.fillStyle = "rgba(0, 0, 0, 0.55)"; g.fillRect(10 * k, 10 * k, g.measureText(t).width + 20 * k, 20 * k);
-        g.fillStyle = "#fff"; g.fillText(t, 20 * k, 20 * k);
-      }
-      g.drawImage(chart, 0, ph + gap);
-      const credit = fsFig.querySelector("figcaption .credit")?.textContent.replace(/\s+/g, " ").trim();
-      if (credit) {
-        g.font = `${12 * k}px ${p.font}`; g.letterSpacing = "0px"; g.textBaseline = "middle"; g.fillStyle = p.axis;
-        g.fillText(credit, 10 * k, cv.height - foot / 2);
-      }
+      const cv = fsFig.fsPicture(im, 2);                             // static/js/frameslider.js
       tsSave(cv.toDataURL("image/png"), name + ".png");               // throws if the photo wasn't readable
     } catch (err) {
       console.warn("timelapse PNG: the photo can't be read (no CORS rule on its host?); saving the chart alone.", err);
