@@ -6,6 +6,7 @@ featured_image: "Photo_Possantti_2025_d"
 categories:
   - notes
   - opinion
+related: ["blog/how-to-not-argue-about-guaiba", "blog/some-water-is-coming-down"]
 ---
 
 ## The global risk

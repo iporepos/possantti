@@ -9,6 +9,7 @@ categories:
 tags:
   - "hydrology"
   - "productivity"
+related: ["blog/some-water-is-coming-down", "blog/the-era-of-communication"]
 ---
 
 ## The wave

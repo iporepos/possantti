@@ -20,6 +20,7 @@ project_tools: ["QGIS", "Python", "GeoPackage", "Zenodo"]
 project_team: ["Salatiel Wohlmuth da Silva (project coordinator, IPH/UFRGS)", "Louidi Lauer Albornoz (researcher)", "Lucia Helena Ribeiro Rodrigues (researcher)"]
 categories: ["projects"]
 tags: ["water quality", "floods", "One Health", "database", "sanitation"] 
+related: ["projects/floods-2024", "projects/cisvale-dsa", "blog/some-water-is-coming-down", "blog/the-physiology-of-nature", "blog/the-wave"]
 ---
 
 {{< project_header >}}

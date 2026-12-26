@@ -8,6 +8,7 @@ categories:
 tags:
   - "hydrology"
   - "photography"
+related: ["projects/pes-venancio-aires"]
 ---
 
 ## The Wizard

@@ -5,6 +5,7 @@ date: 2025-04-10
 featured_image: "Photo_Possantti_2023_a"
 categories:
   - "notes"
+related: ["blog/the-era-of-communication"]
 ---
 
 

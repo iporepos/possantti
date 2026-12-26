@@ -8,6 +8,7 @@ tags:
   - "hydrology"
   - "Guaíba Lake"
 featured_image: "Photo_Possantti_2026_menino-deus_a"
+related: ["blog/how-to-argue-about-guaiba", "blog/some-water-is-coming-down", "blog/the-magic-of-water"]
 ---
 
 ## The flood

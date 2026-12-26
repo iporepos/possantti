@@ -8,6 +8,7 @@ categories:
 tags:
   - "2024 floods"
   - "remote sensing"
+related: ["projects/floods-2024", "blog/the-wave"]
 ---
 
 ## Hydrological endoscopy
