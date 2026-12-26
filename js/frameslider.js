@@ -274,12 +274,83 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
     if (i >= 0 && i < n && i !== current) { stop(); show(i); }
   });
 
-  // GIF download: every frame as the reader sees it (the photo with its date tag, the chart under
-  // it when there is one, marker on that frame's date, and the credit line) at the play interval,
-  // looping. Built in the browser with gifenc (static/js/vendor, loaded on first use), so it comes
-  // in the page's language and theme. The chart hands over its canvas through fig.fsChart
-  // (timeseries-chart.html). Photos on another host must allow it (a CORS rule there, e.g. R2),
-  // or the browser won't let the page read them, and the reader gets a short note instead.
+  // The figure as a picture, for the GIF and the PNG (timeseries-chart.html): the photo with its date
+  // tag, the chart when there is one, the slider with its labels and handle, and the credit, with a
+  // margin around (the last date may stick out past the photo). Places, sizes and colours are read
+  // from the page, k picture px to a page px. The buttons stay out: they do nothing in a picture.
+  const PAD = 16;
+  const stage = fig.querySelector('.fs-stage');
+  fig.fsPicture = (photo, k) => {
+    const css = getComputedStyle(document.documentElement);
+    const font = css.getPropertyValue('--chart-font').trim() || 'sans-serif';
+    const S = stage.getBoundingClientRect(), R = rail.getBoundingClientRect();
+    const end = fig.querySelector('.fs-controls').getBoundingClientRect().bottom - S.top;
+    const chartEl = fig.fsChart && fig.querySelector('.fs-chart');
+    // without a chart the rail sits between two buttons: centre it, now that they are gone
+    const dx = chartEl ? 0 : S.left + S.width / 2 - (R.left + R.width / 2);
+    const X = (x) => (PAD + x - S.left) * k, Y = (y) => (PAD + y - S.top) * k;
+    const cv = document.createElement('canvas'), g = cv.getContext('2d', { willReadFrequently: true });
+
+    // the credit, on as many lines as it needs
+    const small = `${12 * k}px ${font}`, words = (fig.querySelector('figcaption .credit')?.textContent || '').trim().split(/\s+/);
+    const lines = [];
+    g.font = small;
+    words.filter(Boolean).forEach((w) => {
+      const longer = lines.length ? `${lines[lines.length - 1]} ${w}` : w;
+      if (lines.length && g.measureText(longer).width <= S.width * k) lines[lines.length - 1] = longer;
+      else lines.push(w);
+    });
+    const foot = lines.length ? 14 + 16 * lines.length : 0;
+    cv.width = Math.round((S.width + 2 * PAD) * k);
+    cv.height = Math.round((PAD + end + foot + PAD) * k);
+    g.fillStyle = getComputedStyle(document.body).backgroundColor;
+    g.fillRect(0, 0, cv.width, cv.height);
+    g.drawImage(photo, X(S.left), Y(S.top), S.width * k, S.height * k);
+    g.textBaseline = 'middle';
+
+    // the date tag, as on the page (.fs-tag: white caps on 55% black)
+    if (tag) {
+      const t = tag.textContent.trim().toUpperCase(), x = X(S.left), y = Y(S.top);
+      g.font = small; g.letterSpacing = `${0.36 * k}px`;
+      g.fillStyle = 'rgba(0, 0, 0, 0.55)'; g.fillRect(x + 10 * k, y + 10 * k, g.measureText(t).width + 20 * k, 20 * k);
+      g.fillStyle = '#fff'; g.fillText(t, x + 20 * k, y + 20 * k);
+      g.letterSpacing = '0px';
+    }
+    if (chartEl) {
+      const r = chartEl.getBoundingClientRect();
+      g.drawImage(fig.fsChart(k), X(r.left), Y(r.top), r.width * k, r.height * k);
+    }
+
+    // the slider: rail and ticks, labels, then the handle on top
+    [rail, ...fig.querySelectorAll('.fs-tick, .fs-axis-tick')].forEach((el) => {
+      const r = el.getBoundingClientRect();
+      g.fillStyle = getComputedStyle(el).backgroundColor;
+      g.fillRect(Math.round(X(r.left + dx)), Math.round(Y(r.top)), Math.max(1, Math.round(r.width * k)), Math.max(1, Math.round(r.height * k)));
+    });
+    g.textAlign = 'center';
+    fig.querySelectorAll('.fs-tick-label, .fs-axis-label').forEach((el) => {
+      const c = getComputedStyle(el), r = el.getBoundingClientRect();
+      if (c.visibility === 'hidden') return;
+      g.font = `${parseFloat(c.fontSize) * k}px ${font}`; g.fillStyle = c.color;
+      g.fillText(el.textContent, X(r.left + r.width / 2 + dx), Y(r.top + r.height / 2));
+    });
+    g.textAlign = 'left';
+    const h = thumb.getBoundingClientRect(), c = getComputedStyle(thumb);
+    g.beginPath();
+    g.roundRect(X(h.left + dx) + k / 2, Y(h.top) + k / 2, (h.width - 1) * k, (h.height - 1) * k, 2 * k);
+    g.fillStyle = c.backgroundColor; g.fill();
+    g.strokeStyle = c.color; g.lineWidth = k; g.stroke();
+
+    g.font = small; g.fillStyle = css.getPropertyValue('--chart-axis').trim() || '#6b7886';
+    lines.forEach((t, i) => g.fillText(t, X(S.left), (PAD + end + 14 + 16 * i + 8) * k));
+    return cv;
+  };
+
+  // GIF download: that picture of every frame, at the play interval, looping. Built in the browser
+  // with gifenc (static/js/vendor, loaded on first use), so it comes in the page's language and
+  // theme. The chart hands over its canvas through fig.fsChart (timeseries-chart.html). Photos on
+  // another host must allow it (a CORS rule there, e.g. R2), or the browser won't let the page read
+  // them, and the reader gets a short note instead.
   let gifBusy = false;
   fig.fsGif = async (btn) => {
     if (gifBusy) return;
@@ -299,41 +370,15 @@ document.querySelectorAll('figure.frameslider').forEach(fig => {
         } else im.src = u;
         return got;
       }));
-      const css = getComputedStyle(document.documentElement);
-      const font = css.getPropertyValue('--chart-font').trim() || 'sans-serif';
-      const ink = css.getPropertyValue('--chart-axis').trim() || '#6b7886';
-      const bg = getComputedStyle(document.body).backgroundColor;
       // size from the shortcode's gif= (width at most, the photo's own if smaller; colours). On 11 photos
-      // with a chart (Guaíba): low 1.7 MB, mid 2.6 MB, hi 5.3 MB. k scales the page's px to the width.
+      // with a chart (Guaíba): low 1.7 MB, mid 2.6 MB, hi 5.3 MB. k scales the page's px to the width, margin included.
       const [maxW, colours] = { low: [640, 128], mid: [800, 128], hi: [1080, 256] }[fig.dataset.fsGifRes] || [640, 128];
-      const W = Math.min(maxW, ims[0].naturalWidth), k = W / fig.querySelector('.fs-stage').clientWidth;
-      const ph = Math.round(W * ims[0].naturalHeight / ims[0].naturalWidth);
-      const credit = fig.querySelector('figcaption .credit')?.textContent.replace(/\s+/g, ' ').trim();
-      const foot = credit ? Math.round(28 * k) : 0;
+      const w = stage.getBoundingClientRect().width, k = Math.min(maxW / (w + 2 * PAD), ims[0].naturalWidth / w);
       const gif = GIFEncoder(), delay = parseInt(fig.dataset.fsInterval, 10) || 1000;
-      let cv, g;
       for (let j = 0; j < n; j++) {
         show(j);
-        const chart = fig.fsChart ? fig.fsChart(k) : null;
-        if (!cv) {
-          cv = Object.assign(document.createElement('canvas'), { width: W, height: ph + (chart ? chart.height : 0) + foot });
-          g = cv.getContext('2d', { willReadFrequently: true });
-        }
-        g.fillStyle = bg; g.fillRect(0, 0, cv.width, cv.height);
-        g.drawImage(ims[j], 0, 0, W, ph);
-        // the date tag, as on the page (.fs-tag: white caps on 55% black)
-        if (tag) {
-          const t = tag.textContent.trim().toUpperCase();
-          g.font = `${12 * k}px ${font}`; g.letterSpacing = `${0.36 * k}px`; g.textBaseline = 'middle';
-          g.fillStyle = 'rgba(0, 0, 0, 0.55)'; g.fillRect(10 * k, 10 * k, g.measureText(t).width + 20 * k, 20 * k);
-          g.fillStyle = '#fff'; g.fillText(t, 20 * k, 20 * k);
-        }
-        if (chart) g.drawImage(chart, 0, ph);
-        if (credit) {
-          g.font = `${12 * k}px ${font}`; g.letterSpacing = '0px'; g.textBaseline = 'middle'; g.fillStyle = ink;
-          g.fillText(credit, 10 * k, cv.height - foot / 2);
-        }
-        const { data } = g.getImageData(0, 0, cv.width, cv.height);   // throws if a photo wasn't readable
+        const cv = fig.fsPicture(ims[j], k);
+        const { data } = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height);   // throws if a photo wasn't readable
         const palette = quantize(data, colours);
         gif.writeFrame(applyPalette(data, palette), cv.width, cv.height, { palette, delay });
         await new Promise((r) => setTimeout(r));                          // keep the page responsive

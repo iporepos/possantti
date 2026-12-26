@@ -248,6 +248,20 @@ html.dark .carousel-item {
   display: block;
 }
 
+/* Colour table of the Visual identity guide page (`swatches`): each colour on its own page background */
+.sw code { font-size: var(--fs-sm); }
+.sw-on { display: inline-block; padding: 6px; margin-right: 8px; vertical-align: middle; background: #f2f0ec; border: 1px solid #d9d5cc; }
+.sw-on.dk { background: #1a1a1a; border-color: #4a4d56; }
+.sw-on i { display: block; width: 44px; height: 20px; }
+
+/* Google My Maps embed (`mymaps`); its shape comes inline, from `ratio` */
+.mymaps {
+  display: block;
+  width: 100%;
+  min-height: 360px;
+  border: 0;
+}
+
 /* Before/after comparison slider */
 .before-after {
   margin: 2rem auto;
@@ -832,6 +846,49 @@ html.dark .datamap { --map-water: #10131a; --map-land: #2a2d36; --map-line: #8a9
 .datamap canvas { display: block; width: 100%; user-select: none; -webkit-user-select: none; }
 .ts-ctl.map-ctl { margin: 0 0 -4px -10px; }
 .map-ctl .l button:not(:last-child) { font-size: 20px; line-height: 1; padding: 4px 12px; }   /* + and − */
+
+/* Map to play with (`datamaplab` shortcode, static/js/datamaplab.js): the variable menu above the map, the
+   histogram under it; the larger view is a dialog over the page, map left and controls right where there is room. */
+.dml-body { font-family: var(--chart-font); font-size: 14px; color: var(--chart-axis); }
+.dml-bar, .dml-set { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 6px; }
+.dml-bar { flex-wrap: nowrap; }
+.dml-bar i { flex: 1; }
+.dml-bar select { flex: 0 1 auto; min-width: 0; }
+.dml-set { gap: 6px 14px; }
+.dml-set[hidden] { display: none; }
+.dml-set label { display: flex; align-items: center; gap: 6px; }
+.dml-body select { font: inherit; color: var(--chart-text); background: var(--chart-panel); border: 1px solid var(--chart-grid); border-radius: 0; padding: 5px 6px; }
+.dml-body select:disabled { opacity: 0.5; }
+/* the browser draws the open list itself, after the computer's mode: tie it to the site's, or a dark computer
+   gives white headings on the light page */
+.dml-body { color-scheme: light; }
+html.dark .dml-body { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { html:not(.light) .dml-body { color-scheme: dark; } }
+.dml-body :is(option, optgroup) { color: var(--chart-text); background: var(--chart-panel); }
+.dml-bar button { display: flex; padding: 8px; border: 0; background: none; color: inherit; cursor: pointer; }
+.dml-bar button:hover, .dml-bar button[aria-expanded="true"] { color: var(--chart-line); }
+.dml-body :is(button, select, input):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.dml-hist { height: 150px; margin-top: 4px; }
+.dml-hist canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+@media (pointer: coarse) { .dml-body select { font-size: 16px; } }   /* under 16px, iPhones zoom the page on opening a menu */
+html:has(.dml-full[open]) { overflow: hidden; }
+.dml-full { background: #f2f0ec; }   /* the page's own background, light and dark */
+html.dark .dml-full { background: #1a1a1a; }
+@media (prefers-color-scheme: dark) { html:not(.light) .dml-full { background: #1a1a1a; } }
+.dml-full { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 12px; border: 0; box-sizing: border-box; color: inherit; }
+.dml-full .dml-body { display: flex; flex-direction: column; height: 100%; overflow-y: auto; }
+.dml-full .datamap { position: relative; flex: 1 1 0; min-height: 200px; }
+.dml-full .datamap canvas { position: absolute; inset: 0; }
+.dml-full .dml-gear { display: none; }
+.dml-full .dml-hist { flex: none; }
+.dml-full .dml-set { display: flex; order: 1; margin: 8px 0 0; }
+.dml-full .ts-ctl { order: 2; margin-bottom: 0; }
+@media (min-width: 700px) and (orientation: landscape) {
+  .dml-full .dml-body { display: grid; grid-template: auto auto minmax(130px, 280px) auto 1fr / minmax(0, 1fr) min(360px, 42vw); column-gap: 20px; }
+  .dml-full .dml-body > * { grid-column: 2; order: 0; }
+  .dml-full .datamap { grid-column: 1; grid-row: 1 / -1; }
+  .dml-full .dml-hist { height: auto; margin-top: 12px; }
+}
 
 /* Map of linked pages (`pagegraph` shortcode, static/js/pagegraph.js): posts and projects told apart
    by colour, real links solid, shared tags thin and pale. Colours after the logo (blue, green, lilac), made
