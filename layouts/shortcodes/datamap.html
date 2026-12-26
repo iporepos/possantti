@@ -1,0 +1,42 @@
+{{/*
+  datamap — a map as an infographic: shapes coloured by a value (H3 cells, municipalities, basins) over
+  plain land and water, with borders and city names on top. Zoom and hover, no map tiles.
+  Code: static/js/datamap.js; colours and labels from layouts/partials/chart-assets.html.
+
+    {{< datamap src="rain.json" value="rain" vtitle="Mean annual rainfall" units="mm" caption="..." credit="..." >}}
+
+  Params:
+    src       GeoJSON of polygons in longitude and latitude (a QGIS export works). Required.
+    value     Property to colour by. Required.
+    label     Property shown on hover. Default: name.
+    vtitle, units   Legend title and units.
+    cmap      One of Crameri's scientific colour maps, "_r" for reversed: devon_r, lapaz_r, batlow_r, bamako_r,
+              vik (two-sided)… Default: devon_r. List: static/js/vendor/crameri.js. Dark mode turns a one-way
+              map around (devon_r becomes devon); two-sided maps keep their direction.
+    cmap_dark The map for dark mode, when the automatic one isn't right.
+    classes   About how many colour classes, with round limits. Default: 6.
+    breaks    The limits themselves, ends included, comma list ("0,100,200,500"); wins over classes.
+              Values past an end take its colour, and the colour bar then has a pointed tip there.
+    edges     A thin line round every shape, fading in as the reader zooms and the shapes get big enough
+              on screen; false for none. Default: true.
+    base      File with the land, water, borders and cities. Default: South America, shared by every
+              map, in the data bucket (blog/guide/south-america.json).
+    zoom      Largest zoom. Default: 12.
+    ratio     Shape of the map, width:height ("16:9", "2:1"). The data stay whole, with more of the surroundings
+              at the sides; at least 260 px tall on phones. Default: about square, up to `height`.
+    height    Largest map height in px, without `ratio`. Default: 560.
+    download, png   false hides the GeoJSON (the map's own file) / PNG download.
+    name      Download file name. Default: map.
+    title, title_sep, caption, credit, width, align, width_caption, align_caption: as in `img`.
+*/}}
+{{ $src := .Get "src" }}{{ with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end }}
+{{ $breaks := slice }}{{ range split (.Get "breaks" | default "") "," }}{{ with strings.TrimSpace . }}{{ $breaks = $breaks | append (float .) }}{{ end }}{{ end }}
+{{ $ratio := 0.0 }}{{ with .Get "ratio" }}{{ $r := split (printf "%v" .) ":" }}{{ $ratio = float (index $r 0) }}{{ if gt (len $r) 1 }}{{ $ratio = div $ratio (float (index $r 1)) }}{{ end }}{{ end }}
+{{ $O := dict "ratio" $ratio "src" $src "base" (.Get "base" | default "https://data.possantti.net/blog/guide/south-america.json")
+  "value" (.Get "value") "label" (.Get "label" | default "name") "title" (.Get "vtitle" | default "") "units" (.Get "units" | default "")
+  "cmap" (.Get "cmap" | default "devon_r") "dark" (.Get "cmap_dark" | default "") "classes" (.Get "classes" | default 6 | int) "breaks" $breaks
+  "edges" (ne (printf "%v" (.Get "edges")) "false") "zoom" (.Get "zoom" | default 12 | float) "height" (.Get "height" | default 560 | int)
+  "dl" (ne (printf "%v" (.Get "download")) "false") "png" (ne (printf "%v" (.Get "png")) "false") "name" (.Get "name" | default "map") }}
+{{ partial "chart-figure.html" (dict "part" "open" "ctx" .) }}
+<div class="datamap" id="dm-{{ .Ordinal }}" data-map="{{ $O | jsonify }}"><canvas role="img" aria-label="{{ .Get "caption" | default (.Get "vtitle") | plainify }}"></canvas><div class="ts-tip"></div></div>
+{{ partial "chart-figure.html" (dict "part" "close" "ctx" .) }}

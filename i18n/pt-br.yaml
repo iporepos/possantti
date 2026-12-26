@@ -252,6 +252,9 @@
 - id: "chart.download"
   translation: "Baixar CSV"
 
+- id: "chart.geojson"
+  translation: "Baixar GeoJSON"
+
 - id: "chart.png"
   translation: "Baixar PNG"
 

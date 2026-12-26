@@ -26,6 +26,7 @@ How to use this site's own building blocks: what each one shows, its options, an
 | what a usual year looks like | [`seasonal`](/guide/seasonal/) |
 | how two variables relate | [`scatter`](/guide/scatter/) |
 | how three variables relate | [`scatter3d`](/guide/scatter3d/) |
+| a value over a territory, with zoom | [`datamap`](/guide/datamap/) |
 | how posts and projects connect | [`pagegraph`](/guide/pagegraph/) |
 | an equation | [`$ … $`](/guide/writing/#equations) |
 | a video | [`ytvideo`](/guide/writing/#video) |

@@ -253,6 +253,9 @@
 - id: "chart.download"
   translation: "Download CSV"
 
+- id: "chart.geojson"
+  translation: "Download GeoJSON"
+
 - id: "chart.png"
   translation: "Download PNG"
 
