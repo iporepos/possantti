@@ -823,8 +823,8 @@ html.dark {
   line-height: 1.4;
 }
 
-/* Map of linked pages (`pagegraph` shortcode, static/js/pagegraph.js): posts as circles, projects as
-   squares, real links solid, shared tags thin and pale. Colours after the logo (blue, green, lilac), made
+/* Map of linked pages (`pagegraph` shortcode, static/js/pagegraph.js): posts and projects told apart
+   by colour, real links solid, shared tags thin and pale. Colours after the logo (blue, green, lilac), made
    luminous like fireflies by colour alone: bright dots and links, dim tag lines. */
 :root { --pg-post: #3f57c4; --pg-project: #5c8c14; --pg-link: #8f63d8; --pg-tag: #8a9aa8; }
 html.dark { --pg-post: #8fb2ff; --pg-project: #d6f56a; --pg-link: #b592ff; --pg-tag: #66728c; }
@@ -837,9 +837,8 @@ html.dark { --pg-post: #8fb2ff; --pg-project: #d6f56a; --pg-link: #b592ff; --pg-
 .pg-dot.projects { fill: var(--pg-project); }
 .pg-node .pg-dot { stroke: var(--pg-bg); stroke-width: 2; }
 .pg-line { stroke: var(--pg-tag); stroke-width: 1; stroke-opacity: 0.6; }
-.pg-line.link { stroke: var(--pg-link); stroke-width: 2.5; stroke-opacity: 1; }
+.pg-line.link { stroke: var(--pg-link); stroke-width: 1.5; stroke-opacity: 1; }
 .pg-node { cursor: pointer; outline: none; touch-action: none; }
-.pg-node.here .pg-dot,
 .pg-node:focus-visible .pg-dot { stroke: var(--chart-text); stroke-width: 2.5; }
 .pg-line.mine:not(.link) { stroke-opacity: 1; }   /* the lines of the page being read */
 .pg-hit { fill: transparent; }
