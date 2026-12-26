@@ -823,6 +823,16 @@ html.dark {
   line-height: 1.4;
 }
 
+/* Infographic map (`datamap` shortcode, static/js/datamap.js): the plain layers under and over the data. */
+.datamap { --map-water: #cdd8df; --map-land: #dcdbd6; --map-line: #6b7886; --map-halo: #f7f5f0; }
+html.dark .datamap { --map-water: #10131a; --map-land: #2a2d36; --map-line: #8a929b; --map-halo: #15171d; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .datamap { --map-water: #10131a; --map-land: #2a2d36; --map-line: #8a929b; --map-halo: #15171d; }
+}
+.datamap canvas { display: block; width: 100%; user-select: none; -webkit-user-select: none; }
+.ts-ctl.map-ctl { margin: 0 0 -4px -10px; }
+.map-ctl .l button:not(:last-child) { font-size: 20px; line-height: 1; padding: 4px 12px; }   /* + and − */
+
 /* Map of linked pages (`pagegraph` shortcode, static/js/pagegraph.js): posts and projects told apart
    by colour, real links solid, shared tags thin and pale. Colours after the logo (blue, green, lilac), made
    luminous like fireflies by colour alone: bright dots and links, dim tag lines. */
