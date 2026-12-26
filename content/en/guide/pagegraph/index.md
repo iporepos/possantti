@@ -20,7 +20,7 @@ related: ["blog/the-wave", "projects/floods-2024"]
 
 ## In the sidebar
 
-Posts and projects have the same map in their sidebar, with a ring on the page being read, and names on hover. It shows the whole site. If it gets crowded one day, `mapSteps` in `hugo.toml` limits it, on every page at once, to so many steps from the page being read.
+Posts and projects have the same map in their sidebar, with the page being read as a square in the centre, and names on hover. It shows the whole site. If it gets crowded one day, `mapSteps` in `hugo.toml` limits it, on every page at once, to so many steps from the page being read.
 
 ## Parameters
 

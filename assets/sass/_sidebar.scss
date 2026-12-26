@@ -82,7 +82,7 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
 }
 
 .sb-map {
-  --map-h: 180px;
+  --map-h: auto; // square, from the aspect ratio below
   .sb-title {
     display: flex;
     align-items: center;
@@ -95,7 +95,7 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
     span { gap: 4px; }
     svg[width="22"] { width: 13px; } // short samples, so the legend keeps to one line
   }
-  .pagegraph { border: 1px solid $bloquote-border; } // a framed window, on the charts' panel colour
+  .pagegraph { width: 100%; aspect-ratio: 1; box-sizing: border-box; border: 1px solid $bloquote-border; } // a framed window, on the charts' panel colour
 }
 
 // Without the margin (phones, tablets, narrow windows): the outline box at the top of the page
@@ -111,7 +111,7 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
     border-top: 1px solid $bloquote-border;
     font-size: $fs-base;
   }
-  .sb-map { --map-h: 220px; margin-top: 1.25rem; }
+  .sb-map { margin-top: 1.25rem; }
   .sidebar li a {   // finger-sized rows
     padding-top: 0.45rem;
     padding-bottom: 0.45rem;
@@ -162,7 +162,8 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
   .sb-map {
     flex: none;
     margin-top: 1.25rem;
-    @media (max-height: 700px) { --map-h: 150px; margin-top: 0.9rem; } // short laptop windows: leave room for the lists
+    @media (max-height: 700px) { margin-top: 0.9rem; }
+    .pagegraph { max-height: unquote("max(170px, 100vh - 460px)"); } // flatter in a short window: room for the lists
   }
   .sb-here + .sb-go {
     margin-top: 1.25rem;
