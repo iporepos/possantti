@@ -32,9 +32,9 @@ Credentials are read from ~/.config/possantti/r2.env (outside the repo):
 Requires boto3 (python -m pip install --user boto3).
 
 Usage, from the repo root:
-    python tools/publish_images.py                 # preview everything staged
-    python tools/publish_images.py cisvale-dsa     # only paths containing that folder
-    python tools/publish_images.py cisvale-dsa --apply
+    python tools/publish_assets.py                 # preview everything staged
+    python tools/publish_assets.py cisvale-dsa     # only paths containing that folder
+    python tools/publish_assets.py cisvale-dsa --apply
 """
 
 import argparse
