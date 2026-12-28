@@ -2,6 +2,9 @@
 // previous / next links after the text (page-nav.html).
 
 $sidebar-from: 1240px; // narrowest window with room beside the 660px text
+$aside: 0.7s cubic-bezier(0.4, 0, 0.2, 1); // its way in and out, shared with the floating buttons
+
+#sidebar-float { display: none; } // only where the sidebar is a panel, below
 
 .sidebar,
 .page-nav {
@@ -136,6 +139,14 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
     padding-top: 53px; // the navbar's height
     border-left: 1px solid $bloquote-border;
     background-color: rgba(0, 0, 0, 0.025);
+    transition: transform $aside, opacity $aside;
+  }
+  // closed by the reader, or away while the page is read (sidebar.js): it fades towards the side
+  html[data-sidebar] .sidebar {
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform $aside, opacity $aside, visibility 0s 0.7s;
   }
   .sb-in {
     box-sizing: border-box;
@@ -150,12 +161,43 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
     overscroll-behavior: contain;
     scrollbar-width: thin;
   }
-  // the go-to-top button, the same with the panel open or closed: closed, it is in the window's corner;
-  // open, in the strip between the text and the panel, never closer than 12px to the panel
-  body:has(.sidebar) #totop svg { width: 28px; height: 28px; }
-  html:not([data-sidebar="closed"]) body:has(.sidebar) #totop {
+  // the floating buttons: go-to-top and, above it, the one that brings the panel in or sends it away. With the
+  // panel open they are in the strip between it and the text, never closer than 12px to it; without it, in the
+  // window's corner. They fade in fast, so they are seen gliding there with the panel
+  body:has(.sidebar) #totop,
+  #sidebar-float {
     right: unquote("max(var(--sidebar-w) + 12px, (100vw - 660px) / 4 + var(--sidebar-w) / 2 - 14px)"); // unquote: CSS max, not Sass's
+    transition: right $aside, opacity 0.25s, visibility 0.25s;
     @media (min-width: 1540px) { right: calc((100vw - 660px) / 2 - 60px); }
+  }
+  html[data-sidebar] body:has(.sidebar) #totop,
+  html[data-sidebar] #sidebar-float { right: 30px; }
+  body:has(.sidebar) #totop svg { width: 28px; height: 28px; }
+  #sidebar-float {
+    display: block;
+    position: fixed;
+    bottom: 96px; // 8px above the arrow
+    z-index: 1;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+    border: 0;
+    background-color: $go-top-bg;
+    color: $text-base-color;
+    cursor: pointer;
+    visibility: hidden;
+    opacity: 0;
+    svg { display: block; }
+    &:hover { background-color: $go-top-bg-hover; }
+    &:focus-visible { outline: 2px solid var(--accent); }
+  }
+  #sidebar-float.on { visibility: visible; opacity: 1; } // with the arrow, 300px down (sidebar.js)
+  @media (prefers-reduced-motion: reduce) {
+    html .sidebar,
+    html[data-sidebar] .sidebar,
+    body:has(.sidebar) #totop,
+    body #sidebar-float { transition: none; }
   }
 
   .sb-map {
@@ -173,8 +215,6 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
   .sb-here li li li a { padding-left: 2.25rem; }
   .sb-here.fold li:not(.open) > ul { display: none; }
 
-  html[data-sidebar="closed"] .sidebar { display: none; }
-
   #sidebar-toggle {
     display: flex;
     margin-left: 0.8rem;
@@ -189,9 +229,12 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
       outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
-    .pane { fill: currentColor; fill-opacity: 0.35; }
   }
-  html[data-sidebar="closed"] #sidebar-toggle .pane { fill: none; }
+  // both buttons show the state: the pane filled = open
+  #sidebar-toggle .pane,
+  #sidebar-float .pane { fill: currentColor; fill-opacity: 0.35; }
+  html[data-sidebar] #sidebar-toggle .pane,
+  html[data-sidebar] #sidebar-float .pane { fill: none; }
 }
 
 .page-nav {
@@ -222,8 +265,13 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
     .sidebar { background-color: rgba(255, 255, 255, 0.025); }
   }
   #sidebar-toggle { color: $dark-white; }
+  #sidebar-float {
+    color: $dark-text-base-color;
+    background-color: $dark-go-top-bg;
+    &:hover { background-color: $dark-go-top-bg-hover; }
+  }
 }
-@media print { .sidebar, .page-nav { display: none; } }
+@media print { .sidebar, .page-nav, body #sidebar-float { display: none; } }
 html.dark { @include sidebar-dark; }
 @media (prefers-color-scheme: dark) {
   html:not(.light) { @include sidebar-dark; }

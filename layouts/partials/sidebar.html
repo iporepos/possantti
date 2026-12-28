@@ -16,6 +16,8 @@
   A full-height panel on the window's right edge, in the free space beside the centred text, so opening
   and closing it never moves the text. The
   button is in header.html; closed = <html data-sidebar="closed">, remembered in the browser.
+  While the page is read it steps aside (data-sidebar="away") and comes back at the end of the text; the button
+  above the go-to-top arrow (footer.html) brings it in or sends it away: static/js/sidebar.js.
   Windows under 1240px have no margin for it: there the "Outline" box at the top of the page
   (toc.html) stands in for .sb-here, and .sb-go comes after the text. Styles: assets/sass/_sidebar.scss.
 */}}
