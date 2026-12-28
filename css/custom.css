@@ -904,7 +904,7 @@ html.dark { --pg-post: #8fb2ff; --pg-project: #d6f56a; --pg-link: #b592ff; --pg-
 .pg-dot.projects { fill: var(--pg-project); }
 .pg-node .pg-dot { stroke: var(--pg-bg); stroke-width: 2; }
 .pg-line { stroke: var(--pg-tag); stroke-width: 1; stroke-opacity: 0.6; }
-.pg-line.link { stroke: var(--pg-link); stroke-width: 1.5; stroke-opacity: 1; }
+.pg-line.link { stroke: var(--pg-link); stroke-width: 1.2; stroke-opacity: 1; }
 .pg-node { cursor: pointer; outline: none; touch-action: none; }
 .pg-node:focus-visible .pg-dot { stroke: var(--chart-text); stroke-width: 2.5; }
 .pg-line.mine:not(.link) { stroke-opacity: 1; }   /* the lines of the page being read */
@@ -926,6 +926,29 @@ html.dark { --pg-post: #8fb2ff; --pg-project: #d6f56a; --pg-link: #b592ff; --pg-
 .pg-key { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 8px 0 0; font-size: var(--fs-sm); color: var(--chart-axis); }
 .page-content .pg-key { font-family: var(--chart-font); }
 .pg-key span { display: inline-flex; align-items: center; gap: 6px; }
+/* one kind of page picked in the legend: the other dots, and lines that reach them, in pale grey */
+.pg-node.off .pg-dot { fill: var(--chart-muted); opacity: 0.45; }
+.pagegraph .pg-line.off { stroke: var(--chart-muted); stroke-opacity: 0.3; }
+.pg-pick { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.pg-pick:hover, .pg-pick[aria-pressed="true"] { color: var(--chart-text); }
+.pg-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pg-pick.off { opacity: 0.5; }
+.pg-pick.off .pg-dot { fill: var(--chart-muted); }
+/* zoom buttons and the larger view: a column in the top-right corner, pale until hovered */
+.pagegraph { position: relative; overflow: hidden; }
+.pg-tools { position: absolute; top: 4px; right: 4px; display: flex; flex-direction: column; }
+.pg-tools button { display: flex; padding: 5px; border: 0; background: color-mix(in srgb, var(--pg-bg) 80%, transparent); color: var(--chart-axis); opacity: 0.7; cursor: pointer; }
+.pg-tools button[hidden] { display: none; }
+.pg-tools button:hover, .pg-tools button:focus-visible { opacity: 1; color: var(--chart-text); }
+.pg-tools button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+html:has(.pg-full[open]) { overflow: hidden; }
+.pg-full { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 12px; border: 0; box-sizing: border-box; color: inherit; background: #f2f0ec; }   /* the page's own background, light and dark */
+html.dark .pg-full { background: #1a1a1a; }
+@media (prefers-color-scheme: dark) { html:not(.light) .pg-full { background: #1a1a1a; } }
+.pg-full[open] { display: flex; flex-direction: column; }
+.pg-full .pagegraph { flex: 1 1 0; min-height: 200px; height: auto !important; max-height: none; aspect-ratio: auto; }   /* !important: over the inline height */
+.pg-full .pg-key { font-family: var(--chart-font); }
+.pg-full .pg-tools button { padding: 7px; }
 
 /* Mobile: `img`, `before_after`, `timelapse`, `variable` and `ytvideo` always span the full text
    column. The `width` / `width_caption` / `align` params are a desktop-only
@@ -1298,3 +1321,13 @@ html.dark { --pg-post: #8fb2ff; --pg-project: #d6f56a; --pg-link: #b592ff; --pg-
 .highlight table pre {
   border-radius: 0; /* no rounded box drawn inside the rounded box */
 }
+
+/* Home: the map of the whole site, after the project carousel; legend in the charts' font, as in a post.
+   The text column's width, in the golden ratio (1.618 : 1); square on phones. */
+.home-map { --home-map-h: auto; }
+/* half the usual gap under the cards (4rem + the carousel's 8mm scrollbar room, about 94px): 1rem + 8mm */
+.page-content:has(+ .home-map) .carousel-wrapper { margin-bottom: 0; }
+.home-section.home-map { margin-top: 1rem; }
+.home-map .pagegraph { aspect-ratio: 1.618; }
+.home-map .pg-key { font-family: var(--chart-font); }
+@media (max-width: 768px) { .home-map .pagegraph { aspect-ratio: 1; } }
