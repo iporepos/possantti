@@ -1321,3 +1321,13 @@ html.dark .pg-full { background: #1a1a1a; }
 .highlight table pre {
   border-radius: 0; /* no rounded box drawn inside the rounded box */
 }
+
+/* Home: the map of the whole site, after the project carousel; legend in the charts' font, as in a post.
+   The text column's width, in the golden ratio (1.618 : 1); square on phones. */
+.home-map { --home-map-h: auto; }
+/* half the usual gap under the cards (4rem + the carousel's 8mm scrollbar room, about 94px): 1rem + 8mm */
+.page-content:has(+ .home-map) .carousel-wrapper { margin-bottom: 0; }
+.home-section.home-map { margin-top: 1rem; }
+.home-map .pagegraph { aspect-ratio: 1.618; }
+.home-map .pg-key { font-family: var(--chart-font); }
+@media (max-width: 768px) { .home-map .pagegraph { aspect-ratio: 1; } }

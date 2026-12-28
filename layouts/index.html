@@ -27,6 +27,14 @@
     {{ .Content }}
         </div>
 
+      {{/* the whole site as a map of linked pages (no page of its own here, so nothing in the centre) */}}
+      <section class="home-section home-map">
+        <h3 class="posts-item-note home-gallery-title">{{ T "home.explore" }}</h3>
+        <p class="home-cta-intro">{{ T "home.explore_intro" }}</p>
+        {{ partial "pagegraph.html" (dict "page" . "tags" 2 "names" 8 "steps" 0 "height" "var(--home-map-h)") }}
+        {{ partial "pagegraph-key.html" . }}
+      </section>
+
       {{ range site.Params.mainSections }}
 
       <section class="home-section">
@@ -68,6 +76,7 @@
     {{- partial "footer.html" . -}}
     {{- partial "scriptsBodyEnd.html" . -}}
     <script src="{{ "js/carousel.js" | relURL }}"></script>
+    <script src="{{ partial "static-url.html" "js/pagegraph.js" }}"></script>
     {{/* This template is standalone — it does not use _default/baseof.html, so
          scripts added there do not reach the homepage and have to be repeated. */}}
     <script src="{{ "js/mode-toggle.js" | relURL }}"></script>

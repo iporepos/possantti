@@ -14,6 +14,12 @@
 - id: "home.gallery_intro"
   translation: "Visite a minha página de projetos para uma seleção cuidadosa da minha produção profissional."
 
+- id: "home.explore"
+  translation: "Explore meu site"
+
+- id: "home.explore_intro"
+  translation: "Navegue pela rede de blogs e projetos: cada linha é um link ou uma tag em comum."
+
 - id: "home.logos"
   translation: "Vamos trabalhar juntos →"
 
