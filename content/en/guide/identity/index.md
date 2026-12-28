@@ -86,7 +86,7 @@ Panel | #e8e5de | #1b1d25 | chart background; code blocks in light mode
 Text | #434648 | #babdc4 | paragraphs
 Headings | #0d122b | #eaeaea | titles, site name
 Accent | #3f6b82 | #77a8fd | links, active items, first line of a chart
-Quiet grey | #6b7886 | #767f87 | axes, tick labels, small notes
+Quiet grey | #6b7886 | #767f87 | axes, tick labels, small notes, lines of the map of pages
 {{< /swatches >}}
 
 ### Charts
@@ -106,10 +106,9 @@ Quiet grey | #6b7886 | #767f87 | axes, tick labels, small notes
 ### Maps
 
 {{< swatches >}}
-Posts | #3f57c4 | #8fb2ff | map of pages
+Posts | #0b7285 | #4fd1c5 | map of pages
 Projects | #5c8c14 | #d6f56a | map of pages
-Links | #8f63d8 | #b592ff | map of pages
-Shared tags | #8a9aa8 | #66728c | map of pages
+Publications | #8f63d8 | #b592ff | map of pages
 Water | #cdd8df | #10131a | `datamap`
 Land | #dcdbd6 | #2a2d36 | `datamap`
 {{< /swatches >}}
@@ -142,8 +141,9 @@ Values painted on a map or a plot use [Crameri's scientific colour maps](https:/
 | dark: `series2` and `series4` | 4 | 4 | **too close, for everyone** |
 | dark: `series2` and `series3` | 12 | 12 | a little close |
 | dark: `line` and `bar` | 9 | 7 | **too close** |
-| map of pages: posts and projects | 27–29 | 26–28 | clear |
-| map of pages: posts and links | 9–13 | 3–10 | close, but one is a dot and the other a line |
+| map of pages: posts and projects | 18–21 | 18 | clear |
+| map of pages: posts and publications | 21–23 | 13 | clear |
+| map of pages: projects and publications | 32–37 | 26–34 | clear |
 
 ## For later
 
