@@ -5,6 +5,3 @@ author: Iporã Brito Possantti
 ---
 
 A selection of my peer-reviewed research, spanning hydrology, nature-based solutions, watershed restoration, flood risk, and water resources planning.
-
----
-

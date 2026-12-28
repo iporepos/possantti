@@ -1,0 +1,28 @@
+{{/* Structured data of one paper (schema.org ScholarlyArticle), for schema.html: on the publications list and
+     on the paper's own page. Args: page, person (the @id of the site's author). */}}
+{{- $person := .person -}}
+{{- $art := dict -}}
+{{- with .page -}}
+  {{- $authors := slice -}}
+  {{/* Author strings mix "; ", " & " and "; and " as separators. */}}
+  {{- range split (replaceRE `\s*&\s*|;\s*and\s+` ";" (.Params.author | default "")) ";" -}}
+    {{- $n := trim . " " -}}
+    {{- if and $n (ne $n "et al.") -}}
+      {{- $p := dict "@type" "Person" "name" $n -}}
+      {{- if strings.HasPrefix $n "Possantti" }}{{ $p = merge $p (dict "@id" $person) }}{{ end -}}{{/* the site's own author */}}
+      {{- $authors = $authors | append $p -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $art = partial "compact.html" (dict
+    "@type" "ScholarlyArticle"
+    "headline" .Title
+    "author" $authors
+    "datePublished" .Params.year
+    "abstract" .Params.abstract
+  ) -}}
+  {{- with .Params.journal }}{{ $art = merge $art (dict "isPartOf" (dict "@type" "Periodical" "name" .)) }}{{ end -}}
+  {{- with .Params.doi -}}
+    {{- $art = merge $art (dict "url" . "sameAs" . "identifier" (dict "@type" "PropertyValue" "propertyID" "DOI" "value" (replaceRE `^https?://(dx\.)?doi\.org/` "" .))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $art -}}

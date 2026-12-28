@@ -1,0 +1,16 @@
+{{/* A paper in the rich list: authors, journal, PDF and DOI, then the abstract and the citation, both folded. */}}
+{{ partial "pub-facts.html" . }}
+
+{{ with .Params.abstract }}
+<details class="pub-abstract">
+  <summary>{{ T "pub.abstract" }}</summary>
+  <p>{{ . }}</p>
+</details>
+{{ end }}
+
+{{ with .Params.cite_bibli }}
+<details class="pub-citation">
+  <summary>{{ T "pub.citation" }}</summary>
+  <pre><code>{{ . }}</code></pre>
+</details>
+{{ end }}

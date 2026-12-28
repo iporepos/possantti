@@ -77,32 +77,13 @@
     "author" $personRef
   )) -}}
 
+{{- else if and .IsPage (eq .Section "publications") -}}
+  {{- $graph = $graph | append (merge (partial "schema-paper.html" (dict "page" . "person" $personID)) (dict "mainEntityOfPage" .Permalink)) -}}
+
 {{- else if and (not .IsPage) (eq .Section "publications") -}}
-  {{/* Publications are headless pages listed here, so they go on the list page. */}}
   {{- $articles := slice -}}
-  {{- range sort (where site.RegularPages "Type" "publication") ".Params.year" "desc" -}}
-    {{- $authors := slice -}}
-    {{/* Author strings mix "; ", " & " and "; and " as separators. */}}
-    {{- range split (replaceRE `\s*&\s*|;\s*and\s+` ";" (.Params.author | default "")) ";" -}}
-      {{- $n := trim . " " -}}
-      {{- if and $n (ne $n "et al.") -}}
-        {{- $p := dict "@type" "Person" "name" $n -}}
-        {{- if strings.HasPrefix $n "Possantti" }}{{ $p = merge $p (dict "@id" $personID) }}{{ end -}}{{/* the site's own author */}}
-        {{- $authors = $authors | append $p -}}
-      {{- end -}}
-    {{- end -}}
-    {{- $art := partial "compact.html" (dict
-      "@type" "ScholarlyArticle"
-      "headline" .Title
-      "author" $authors
-      "datePublished" .Params.year
-      "abstract" .Params.abstract
-    ) -}}
-    {{- with .Params.journal }}{{ $art = merge $art (dict "isPartOf" (dict "@type" "Periodical" "name" .)) }}{{ end -}}
-    {{- with .Params.doi -}}
-      {{- $art = merge $art (dict "url" . "sameAs" . "identifier" (dict "@type" "PropertyValue" "propertyID" "DOI" "value" (replaceRE `^https?://(dx\.)?doi\.org/` "" .))) -}}
-    {{- end -}}
-    {{- $articles = $articles | append $art -}}
+  {{- range sort (where site.RegularPages "Section" "publications") ".Params.year" "desc" -}}
+    {{- $articles = $articles | append (partial "schema-paper.html" (dict "page" . "person" $personID)) -}}
   {{- end -}}
   {{- $graph = $graph | append (dict
     "@type" "CollectionPage"

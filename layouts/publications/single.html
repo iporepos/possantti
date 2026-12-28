@@ -1,0 +1,35 @@
+{{/* A paper's own page: journal cover, authors and links, abstract, citation, then whatever is written below the
+     header of its index.md (comments, figures, links, as in a post). */}}
+{{ define "main" }}
+{{ $sidebar := partial "has-sidebar.html" . }}
+<div class="wrapper post paper{{ if $sidebar }} has-sidebar{{ end }}">
+  <main class="page-content" aria-label="Content">
+    <article>
+      <header class="header">
+        <h1 class="header-title">{{ .Title }}</h1>
+        <div class="pub-item">
+          {{ with .Params.thumbnail }}
+          <div class="pub-thumb"><img src="{{ . | relURL }}" alt="{{ $.Params.journal | default $.Title }}"></div>
+          {{ end }}
+          <div class="pub-content">
+            {{ partial "pub-facts.html" . }}
+            {{ if .GetTerms "tags" }}<div class="pub-tags">{{ partial "page-tags.html" . }}</div>{{ end }}
+          </div>
+        </div>
+      </header>
+      <div class="page-content">
+        {{ with .Params.abstract }}
+        <h2>{{ T "pub.abstract" }}</h2>
+        <p>{{ . }}</p>
+        {{ end }}
+        {{ with .Params.cite_bibli }}
+        <h2>{{ T "pub.citation" }}</h2>
+        <div class="pub-citation"><pre><code>{{ . }}</code></pre></div>
+        {{ end }}
+        {{ .Content }}
+      </div>
+    </article>
+  </main>
+  {{ if $sidebar }}{{ partial "sidebar.html" . }}{{ end }}
+</div>
+{{ end }}

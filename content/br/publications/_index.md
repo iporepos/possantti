@@ -5,5 +5,3 @@ author: Iporã Brito Possantti
 ---
 
 Uma seleção dos meus trabalhos de pesquisa revisados por pares, abrangendo hidrologia, soluções baseadas na natureza, restauração de bacias hidrográficas, risco de inundação e planejamento de recursos hídricos.
-
----

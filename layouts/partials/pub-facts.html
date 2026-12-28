@@ -1,0 +1,21 @@
+{{/* Authors, journal and links (PDF, DOI) of a paper: on the publications list and on the paper's own page. */}}
+<div class="pub-meta">
+  {{ .Params.author }}<br>
+  {{ .Params.journal }}, ({{ .Params.volume }}) {{ .Params.year }}
+</div>
+
+<div class="pub-links">
+
+  {{ with .Params.download }}
+    <a href="{{ . | relURL }}" class="pub-pdf" target="_blank" title="Download PDF">
+      <img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF">
+    </a>
+  {{ end }}
+
+  {{ with .Params.doi }}
+    <a href="{{ . }}"  target="_blank" rel="noopener">
+      {{ . }}
+    </a>
+  {{ end }}
+
+</div>

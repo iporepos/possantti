@@ -16,10 +16,11 @@
 <meta name="application-name" content="{{ $title }}" />
 <meta property="og:site_name" content="{{ .Site.Params.sitename }}" />
 
-{{/* Description: front matter, then a project's opening question, then the
-     page summary (not on the home page, where it is the carousel text), then
+{{/* Description: front matter, then a project's opening question or the start
+     of a paper's abstract, then the page summary (not on the home page, where it is the carousel text), then
      the site description. */}}
 {{- $description := .Params.description | default .Params.project_motivation -}}
+{{- if and (not $description) (eq .Section "publications") }}{{ with .Params.abstract }}{{ $description = . | truncate 200 }}{{ end }}{{ end -}}
 {{- if and (not $description) (not .IsHome) }}{{ $description = .Summary | plainify | htmlUnescape | truncate 200 }}{{ end -}}
 {{- $description = trim ($description | default .Site.Params.description) " \n" -}}
 
