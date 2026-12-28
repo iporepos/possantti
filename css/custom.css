@@ -890,24 +890,25 @@ html.dark .dml-full { background: #1a1a1a; }
   .dml-full .dml-hist { height: auto; margin-top: 12px; }
 }
 
-/* Map of linked pages (`pagegraph` shortcode, static/js/pagegraph.js): posts and projects told apart
-   by colour, real links solid, shared tags thin and pale. Colours after the logo (blue, green, lilac), made
-   luminous like fireflies by colour alone: bright dots and links, dim tag lines. */
-:root { --pg-post: #3f57c4; --pg-project: #5c8c14; --pg-link: #8f63d8; --pg-tag: #8a9aa8; }
-html.dark { --pg-post: #8fb2ff; --pg-project: #d6f56a; --pg-link: #b592ff; --pg-tag: #66728c; }
+/* Map of linked pages (`pagegraph` shortcode, static/js/pagegraph.js): the colour is for the dots, one per area:
+   teal posts, green projects, lilac papers; next in line a pastel orange (#ee9a5a, dark #ff9a5c), checked with
+   the others. Every line is the quiet grey of the charts: real links thick, shared tags thin and pale. */
+:root { --pg-post: #0b7285; --pg-project: #5c8c14; --pg-paper: #8f63d8; }
+html.dark { --pg-post: #4fd1c5; --pg-project: #d6f56a; --pg-paper: #b592ff; }
 @media (prefers-color-scheme: dark) {
-  html:not(.light) { --pg-post: #8fb2ff; --pg-project: #d6f56a; --pg-link: #b592ff; --pg-tag: #66728c; }
+  html:not(.light) { --pg-post: #4fd1c5; --pg-project: #d6f56a; --pg-paper: #b592ff; }
 }
 .pagegraph { --pg-bg: var(--chart-panel); background: var(--pg-bg); }
 .pagegraph > svg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
 .pg-dot { fill: var(--pg-post); }
 .pg-dot.projects { fill: var(--pg-project); }
+.pg-dot.publications { fill: var(--pg-paper); }
 .pg-node .pg-dot { stroke: var(--pg-bg); stroke-width: 2; }
-.pg-line { stroke: var(--pg-tag); stroke-width: 1; stroke-opacity: 0.6; }
-.pg-line.link { stroke: var(--pg-link); stroke-width: 1.2; stroke-opacity: 1; }
+.pg-line { stroke: var(--chart-axis); stroke-width: 0.8; stroke-opacity: 0.5; }
+.pg-line.link { stroke-width: 1.8; stroke-opacity: 0.9; }
 .pg-node { cursor: pointer; outline: none; touch-action: none; }
 .pg-node:focus-visible .pg-dot { stroke: var(--chart-text); stroke-width: 2.5; }
-.pg-line.mine:not(.link) { stroke-opacity: 1; }   /* the lines of the page being read */
+.pg-line.mine:not(.link) { stroke-opacity: 0.9; }   /* the lines of the page being read */
 .pg-hit { fill: transparent; }
 .pg-name {
   visibility: hidden;   /* not display: none, the script measures the text */
@@ -921,14 +922,18 @@ html.dark { --pg-post: #8fb2ff; --pg-project: #d6f56a; --pg-link: #b592ff; --pg-
   paint-order: stroke;
 }
 .pg-name.on { visibility: visible; }
-.pagegraph .lit .pg-node:not(.on),
-.pagegraph .lit .pg-line:not(.on) { opacity: 0.2; }
+/* what is outside the highlight: lines paler than dots */
+.pagegraph .lit .pg-node:not(.on) { opacity: 0.12; }
+.pagegraph .lit .pg-line:not(.on) { opacity: 0.08; }
+.pagegraph .lit.rest .pg-node:not(.on) { opacity: 0.25; }   /* `start`, no dot hovered: the page being read is lit */
+.pagegraph .lit.rest .pg-line:not(.on) { opacity: 0.15; }
 .pg-key { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 8px 0 0; font-size: var(--fs-sm); color: var(--chart-axis); }
 .page-content .pg-key { font-family: var(--chart-font); }
-.pg-key span { display: inline-flex; align-items: center; gap: 6px; }
 /* one kind of page picked in the legend: the other dots, and lines that reach them, in pale grey */
-.pg-node.off .pg-dot { fill: var(--chart-muted); opacity: 0.45; }
-.pagegraph .pg-line.off { stroke: var(--chart-muted); stroke-opacity: 0.3; }
+.pg-node.off .pg-dot { fill: var(--chart-muted); }
+.pg-line.off { stroke: var(--chart-muted); }
+.pg-node.off:not(.on) { opacity: 0.25; }
+.pg-line.off:not(.on) { opacity: 0.15; }
 .pg-pick { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .pg-pick:hover, .pg-pick[aria-pressed="true"] { color: var(--chart-text); }
 .pg-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -1096,14 +1101,6 @@ html.dark .pg-full { background: #1a1a1a; }
   margin-top: 50px !important;
 }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); /* or 4 if you want */
-  gap: 1rem;
-  max-width: 1200px;   /* constrain width */
-  margin: 0 auto;      /* center horizontally */
-  padding: 1rem 0;     /* no side padding: card edges sit on the 1200px line */
-}
 .gallery-item {
   position: relative;
   overflow: hidden;
@@ -1115,25 +1112,6 @@ html.dark .pg-full { background: #1a1a1a; }
   object-fit: cover;     /* crops image */
   object-position: center; /* center crop */
   display: block;
-}
-
-.gallery-meta {
-  position: static;       /* remove overlay */
-  background: none;       /* remove dark layer */
-  color: inherit;         /* normal text color */
-  padding: 0 0 0.5rem;
-}
-
-.gallery-meta h3 {
-  margin-bottom: 0;
-  line-height: 1.1;
-  font-size: var(--fs-md);
-}
-
-.gallery-meta small {
-  display: block;
-  margin-top: 2px;
-  font-size: var(--fs-base);
 }
 
 .post-caption {
@@ -1182,48 +1160,21 @@ html.dark .pg-full { background: #1a1a1a; }
     max-width: 1400px;   /* your custom width */
     margin-left: auto;
     margin-right: auto;
-    margin-top: 20px
+    margin-top: 50px;
   }
 
 /* Make the container centered and constrain width */
 .blog-container {
   max-width: 1200px;   /* wide width, shared with the navbar and the home carousel */
   margin: 0 auto;
-  padding: 1rem 0;     /* no side padding: card edges sit on the 1200px line */
+  padding: 0 0 1rem;   /* no side padding: card edges sit on the 1200px line */
 }
 
-/* Mobile: the gallery grid on the blog/projects list pages drops its own
-   horizontal padding, so its edge is the .wrapper's 20px side padding --
-   exactly the landing page's gap. Must stay AFTER the .blog-container and
-   .gallery base rules above: a media query adds no specificity, so a base
-   rule declared later in the file would win over it (which is the bug this
-   had -- the override used to sit higher up and never applied). */
 @media (max-width: 768px) {
-  .gallery {
-    grid-template-columns: 1fr;
-    padding: 0;
-  }
   .blog-container {
     padding-left: 0;
     padding-right: 0;
   }
-}
-
-/* Optional: intro spacing */
-.blog-intro {
-  text-align: center; /* center text above gallery */
-  max-width: 660px;   /* post width (.wrapper), not the wide grid width */
-  margin: 0 auto;
-}
-
-.blog-intro h2 {
-  margin-bottom: 0.5rem;
-
-}
-
-.blog-intro p {
-  font-size: var(--fs-base);
-  line-height: 1.6;
 }
 
 .pagination {
@@ -1260,11 +1211,6 @@ html.dark .pg-full { background: #1a1a1a; }
 
 .blog-filters a:hover {
   background: var(--color-bg-hover, #ddd);
-}
-
-.category-toc-wrapper {
-  text-align: left;
-  margin: 2rem 0;
 }
 
 /* Code block margins at mobile width.

@@ -10,16 +10,15 @@
   align-items: center;
 }
 
-/* Container */
-
-
-.publications {
-  margin: 0 auto; /* post width: fills the 660px .wrapper like project pages and posts */
-  margin-top: 50px;
-}
+/* Header of the list pages (list-header.html): the text column, also where the list is wider */
 
 .pub-header {
-  margin-bottom: 40px;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.pub-page-title {
+  font-size: var(--fs-xl); /* set here: browsers differ on an h1 inside a section */
 }
 
 /* Item layout */
@@ -167,6 +166,22 @@
 }
 
 
+
+/* A paper's own page (layouts/publications/single.html) */
+
+.paper .header-title {
+  font-size: var(--fs-lg); /* one step below a post's: titles of papers are long */
+}
+
+/* Capitals of the first line level with the top of the cover (Source Sans 3 at line-height 1.4) */
+.paper .pub-meta {
+  margin-top: -0.352em;
+}
+
+.pub-tags {
+  margin-top: 0.3rem;
+  font-size: var(--fs-sm);
+}
 
 /* Mobile adjustments */
 

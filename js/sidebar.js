@@ -1,19 +1,42 @@
-// Sidebar (layouts/partials/sidebar.html): the navbar button, and the mark on the heading being read.
+// Sidebar (layouts/partials/sidebar.html): the navbar button, stepping aside while the page is read, and the
+// mark on the heading being read.
 (() => {
   const root = document.documentElement, bar = document.getElementById("page-sidebar");
   const btn = document.getElementById("sidebar-toggle");
   if (!bar) return;
 
-  // the button: open unless the reader closed it; remembered from page to page
-  const closed = () => root.dataset.sidebar === "closed";
-  const sync = () => btn?.setAttribute("aria-expanded", String(!closed()));
-  btn?.addEventListener("click", () => {
-    if (closed()) delete root.dataset.sidebar; else root.dataset.sidebar = "closed";
-    try { localStorage.setItem("sidebar", closed() ? "closed" : "open"); } catch {}
-    sync();
-    if (!closed()) { fit(); mark(); }
-  });
-  sync();
+  // <html data-sidebar>: nothing = open; "closed" = by the reader in the navbar, remembered from page to page;
+  // "away" = stepped aside, on this page only
+  const float = document.getElementById("sidebar-float");   // the button above the go-to-top arrow (footer.html)
+  const state = () => root.dataset.sidebar || "";
+  const set = s => {
+    if (s) root.dataset.sidebar = s; else delete root.dataset.sidebar;
+    [btn, float].forEach(b => b?.setAttribute("aria-expanded", String(!s)));
+  };
+  const remember = () => { try { localStorage.setItem("sidebar", state() === "closed" ? "closed" : "open"); } catch {} };
+  let held = "";   // the reader's own choice on this page, "open" or "away": it goes before stepping aside by itself
+  const open = () => { held = "open"; set(""); remember(); fit(); mark(); };
+  btn?.addEventListener("click", () => { if (state()) open(); else { set("closed"); remember(); } });
+  float?.addEventListener("click", () => { if (state()) open(); else { held = "away"; set("away"); } });
+  set(state());
+
+  // stepping aside: it leaves when the arrow shows (300px down, goToTop.js) and is back when the end of the text
+  // comes into view, or at the top. Not on a page with less than a window of text in between, nor while the
+  // mouse or the keyboard is on it. Opened by the reader, it stays until the top of the page, where all starts
+  // again; sent away at the end of the text, it stays away until the reader is back in the text.
+  const end = document.querySelector("article .post-footer, article .page-nav"), text = document.querySelector("main article, .about-content");
+  const aside = () => {
+    const down = scrollY > 300;
+    float?.classList.toggle("on", down);
+    if (!down) held = "";
+    if (state() === "closed" || !(end || text)) return;
+    const away = state() === "away";
+    const left = (end ? end.getBoundingClientRect().top : text.getBoundingClientRect().bottom) - innerHeight;   // still to scroll
+    const reading = down && left > (away ? 0 : 150) && scrollY - 300 + left > innerHeight;
+    if (reading && held === "away") held = "";
+    if (reading === away || held || reading && (bar.matches(":hover") || bar.querySelector(":focus-visible"))) return;
+    set(reading ? "away" : "");
+  };
 
   // the current heading: the last one that has passed under the navbar
   const here = bar.querySelector(".sb-here"), box = bar.querySelector(".sb-lists");
@@ -59,8 +82,9 @@
   document.fonts?.ready.then(fit);
   fit();
   let queued = 0;
-  const later = () => { queued ||= requestAnimationFrame(() => { queued = 0; mark(); }); };
+  const later = () => { queued ||= requestAnimationFrame(() => { queued = 0; mark(); aside(); }); };
   addEventListener("scroll", later, { passive: true });
   addEventListener("resize", later);
   mark();
+  aside();
 })();
