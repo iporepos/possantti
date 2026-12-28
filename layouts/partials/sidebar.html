@@ -8,7 +8,7 @@
     .sb-here   where I am: the headings of this page; static/js/sidebar.js marks the one being read
     .sb-go     where I can go: for the guide, all its pages (by `weight`, under their `group`); for posts,
                projects and papers, 5 related ones (the page's own `related` list first, then the closest: related-pages.html), or the 3 latest if none is related
-    .sb-map    the map: all posts, projects and papers, this one marked, or only those up to `mapSteps` steps away
+    .sb-map    the map: all posts, projects and papers, this one and its neighbours lit, or only those up to `mapSteps` steps away
                (hugo.toml). See pagegraph.html
   .sb-here and .sb-go share .sb-lists, which scrolls when the window is short, so the map stays in view.
   The outline starts open; where there is a map, sidebar.js folds it if the three do not fit in the window.
@@ -72,7 +72,7 @@
     {{ if $hasMap }}
     <div class="sb-map">
       <p class="sb-title"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="3.2" cy="3.2" r="2"/><circle cx="12.8" cy="3.2" r="2"/><circle cx="8" cy="13.2" r="2"/><path d="M4.6 4.6 8 8M11.4 4.6 8 8M8 8v3.2"/></g><circle cx="8" cy="8" r="1.7" fill="currentColor"/></svg>{{ T "sidebar.map" }}</p>
-      {{ partial "pagegraph.html" (dict "page" . "tags" 2 "names" 0 "steps" site.Params.mapSteps "height" "var(--map-h)") }}
+      {{ partial "pagegraph.html" (dict "page" . "tags" 2 "names" 0 "start" true "steps" site.Params.mapSteps "height" "var(--map-h)") }}
       {{ partial "pagegraph-key.html" . }}
     </div>
     {{ end }}

@@ -922,13 +922,18 @@ html.dark { --pg-post: #4fd1c5; --pg-project: #d6f56a; --pg-paper: #b592ff; }
   paint-order: stroke;
 }
 .pg-name.on { visibility: visible; }
-.pagegraph .lit .pg-node:not(.on),
-.pagegraph .lit .pg-line:not(.on) { opacity: 0.2; }
+/* what is outside the highlight: lines paler than dots */
+.pagegraph .lit .pg-node:not(.on) { opacity: 0.12; }
+.pagegraph .lit .pg-line:not(.on) { opacity: 0.08; }
+.pagegraph .lit.rest .pg-node:not(.on) { opacity: 0.25; }   /* `start`, no dot hovered: the page being read is lit */
+.pagegraph .lit.rest .pg-line:not(.on) { opacity: 0.15; }
 .pg-key { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 8px 0 0; font-size: var(--fs-sm); color: var(--chart-axis); }
 .page-content .pg-key { font-family: var(--chart-font); }
 /* one kind of page picked in the legend: the other dots, and lines that reach them, in pale grey */
-.pg-node.off .pg-dot { fill: var(--chart-muted); opacity: 0.45; }
-.pagegraph .pg-line.off { stroke: var(--chart-muted); stroke-opacity: 0.3; }
+.pg-node.off .pg-dot { fill: var(--chart-muted); }
+.pg-line.off { stroke: var(--chart-muted); }
+.pg-node.off:not(.on) { opacity: 0.25; }
+.pg-line.off:not(.on) { opacity: 0.15; }
 .pg-pick { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .pg-pick:hover, .pg-pick[aria-pressed="true"] { color: var(--chart-text); }
 .pg-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

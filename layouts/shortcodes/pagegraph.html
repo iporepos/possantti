@@ -17,12 +17,14 @@
     steps     How far the map goes from the page it is on, in lines. Default: 0, every connected page.
               Works on posts, projects and publications only.
     names     Names always shown, for the most connected pages; the others show on hover. Default: 8.
+    start     "true" = the page it is on is lit from the start, with its name and its neighbours, as in the
+              sidebar. Works on posts, projects and publications only. Default: false.
     height    Height of the map. Default: 440px.
     title, title_sep, caption, credit, width (default "100%"), align, width_caption, align_caption: as `img`.
 */}}
 {{ $tags := printf "%v" (.Get "tags") }}{{ if not (findRE `^\d+$` $tags) }}{{ $tags = "2" }}{{ end }}{{/* 0 is a value, not "unset" */}}
 
 {{ partial "chart-figure.html" (dict "part" "open" "ctx" .) }}
-{{ partial "pagegraph.html" (dict "page" .Page "tags" (int $tags) "names" (int (.Get "names" | default 8)) "steps" (int (.Get "steps" | default 0)) "height" (.Get "height" | default "440px")) }}
+{{ partial "pagegraph.html" (dict "page" .Page "tags" (int $tags) "names" (int (.Get "names" | default 8)) "steps" (int (.Get "steps" | default 0)) "start" (eq (printf "%v" (.Get "start")) "true") "height" (.Get "height" | default "440px")) }}
 {{ partial "pagegraph-key.html" . }}
 {{ partial "chart-figure.html" (dict "part" "close" "ctx" .) }}

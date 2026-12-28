@@ -22,7 +22,7 @@ related: ["blog/the-wave", "projects/floods-2024"]
 
 ## In the sidebar
 
-Posts, projects and publications have the same map in their sidebar, with the page being read in the centre, and names on hover. It shows the whole site. If it gets crowded one day, `mapSteps` in `hugo.toml` limits it, on every page at once, to so many steps from the page being read.
+Posts, projects and publications have the same map in their sidebar, with the page being read in the centre. That page and its neighbours are highlighted from the start, as if the cursor were on it, with the name of the page and the rest pale; hover any dot to move the highlight there and see the names of its neighbours. This is the `start` parameter, which a map in the text can use too. The highlight is off while a type of page is picked in the legend, and in the larger view. The map shows the whole site. If it gets crowded one day, `mapSteps` in `hugo.toml` limits it, on every page at once, to so many steps from the page being read.
 
 ## Parameters
 
@@ -31,6 +31,7 @@ Posts, projects and publications have the same map in their sidebar, with the pa
 | `tags` | `2` | Tag lines each page keeps. A page can show more when others choose it. `0` shows links only. |
 | `steps` | `0` | How far the map goes from the page it is on, counted in lines. `0` shows every connected page. On posts, projects and publications only. |
 | `names` | `8` | Names always shown, for the most connected pages (more when zoomed in, and at least 12 in the larger view). The others appear on hover. |
+| `start` | `false` | `"true"` highlights the page the map is on from the start, with its name and its neighbours, as in the sidebar. On posts, projects and publications only. |
 | `height` | `440px` | Height of the map. |
 | `title`, `caption`, `credit`, `width`, … | as `img` | [Common to every figure](/guide/#common-to-every-figure). |
 
