@@ -17,8 +17,7 @@ project_domain: "Planejamento Ambiental"
 project_category: "Consultoria"
 project_tools: ["QGIS", "Python", "plans", "InVEST", "MapBiomas", "OpenStreetMap", "Google Earth Engine"]
 project_team: ["Benamy Turkienicz (coordenador NTU, UFRGS)", "Vitória Spohr (NTU, UFRGS)", "Victória Klein (NTU, UFRGS)", "Miguel del Río (NTU, UFRGS)"]
-categories: ["projects"]
-tags: ["urban planning", "expansion", "buffer zone", "ecosystem services", "no net loss", "hydrology", "wetlands"] 
+tags: ["planejamento ambiental", "serviços ecossistêmicos", "no net loss"]
 ---
 
 {{< project_header >}}

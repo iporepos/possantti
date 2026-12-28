@@ -9,6 +9,7 @@ defaultContentLanguage = "en-gb"
 
 # Enable emojis globally
 enableEmoji = true
+capitalizeListTitles = false # tag names as written in the pages ("water security", not "Water Security")
 ignoreErrors = ["additional-script-loading-error"] # ignore error of loading additional scripts.
 enableGitInfo = true # .Lastmod (sitemap, structured data) = date of the file's last commit
 enableRobotsTXT = true # layouts/robots.txt: allow all crawlers (incl. AI search), point to the sitemap
@@ -46,7 +47,6 @@ enableRobotsTXT = true # layouts/robots.txt: allow all crawlers (incl. AI search
   mapSteps = 0
 
 [taxonomies]
-  category = "categories"
   tag = "tags"
 
 # set markup.highlight.noClasses=false to enable code highlight

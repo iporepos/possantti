@@ -116,9 +116,6 @@
 - id: "blog.published_by"
   translation: "publicado por"
 
-- id: "blog.published_in"
-  translation: "em"
-
 - id: "blog.tagged_in"
   translation: "tags:"
 

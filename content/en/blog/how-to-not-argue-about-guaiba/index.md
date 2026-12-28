@@ -3,11 +3,7 @@ author: Iporã Possantti
 title: "How not to argue about the Guaíba"
 date: 2025-05-25
 featured_image: "Photo_Possantti_2025_e"
-categories:
-  - notes
-  - opinion
-tags:
-  - "Guaíba Lake"
+tags: ["Guaíba Lake", "opinion"]
 ---
 
 Rio Grande do Sul is a place with a tradition of fierce polemics and divisions. This reflects the very low communication capacity of its people and should be no point of pride. These controversies have expanded even into scientific and technical aspects, such as the discussion over whether the Guaíba is a river or a lake.

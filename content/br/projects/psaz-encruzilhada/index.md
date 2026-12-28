@@ -16,10 +16,9 @@ project_role: "Analista Geoespacial (bolsista de doutorado)"
 project_abstract: "Inventário e ranqueamento de açudes particulares no entorno da captação da CORSAN em Encruzilhada do Sul, como prova de conceito de um programa proposto em que a companhia de saneamento do Rio Grande do Sul remuneraria os proprietários por manter água disponível durante estiagens. Mapeei 214 açudes num raio de cerca de 10 km da captação, delimitei as suas áreas de drenagem e avaliei cada um por capacidade de armazenamento, produção potencial de vazão, distância à captação e risco de assoreamento e contaminação. Um Índice de Prioridade ordena os açudes para as visitas de campo, e um cadastro de uma página por açude acompanha cada um pelas fases do programa."
 project_domain: "Gestão de Recursos Hídricos"
 project_category: "Pesquisa Aplicada"
-project_tools: ["Python", "QGIS", "SAGA", "PCRaster", "GDAL", "LaTeX"]
+project_tools: ["Python", "QGIS", "SAGA", "PCRaster", "GDAL", "LaTeX", "USLE"]
 project_team: ["Guilherme Fernandes Marques (coordenador, IPH/UFRGS)", "Fernando Jorge Corrêa Magalhães Filho (IPH/UFRGS)"]
-categories: ["projects"]
-tags: ["water security", "drought", "payment for ecosystem services", "reservoirs", "multicriteria", "USLE"]
+tags: ["segurança hídrica", "pagamento por serviços ambientais"]
 ---
 
 {{< project_header >}}

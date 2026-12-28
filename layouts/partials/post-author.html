@@ -21,25 +21,7 @@
   <span class="meta-text">
     {{ T "blog.published_by" }} {{ $author }}
 
-    {{ with .Params.categories }}
-      {{ T "blog.published_in" }}
-      {{ range $i, $cat := . }}
-        {{ if $i }}, {{ end }}
-        <a href="{{ (printf "categories/%s/" ($cat | urlize)) | relLangURL }}">
-          {{ $cat }}
-        </a>
-      {{ end }}
-    {{ end }}
-
-    {{ with .Params.tags }}
-      | {{ T "blog.tagged_in" }}
-      {{ range $i, $tag := . }}
-        {{ if $i }}, {{ end }}
-        <a href="{{ (printf "tags/%s/" ($tag | urlize)) | relLangURL }}">
-          #{{ $tag }}
-        </a>
-      {{ end }}
-    {{ end }}
+    {{ if .GetTerms "tags" }}| {{ partial "page-tags.html" . }}{{ end }}
 
   </span>
 </div>

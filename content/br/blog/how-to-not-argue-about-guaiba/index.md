@@ -3,11 +3,7 @@ author: Iporã Possantti
 title: "Como não argumentar sobre o Guaíba"
 date: 2025-05-25
 featured_image: "Photo_Possantti_2025_e"
-categories:
-  - notas
-  - "opinião"
-tags:
-  - "Lago Guaíba"
+tags: ["Lago Guaíba", "opinião"]
 ---
 
 O Rio Grande do Sul é um lugar com tradição em polêmicas e divisões aguerridas. Isso reflete a baixíssima capacidade de comunicação do seu povo e não deve ser motivo nenhum de orgulho. As polêmicas expandiram-se até mesmo para aspectos científicos e técnicos, como a discussão se o Guaíba é um rio ou um lago.

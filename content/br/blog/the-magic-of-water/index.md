@@ -3,10 +3,7 @@ author: Iporã Possantti
 title: "A magia da água"
 date: 2025-04-11
 featured_image: "Photo_Possantti_2024_a"
-categories: ["notas"]
-tags:
-  - hidrologia
-  - fotografia
+tags: ["hidrologia", "modelagem hidrológica", "fotografia"]
 ---
 
 ## O mago

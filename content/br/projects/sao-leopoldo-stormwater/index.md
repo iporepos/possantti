@@ -18,8 +18,7 @@ project_domain: "Drenagem Urbana"
 project_category: "Extensão Universitária"
 project_tools: ["Python", "QGIS", "plans", "Sentinel-2", "Microsoft Building Footprints"]
 project_team: ["Guilherme Fernandes Marques (coordenador, IPH/UFRGS)", "Joel Avruch Goldenfum (coordenador substituto, IPH/UFRGS)", "Juliana Andrade Campos (IPH/UFRGS)", "Fernando Todeschini (IPH/UFRGS)", "Júlia Daiello (IPH/UFRGS)", "Itzayana González Avila (IPH/UFRGS)", "Ana Paula Dalcin (IPH/UFRGS)"]
-categories: ["projects"]
-tags: ["stormwater", "urban drainage", "drainage tax", "financing", "hydrological externality", "PLANS"]
+tags: ["planejamento ambiental", "modelagem hidrológica", "drenagem urbana", "financiamento"]
 ---
 
 {{< project_header >}}

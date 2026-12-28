@@ -16,10 +16,9 @@ project_role: "Geospatial Analyst (PhD fellow)"
 project_abstract: "Inventory and ranking of private farm reservoirs (açudes) around CORSAN's water intake in Encruzilhada do Sul, as the proof of concept for a proposed programme in which Rio Grande do Sul's water utility would pay reservoir owners to keep water available during droughts. I mapped 214 reservoirs within about 10 km of the intake, delineated their drainage areas, and scored each one on storage capacity, potential yield, distance to the intake, and siltation and contamination risk. A Priority Index ranks them for field visits, and a one-page register per reservoir carries each one through the programme's phases."
 project_domain: "Water Resources Management"
 project_category: "Applied Research"
-project_tools: ["Python", "QGIS", "SAGA", "PCRaster", "GDAL", "LaTeX"]
+project_tools: ["Python", "QGIS", "SAGA", "PCRaster", "GDAL", "LaTeX", "USLE"]
 project_team: ["Guilherme Fernandes Marques (coordinator, IPH/UFRGS)", "Fernando Jorge Corrêa Magalhães Filho (IPH/UFRGS)"]
-categories: ["projects"]
-tags: ["water security", "drought", "payment for ecosystem services", "reservoirs", "multicriteria", "USLE"]
+tags: ["water security", "payment for ecosystem services"]
 related: ["projects/pes-venancio-aires"]
 ---
 

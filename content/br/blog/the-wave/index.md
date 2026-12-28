@@ -4,11 +4,7 @@ title: "A onda"
 date: 2026-12-17
 draft: false
 featured_image: "Photo_Possantti_2026_mato-fino_b"
-categories:
-  - "notas"
-tags:
-  - "hidrologia"
-  - "produtividade"
+tags: ["enchentes", "enchentes de 2024", "sensoriamento remoto", "visualização científica", "produtividade"]
 ---
 
 ## A onda

@@ -16,8 +16,7 @@ project_abstract: "A multi-scale hydrological assessment of the Cerrado biome id
 project_domain: "Hydrology"
 project_category: "Development Support"
 project_tools: ["QGIS", "Python", "Inkscape", "Blender", "LaTeX"]
-categories: ["projects"]
-tags: ["cerrado", "watershed"]
+tags: ["water security", "environmental planning", "cerrado"]
 ---
 
 {{< project_header >}}

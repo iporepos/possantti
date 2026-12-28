@@ -17,8 +17,7 @@ project_domain: "Environmental Planning"
 project_category: "Consulting"
 project_tools: ["QGIS", "Python", "plans", "InVEST", "MapBiomas", "OpenStreetMap"]
 project_team: ["Fernando Dornelles (IPH/UFRGS)", "Tatiana Silva (Instituto de Geociências/UFRGS)", "Ana McIntosh (Fulbright fellow, MIT)", "Benamy Turkienicz (NTU coordinator, UFRGS)"]
-categories: ["projects"]
-tags: ["ecosystem services", "natural capital", "habitat quality", "no net loss", "InVEST", "urban planning"] 
+tags: ["environmental planning", "ecosystem services", "no net loss"]
 ---
 
 {{< project_header >}}

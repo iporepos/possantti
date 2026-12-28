@@ -18,8 +18,7 @@ project_domain: "Recursos Hídricos"
 project_category: "Pesquisa"
 project_tools: ["QGIS", "Python", "GeoPackage", "Zenodo"]
 project_team: ["Salatiel Wohlmuth da Silva (coordenador do projeto, IPH/UFRGS)", "Louidi Lauer Albornoz (pesquisador)", "Lucia Helena Ribeiro Rodrigues (pesquisadora)"]
-categories: ["projects"]
-tags: ["water quality", "floods", "One Health", "database", "sanitation"] 
+tags: ["enchentes", "segurança hídrica", "Lago Guaíba", "enchentes de 2024", "dados abertos", "qualidade da água"]
 ---
 
 {{< project_header >}}

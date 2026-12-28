@@ -3,8 +3,7 @@ author: Iporã Possantti
 title: "Resetting"
 date: 2025-04-10
 featured_image: "Photo_Possantti_2023_a"
-categories:
-  - "notes"
+tags: ["social media"]
 related: ["blog/the-era-of-communication"]
 ---
 

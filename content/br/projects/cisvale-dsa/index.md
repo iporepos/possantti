@@ -15,10 +15,9 @@ project_role: "Consultor Remoto (Análise de Perigos)"
 project_abstract: "Análises geoespaciais para o Diagnóstico Socioambiental (DSA) dos 17 municípios do consórcio do Vale do Rio Pardo (CISVALE), realizadas para a UNISC. Além de clima, topografia e uso do solo, o núcleo do trabalho mapeou a suscetibilidade a inundações a partir do HAND em três escalas de drenagem e a suscetibilidade a deslizamentos com o SHALSTAB, estendida para jusante de forma a cobrir fluxos de detritos, ambas calibradas com o desastre de maio de 2024. O cruzamento desses mapas com o cadastro de endereços do IBGE (CNEFE) colocou cada domicílio ocupado numa classe de vulnerabilidade, município por município."
 project_domain: "Hidrologia"
 project_category: "Consultoria"
-project_tools: ["Python", "QGIS", "SAGA", "PCRaster", "LaTeX"]
+project_tools: ["Python", "QGIS", "SAGA", "PCRaster", "LaTeX", "SHALSTAB", "CNEFE"]
 project_team: ["UNISC (instituição líder: análise geológica, social, trabalho de campo)"]
-categories: ["projects"]
-tags: ["floods", "landslides", "debris flow", "hazard", "vulnerability", "CNEFE", "HAND", "SHALSTAB"] 
+tags: ["enchentes", "enchentes de 2024", "mapeamento de riscos", "HAND"]
 ---
 
 {{< project_header >}}

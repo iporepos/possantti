@@ -15,7 +15,6 @@ project_abstract: "This project was a complex problem in catchment hydrology. Ea
 project_domain: "Hydrology"
 project_category: "Standard Methods"
 project_tools: ["Python", "QGIS", "SQL"]
-categories: ["projects"]
 tags: ["floods"] 
 ---
 

@@ -3,12 +3,7 @@ author: Iporã Possantti
 title: "I think some water's coming down"
 date: 2025-04-28
 featured_image: "Photo_Possantti_2023_b"
-categories:
-  - "notes"
-tags:
-  - "floods"
-  - "2024 floods"
-  - "hydrology"
+tags: ["floods", "science communication", "2024 floods"]
 ---
 
 ## Cinematic reality

@@ -17,8 +17,7 @@ project_domain: "Environmental Planning"
 project_category: "Consulting"
 project_tools: ["QGIS", "Python", "plans", "InVEST", "MapBiomas", "OpenStreetMap", "Google Earth Engine"]
 project_team: ["Benamy Turkienicz (NTU coordinator, UFRGS)", "Vitória Spohr (NTU, UFRGS)", "Victória Klein (NTU, UFRGS)", "Miguel del Río (NTU, UFRGS)"]
-categories: ["projects"]
-tags: ["urban planning", "expansion", "buffer zone", "ecosystem services", "no net loss", "hydrology", "wetlands"] 
+tags: ["environmental planning", "ecosystem services", "no net loss"]
 related: ["projects/canela-master-plan"]
 ---
 

@@ -16,8 +16,7 @@ project_abstract: "Avaliação hidrológica multiescalar do bioma Cerrado para i
 project_domain: "Hidrologia"
 project_category: "Suporte ao Desenvolvimento"
 project_tools: ["QGIS", "Python", "Inkscape", "Blender", "LaTeX"]
-categories: ["projects"]
-tags: ["cerrado", "watershed"]
+tags: ["segurança hídrica", "planejamento ambiental", "cerrado"]
 ---
 
 {{< project_header >}}

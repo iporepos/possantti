@@ -18,8 +18,7 @@ project_domain: "Environmental Planning"
 project_category: "Development Support"
 project_tools: ["Python", "R", "QGIS", "InVEST"]
 project_team: ["Tiago Gandra (IFSUL Rio Grande)", "Júlia Nyland (FURG)", "Márcio Nora Barbosa (FURG)", "Gibran Teixeira (FURG)", "Milton Asmus (FURG)", "Tatiana Silva (IGEO/UFRGS)"]
-categories: ["projects"]
-tags: ["msp", "ecosystem services"]
+tags: ["environmental planning", "ecosystem services"]
 ---
 
 {{< project_header >}}

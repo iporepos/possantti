@@ -3,11 +3,7 @@ author: Iporã Possantti
 title: "Zenith"
 date: 2025-05-20
 featured_image: "Photo_Possantti_2025_a"
-categories:
-  - "notes"
-  - "lifestyle"
-tags:
-  - "productivity"
+tags: ["productivity"]
 ---
 
 ## I'd rather hunt mammoths

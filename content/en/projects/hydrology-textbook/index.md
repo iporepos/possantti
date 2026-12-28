@@ -19,8 +19,7 @@ project_category: "Scientific Illustration"
 project_status: "on-going"
 project_tools: ["Inkscape", "Blender", "Python", "QGIS", "LaTeX", "Cloudflare"]
 project_team: ["Günter Blöschl, Murugesu Sivapalan, Peter Troch (authors)", "Pedro Chaffe, Alberto Viglione, Ralf Merz (reviewers)"]
-categories: ["projects"]
-tags: ["illustration", "textbook", "hydrology", "3D rendering", "Wiley", "open source"] 
+tags: ["science communication", "hydrology", "scientific visualisation"]
 ---
 
 {{< project_header >}}

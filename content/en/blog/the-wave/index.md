@@ -4,11 +4,7 @@ title: "The wave"
 date: 2026-12-17
 draft: false
 featured_image: "Photo_Possantti_2026_mato-fino_b"
-categories:
-  - "notes"
-tags:
-  - "hydrology"
-  - "productivity"
+tags: ["floods", "2024 floods", "remote sensing", "scientific visualisation", "productivity"]
 related: ["blog/some-water-is-coming-down", "blog/the-era-of-communication"]
 ---
 

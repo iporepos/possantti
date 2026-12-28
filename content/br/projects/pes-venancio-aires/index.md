@@ -16,10 +16,9 @@ project_role: "Consultor em Modelagem Hidrológica"
 project_abstract: "Mapeamento e modelagem hidrológica para o primeiro programa de pagamento por serviços ambientais (PSA) da CORSAN no Rio Grande do Sul, um piloto voluntário com a UNISC no Arroio Grande, uma pequena cabeceira do arroio que abastece Venâncio Aires. Construí o diagnóstico hidroambiental da bacia e de cada imóvel rural, amostrando saturação, recarga, perda de solo e qualidade de habitat propriedade por propriedade, e produzi os croquis das áreas de proteção em escala de propriedade que cada produtor participante revisou antes de assinar o contrato."
 project_domain: "Hidrologia"
 project_category: "Consultoria"
-project_tools: ["Python", "QGIS", "plans", "InVEST"]
+project_tools: ["Python", "QGIS", "plans", "InVEST", "TOPMODEL"]
 project_team: ["Marcelo Kronbauer (UNISC)", "Bruna Schuster", "Cássio Arend (UNISC)", "Samara Schreiber (UNISC)", "Bruno Deprá (UNISC)", "Liliani Cafruni (CORSAN)", "Márcia Correa (CORSAN)", "Leandro Avila (CORSAN)", "Elton Beuter (CORSAN)"]
-categories: ["projects"]
-tags: ["payment for ecosystem services", "water security", "rural hydrology", "TOPMODEL", "nature-based solutions"]
+tags: ["segurança hídrica", "serviços ecossistêmicos", "pagamento por serviços ambientais", "modelagem hidrológica", "soluções baseadas na natureza"]
 ---
 
 {{< project_header >}}

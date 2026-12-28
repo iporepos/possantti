@@ -1,0 +1,8 @@
+{{/* The tags of a page, for the line under a title: each a link once a second page shares it. */}}
+{{ with .GetTerms "tags" }}
+  {{ T "blog.tagged_in" }}
+  {{ range $i, $tag := . }}
+    {{- if $i }}, {{ end -}}
+    {{- if gt (len $tag.Pages) 1 }}<a href="{{ $tag.RelPermalink }}">#{{ $tag.Title }}</a>{{ else }}#{{ $tag.Title }}{{ end -}}
+  {{ end }}
+{{ end }}

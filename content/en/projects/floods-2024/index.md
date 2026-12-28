@@ -17,8 +17,7 @@ project_abstract: "Volunteer response by researchers from IPH/UFRGS and partners
 project_domain: "Hydrology"
 project_category: "Emergency Response"
 project_tools: ["QGIS", "Google Earth Engine", "Google My Maps", "ArcGIS StoryMaps", "Zenodo"]
-categories: ["projects"]
-tags: ["floods", "remote sensing", "emergency response", "risk communication", "open data"]
+tags: ["floods", "science communication", "2024 floods", "hazard mapping", "remote sensing", "open data"]
 ---
 
 {{< project_header >}}

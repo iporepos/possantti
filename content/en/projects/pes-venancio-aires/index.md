@@ -16,10 +16,9 @@ project_role: "Hydrological Modelling Consultant"
 project_abstract: "Mapping and hydrological modelling for CORSAN's first payment for ecosystem services (PES) programme in Rio Grande do Sul, a voluntary pilot with UNISC in the Arroio Grande, a small headwater of the stream that supplies Venâncio Aires. I built the hydro-environmental diagnosis of the basin and of every rural property in it, sampling saturation, recharge, soil loss, and habitat quality farm by farm, and produced the farm-scale layouts of protection areas that each participating farmer reviewed before signing a contract."
 project_domain: "Hydrology"
 project_category: "Consulting"
-project_tools: ["Python", "QGIS", "plans", "InVEST"]
+project_tools: ["Python", "QGIS", "plans", "InVEST", "TOPMODEL"]
 project_team: ["Marcelo Kronbauer (UNISC)", "Bruna Schuster", "Cássio Arend (UNISC)", "Samara Schreiber (UNISC)", "Bruno Deprá (UNISC)", "Liliani Cafruni (CORSAN)", "Márcia Correa (CORSAN)", "Leandro Avila (CORSAN)", "Elton Beuter (CORSAN)"]
-categories: ["projects"]
-tags: ["payment for ecosystem services", "water security", "rural hydrology", "TOPMODEL", "nature-based solutions"]
+tags: ["water security", "ecosystem services", "payment for ecosystem services", "hydrological modelling", "nature-based solutions"]
 ---
 
 {{< project_header >}}

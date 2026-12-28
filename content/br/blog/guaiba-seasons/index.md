@@ -2,11 +2,7 @@
 author: Iporã Possantti
 title: "As estações do Guaíba"
 date: 2026-12-22
-categories:
-  - "notas"
-tags:
-  - "hidrologia"
-  - "Lago Guaíba"
+tags: ["Lago Guaíba", "enchentes", "hidrologia", "fotografia"]
 featured_image: "Photo_Possantti_2026_menino-deus_a"
 ---
 

@@ -3,8 +3,7 @@ author: Iporã Possantti
 title: "A era da comunicação"
 date: 2025-09-02
 featured_image: "Photo_Possantti_2025_d"
-categories:
-  - notas
+tags: ["comunicação científica", "redes sociais", "opinião"]
 ---
 
 ## O risco global
