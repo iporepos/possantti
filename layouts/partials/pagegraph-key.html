@@ -1,8 +1,7 @@
-{{/* Legend of the map of pages: the two kinds of dot and of line. Used by the `pagegraph` shortcode and the sidebar.
-     The two kinds of dot are buttons (static/js/pagegraph.js): click one to keep it in colour, the rest turns grey. */}}
+{{/* Legend of the map of pages: a dot for each area; the lines need none. Used by the `pagegraph` shortcode and the sidebar.
+     The dots are buttons (static/js/pagegraph.js): click one to keep it in colour, the rest turns grey. */}}
 <p class="pg-key">
-  <button type="button" class="pg-pick" data-area="blog" aria-pressed="false"><svg width="12" height="12" aria-hidden="true"><circle class="pg-dot" cx="6" cy="6" r="5"/></svg>{{ T "blog.title" }}</button>
-  <button type="button" class="pg-pick" data-area="projects" aria-pressed="false"><svg width="12" height="12" aria-hidden="true"><circle class="pg-dot projects" cx="6" cy="6" r="5"/></svg>{{ T "projects.title" }}</button>
-  <span><svg width="22" height="12" aria-hidden="true"><path class="pg-line link" d="M0 6H22"/></svg>{{ T "pagegraph.link" }}</span>
-  <span><svg width="22" height="12" aria-hidden="true"><path class="pg-line" d="M0 6H22"/></svg>{{ T "pagegraph.tag" }}</span>
+  {{ range site.Params.linkedAreas }}
+  <button type="button" class="pg-pick" data-area="{{ . }}" aria-pressed="false"><svg width="12" height="12" aria-hidden="true"><circle class="pg-dot {{ . }}" cx="6" cy="6" r="5"/></svg>{{ T (printf "%s.title" .) }}</button>
+  {{ end }}
 </p>

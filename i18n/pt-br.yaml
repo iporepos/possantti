@@ -178,12 +178,6 @@
 - id: "pagegraph.label"
   translation: "Mapa de posts e projetos conectados"
 
-- id: "pagegraph.link"
-  translation: "Link"
-
-- id: "pagegraph.tag"
-  translation: "Tag"
-
 - id: "pagegraph.zoom_in"
   translation: "Aproximar"
 
