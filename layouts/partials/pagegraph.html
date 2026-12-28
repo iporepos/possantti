@@ -5,7 +5,7 @@
 {{ $at := dict }}{{ $nodes := slice }}
 {{ range $i, $n := $all.nodes }}
   {{ $at = merge $at (dict $n.id $i) }}
-  {{ $nodes = $nodes | append (dict "title" ($n.page.Title | plainify | htmlUnescape) "url" $n.page.RelPermalink "area" $n.page.Section "date" ($n.page.Date.Format "2006-01-02")) }}
+  {{ $nodes = $nodes | append (dict "title" ($n.page.Title | plainify | htmlUnescape) "url" $n.page.RelPermalink "area" $n.page.Section "date" (partial "page-date.html" $n.page)) }}
 {{ end }}
 {{ $edges := slice }}
 {{ range $all.edges }}{{ $edges = $edges | append (dict "a" (index $at .a) "b" (index $at .b) "link" .link "score" .score) }}{{ end }}

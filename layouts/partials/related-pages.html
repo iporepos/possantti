@@ -1,4 +1,4 @@
-{{/* The posts and projects closest to a page, best first, in its language: how the sidebar's "where I can
+{{/* The pages (posts, projects, papers) closest to a page, best first, in its language: how the sidebar's "where I can
      go" is chosen. The author's own picks (`related` in the header) come first, in their order; then the
      others by score, the newer page winning a tie. Scores and links: page-links.html. Returns every
      connected page; the caller takes the first few. */}}
@@ -13,7 +13,7 @@
   {{ $other := "" }}{{ if eq .a $id }}{{ $other = .b }}{{ else if eq .b $id }}{{ $other = .a }}{{ end }}
   {{ if and $other (not (in $picks $other)) }}
     {{ $p := index $page $other }}
-    {{ $found = $found | append (dict "page" $p "rank" (printf "%09.4f %s" .score ($p.Date.Format "2006-01-02"))) }}
+    {{ $found = $found | append (dict "page" $p "rank" (printf "%09.4f %s" .score (partial "page-date.html" $p))) }}
   {{ end }}
 {{ end }}
 {{ range sort $found "rank" "desc" }}{{ $pages = $pages | append .page }}{{ end }}

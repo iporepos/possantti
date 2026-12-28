@@ -18,7 +18,7 @@
   translation: "Explore my website"
 
 - id: "home.explore_intro"
-  translation: "Navigate the web of blogs and projects: each line is a link or a shared tag."
+  translation: "Navigate the web of blogs, projects and publications: each line is a link or a shared tag."
 
 - id: "home.logos"
   translation: "Let's work together →"
@@ -56,6 +56,9 @@
 
 - id: "projects.title"
   translation: "Projects"
+
+- id: "publications.title"
+  translation: "Publications"
 
 - id: "projects.intro"
   translation: "A selection of my professional projects, some still in progress, each presenting its context, approach, and outcomes."
@@ -175,7 +178,7 @@
   translation: "Blog"
 
 - id: "pagegraph.label"
-  translation: "Map of linked posts and projects"
+  translation: "Map of linked posts, projects and publications"
 
 - id: "pagegraph.zoom_in"
   translation: "Zoom in"

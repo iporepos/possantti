@@ -891,16 +891,18 @@ html.dark .dml-full { background: #1a1a1a; }
 }
 
 /* Map of linked pages (`pagegraph` shortcode, static/js/pagegraph.js): the colour is for the dots, one per area:
-   teal posts, green projects. Every line is the quiet grey of the charts: real links thick, shared tags thin and pale. */
-:root { --pg-post: #0b7285; --pg-project: #5c8c14; }
-html.dark { --pg-post: #4fd1c5; --pg-project: #d6f56a; }
+   teal posts, green projects, lilac papers; next in line a pastel orange (#ee9a5a, dark #ff9a5c), checked with
+   the others. Every line is the quiet grey of the charts: real links thick, shared tags thin and pale. */
+:root { --pg-post: #0b7285; --pg-project: #5c8c14; --pg-paper: #8f63d8; }
+html.dark { --pg-post: #4fd1c5; --pg-project: #d6f56a; --pg-paper: #b592ff; }
 @media (prefers-color-scheme: dark) {
-  html:not(.light) { --pg-post: #4fd1c5; --pg-project: #d6f56a; }
+  html:not(.light) { --pg-post: #4fd1c5; --pg-project: #d6f56a; --pg-paper: #b592ff; }
 }
 .pagegraph { --pg-bg: var(--chart-panel); background: var(--pg-bg); }
 .pagegraph > svg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
 .pg-dot { fill: var(--pg-post); }
 .pg-dot.projects { fill: var(--pg-project); }
+.pg-dot.publications { fill: var(--pg-paper); }
 .pg-node .pg-dot { stroke: var(--pg-bg); stroke-width: 2; }
 .pg-line { stroke: var(--chart-axis); stroke-width: 0.8; stroke-opacity: 0.5; }
 .pg-line.link { stroke-width: 1.8; stroke-opacity: 0.9; }
