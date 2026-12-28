@@ -71,6 +71,6 @@ Os mapas funcionam na escala do planejamento e da negociação, e as visitas de 
 **Referências do método:**
 
 - <a href="https://drive.google.com/file/d/1O8boxJ0-JGZn2xhDasqjsjtuho7n7K4j/view?usp=drive_link" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Possantti et al. (2023)](https://doi.org/10.1016/j.jhydrol.2022.129003): *A comprehensive strategy for modeling watershed restoration priority areas under epistemic uncertainty: A case study in the Atlantic Forest, Brazil.* Journal of Hydrology.
-- <a href="https://drive.google.com/file/d/1mOMKy2iNRsA9kEwFIsI_iP2f8pw-uWXW/view?usp=sharing" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Possantti & Marques (2023)](https://doi.org/10.21168/rega.v20e20): *Sobre quatro princípios fundamentais para guiar o uso de modelos hidrológicos no mapeamento de área prioritárias em programas de revitalização de bacias hidrográficas.* Revista de Gestão de Água da América Latina.
+- <a href="https://drive.google.com/file/d/1mOMKy2iNRsA9kEwFIsI_iP2f8pw-uWXW/view?usp=sharing" class="pub-pdf" target="_blank" title="Download PDF"><img src="/icons/pdf-b.svg" class="pdf-icon" alt="PDF"></a> [Possantti & Marques (2023)](https://doi.org/10.21168/rega.v20e20): *Sobre quatro princípios fundamentais para guiar o uso de modelos hidrológicos no mapeamento de áreas prioritárias em programas de revitalização de bacias hidrográficas.* Revista de Gestão de Água da América Latina.
 
 {{< project_footer >}}
