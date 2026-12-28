@@ -12,7 +12,7 @@
   translation: "Confira meu trabalho →"
 
 - id: "home.gallery_intro"
-  translation: "Visite a minha página de projetos para uma seleção cuidadosa da minha produção profissional."
+  translation: "Visite a minha página de projetos para uma seleção da minha produção profissional."
 
 - id: "home.explore"
   translation: "Explore meu site"
@@ -58,7 +58,7 @@
   translation: "Projetos"
 
 - id: "projects.intro"
-  translation: "Uma seleção cuidadosa dos meus projetos profissionais favoritos, alguns ainda em andamento, cada um apresentando seu contexto, abordagem e resultados."
+  translation: "Uma seleção dos meus projetos profissionais, alguns ainda em andamento, cada um apresentando seu contexto, abordagem e resultados."
 
 - id: "projects.meta_info"
   translation: "Informações do Projeto"
