@@ -1,6 +1,8 @@
 // Map of linked pages (`pagegraph` shortcode): SVG, one <a> per page. Lines pull like springs, dots push
 // each other away, and the whole is stretched to fill the box; it cools down, then stops. The page being read
 // stays in the centre. Of several quick starts, the one with the fewest crossings is kept.
+// Zoom with the wheel, the buttons, double click or pinch, drag the background to move; dots and names keep
+// their size, so zooming in makes room for more names. The larger view moves the map into a dialog over the page.
 document.querySelectorAll('.pagegraph').forEach(box => {
   const O = JSON.parse(box.querySelector('script').textContent);
   const NS = 'http://www.w3.org/2000/svg';
@@ -36,15 +38,14 @@ document.querySelectorAll('.pagegraph').forEach(box => {
     n.el.setAttribute('aria-label', n.title);
     if (n.url === O.here) n.el.setAttribute('aria-current', 'page');
     el('circle', 'pg-hit', n.el).setAttribute('r', 16); // easier to hit than the dot
-    n.dot = el(n === here ? 'rect' : 'circle', 'pg-dot ' + n.area, n.el); // a square: you are here
+    n.dot = el('circle', 'pg-dot ' + n.area, n.el);
   });
   // more connected = bigger; all a little smaller where the map is small
   const size = () => {
     const k = Math.min(1, Math.max(0.7, Math.sqrt(W * H / nodes.length) / 85));
     nodes.forEach(n => {
       n.r = (5 + 1.3 * Math.sqrt(n.near.size)) * k;
-      const s = n.r * 0.9, set = n === here ? { x: -s, y: -s, width: 2 * s, height: 2 * s } : { r: n.r };
-      Object.entries(set).forEach(([p, v]) => n.dot.setAttribute(p, v));
+      n.dot.setAttribute('r', n.r);
     });
   };
   // names above every dot and line
@@ -56,6 +57,7 @@ document.querySelectorAll('.pagegraph').forEach(box => {
   const ranked = [...nodes].sort((p, q) => (q.url === O.here) - (p.url === O.here) || q.near.size - p.near.size || q.date.localeCompare(p.date));
 
   let W = 0, H = 0, heat = 1, raf = 0, active = null, held = null;
+  let z = 1, cx = 0, cy = 0, big = false; // the view: zoom, the point of the layout in its centre; big: in the dialog
   // dots on a spiral, in another order for each start
   const place = k => nodes.forEach((n, i) => {
     const s = (i * [1, 5, 11, 13, 17, 19, 23, 29][k % 8] + k) % nodes.length, a = s * 2.39996 + k, d = 0.42 * Math.sqrt((s + 0.5) / nodes.length);
@@ -135,14 +137,18 @@ document.querySelectorAll('.pagegraph').forEach(box => {
   const inside = n => { n.x = Math.min(W - 14, Math.max(14, n.x)); n.y = Math.min(H - 28, Math.max(14, n.y)); };
 
   const draw = () => {
-    lines.forEach(l => { l.el.setAttribute('x1', l.a.x); l.el.setAttribute('y1', l.a.y); l.el.setAttribute('x2', l.b.x); l.el.setAttribute('y2', l.b.y); });
-    nodes.forEach(n => n.el.setAttribute('transform', `translate(${n.x},${n.y})`));
-    // names: the most connected pages, or the active one and its neighbours, wherever they fit
-    const want = active ? [active, ...ranked.filter(n => active.near.has(n))] : ranked.slice(0, O.names), taken = [];
-    const dots = nodes.map(n => [n.x - n.r, n.y - n.r, n.x + n.r, n.y + n.r, n]);
+    nodes.forEach(n => { n.X = (n.x - cx) * z + W / 2; n.Y = (n.y - cy) * z + H / 2; }); // on screen
+    lines.forEach(l => { l.el.setAttribute('x1', l.a.X); l.el.setAttribute('y1', l.a.Y); l.el.setAttribute('x2', l.b.X); l.el.setAttribute('y2', l.b.Y); });
+    nodes.forEach(n => n.el.setAttribute('transform', `translate(${n.X},${n.Y})`));
+    // names: the most connected pages in view (more of them zoomed in, and in the larger view), or the active
+    // one and its neighbours, wherever they fit
+    const seen = n => n.X > -n.r && n.X < W + n.r && n.Y > -n.r && n.Y < H + n.r;
+    const want = active ? [active, ...ranked.filter(n => active.near.has(n))]
+      : ranked.filter(n => seen(n) && !n.off).slice(0, Math.round((big ? Math.max(O.names, 12) : O.names) * z * z)), taken = [];
+    const dots = nodes.map(n => [n.X - n.r, n.Y - n.r, n.X + n.r, n.Y + n.r, n]);
     const hit = (b, n) => taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]) || dots.some(t => t[4] !== n && b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
     const solid = b => lines.some(l => l.link && Array.from({ length: 21 }, (_, i) => i / 20).some(t => {
-      const x = l.a.x + t * (l.b.x - l.a.x), y = l.a.y + t * (l.b.y - l.a.y);
+      const x = l.a.X + t * (l.b.X - l.a.X), y = l.a.Y + t * (l.b.Y - l.a.Y);
       return x > b[0] && x < b[2] && y > b[1] && y < b[3];
     }));
     nodes.forEach(n => { n.shown = false; });
@@ -155,10 +161,10 @@ document.querySelectorAll('.pagegraph').forEach(box => {
         while ((n.w = n.name.getComputedTextLength()) > W - 4 && t.includes(' ')) { t = t.replace(/\s+\S*$/, ''); n.name.textContent = t + '…'; }
       }
       // below, above, right or left of the dot, clear of dots, names and (if there is a choice) solid lines
-      const mid = Math.max(n.w / 2 + 2, Math.min(W - n.w / 2 - 2, n.x)), side = n.r + 6 + n.w / 2;
-      const off = n.w / 2 - 6, below = n.y + n.r + 15, above = n.y - n.r - 6;
-      const spots = [[mid, below], [mid, above], [n.x + side, n.y + 5], [n.x - side, n.y + 5],
-        [n.x + off, below], [n.x - off, below], [n.x + off, above], [n.x - off, above]]
+      const mid = Math.max(n.w / 2 + 2, Math.min(W - n.w / 2 - 2, n.X)), side = n.r + 6 + n.w / 2;
+      const off = n.w / 2 - 6, below = n.Y + n.r + 15, above = n.Y - n.r - 6;
+      const spots = [[mid, below], [mid, above], [n.X + side, n.Y + 5], [n.X - side, n.Y + 5],
+        [n.X + off, below], [n.X - off, below], [n.X + off, above], [n.X - off, above]]
         .map(([x, y]) => ({ x, y, b: [x - n.w / 2 - 3, y - 13, x + n.w / 2 + 3, y + 4] }))
         .filter(s => s.b[0] >= -2 && s.b[2] <= W + 2 && s.b[1] >= 0 && s.b[3] <= H);
       const free = spots.filter(s => !hit(s.b, n));
@@ -198,7 +204,7 @@ document.querySelectorAll('.pagegraph').forEach(box => {
       if (!from) return;
       const dx = e.clientX - from[0], dy = e.clientY - from[1];
       if (!moved && Math.hypot(dx, dy) < 5) return;
-      moved = true; held = n; n.x = from[2] + dx; n.y = from[3] + dy; inside(n);
+      moved = true; held = n; n.x = from[2] + dx / z; n.y = from[3] + dy / z; inside(n);
       warm(0.4);
     });
     const drop = () => { from = null; if (held === n) { held = null; warm(0.3); if (!n.el.matches(':hover')) light(null); } };
@@ -206,14 +212,103 @@ document.querySelectorAll('.pagegraph').forEach(box => {
     n.el.addEventListener('pointercancel', drop);
     n.el.addEventListener('click', e => { if (moved || tapped) e.preventDefault(); moved = tapped = false; });
   });
-  box.addEventListener('pointerdown', e => { if (!e.target.closest('.pg-node')) light(null); });
+
+  // ---- zoom and move ----
+  const icon = d => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  const tools = document.createElement('div');
+  tools.className = 'pg-tools';
+  box.append(tools);
+  const face = (b, t, d) => { b.title = t; b.setAttribute('aria-label', t); b.innerHTML = icon(d); };
+  const button = (t, d, onclick) => { const b = Object.assign(document.createElement('button'), { type: 'button', onclick }); face(b, t, d); tools.append(b); return b; };
+  const LARGER = 'M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7', CLOSE = 'M6 6l12 12M18 6L6 18';
+  const large = button(O.t.larger, LARGER, () => dlg?.open ? dlg.close() : open());
+  button(O.t.in, 'M12 5v14M5 12h14', () => move(z * 1.8));
+  button(O.t.out, 'M5 12h14', () => move(z / 1.8));
+  const reset = button(O.t.reset, 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', () => move(1));
+  reset.hidden = true;
+  // zoom about a point (X, Y on screen), then move by dx, dy; the centre of the view never leaves the map
+  const move = (nz, X = W / 2, Y = H / 2, dx = 0, dy = 0) => {
+    const ax = (X - W / 2) / z + cx, ay = (Y - H / 2) / z + cy;
+    z = Math.min(6, Math.max(1, nz));
+    cx = ax - (X + dx - W / 2) / z; cy = ay - (Y + dy - H / 2) / z;
+    if (z === 1) { cx = W / 2; cy = H / 2; }
+    cx = Math.min(W, Math.max(0, cx)); cy = Math.min(H, Math.max(0, cy));
+    reset.hidden = z === 1;
+    svg.style.touchAction = z > 1 ? 'none' : 'pan-y'; svg.style.cursor = z > 1 ? 'grab' : '';
+    if (!raf) draw();
+  };
+  svg.style.touchAction = 'pan-y';
+  const on = new Map(), pos = e => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  svg.addEventListener('pointerdown', e => {
+    if (e.target.closest('.pg-node')) return;
+    light(null);
+    on.set(e.pointerId, pos(e));
+    if (z > 1 || on.size > 1) svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener('pointermove', e => {
+    const o = on.get(e.pointerId);
+    if (!o) return;
+    const q = pos(e), two = [...on.keys()].find(i => i !== e.pointerId);
+    if (two != null) { // pinch: zoom by the change in distance, move with the middle of the two fingers
+      const t = on.get(two), d = p => Math.hypot(p[0] - t[0], p[1] - t[1]), m = p => [(p[0] + t[0]) / 2, (p[1] + t[1]) / 2];
+      const a = m(o), b = m(q);
+      move(z * d(q) / (d(o) || 1), ...a, b[0] - a[0], b[1] - a[1]);
+    } else if (z > 1) move(z, ...o, q[0] - o[0], q[1] - o[1]);
+    on.set(e.pointerId, q);
+  });
+  ['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, e => on.delete(e.pointerId)));
+  svg.addEventListener('dblclick', e => { if (!e.target.closest('.pg-node')) move(z * 2, ...pos(e)); });
+  // the wheel zooms where the cursor is. On the page it leaves the scroll alone in two cases: a scroll already
+  // under way that carries the map under the cursor, and scrolling down (zooming out) when the whole map is in view
+  let rolled = 0, zoomed = 0;
+  addEventListener('scroll', () => { rolled = performance.now(); }, { passive: true });
+  svg.addEventListener('wheel', e => {
+    const now = performance.now(), dy = e.deltaY * (e.deltaMode ? 30 : 1);
+    if (!e.ctrlKey && !e.metaKey && !big) { if (now - rolled < 250) return; if (z === 1 && dy > 0 && now - zoomed > 400) return; }
+    e.preventDefault(); if (z > 1 || dy < 0) zoomed = now;
+    move(z * Math.exp(-Math.max(-150, Math.min(150, dy)) / 350), ...pos(e));
+  }, { passive: false });
+
+  // ---- one kind of page in colour, the others grey: the legend's dots are buttons; again = all in colour ----
+  let pick = null;
+  const picks = [...(box.nextElementSibling?.matches('.pg-key') ? box.nextElementSibling.querySelectorAll('.pg-pick') : [])];
+  picks.forEach(b => b.addEventListener('click', () => {
+    pick = pick === b.dataset.area ? null : b.dataset.area;
+    picks.forEach(p => { p.setAttribute('aria-pressed', p.dataset.area === pick); p.classList.toggle('off', !!pick && p.dataset.area !== pick); });
+    nodes.forEach(n => { n.off = !!pick && n.area !== pick; n.el.classList.toggle('off', n.off); });
+    lines.forEach(l => l.el.classList.toggle('off', l.a.off || l.b.off));
+    if (!raf) draw();
+  }));
+
+  // ---- larger view: the map and its legend moved into a dialog over the page, and back ----
+  let dlg = null, spot = null;
+  const open = () => {
+    const key = box.nextElementSibling?.matches('.pg-key') ? box.nextElementSibling : null, r = box.getBoundingClientRect();
+    spot = document.createElement('div'); // holds their place, so the page doesn't jump
+    spot.style.height = (key ? key.getBoundingClientRect().bottom : r.bottom) - r.top + 'px';
+    box.before(spot);
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.className = 'pg-full';
+      dlg.setAttribute('aria-label', box.getAttribute('aria-label'));
+      dlg.addEventListener('close', () => {
+        big = false; spot.replaceWith(...dlg.children); dlg.remove();
+        face(large, O.t.larger, LARGER); large.focus({ preventScroll: true });
+      });
+    }
+    dlg.append(box, ...(key ? [key] : []));
+    document.body.append(dlg);
+    big = true; face(large, O.t.close, CLOSE);
+    dlg.showModal();
+  };
 
   // first layout: mostly settled before it is seen, the last of it as movement; then again on a new width
   new ResizeObserver(() => {
     const w = box.clientWidth, h = box.clientHeight;
     if (!w || (w === W && h === H)) return;
     const first = !W;
-    if (!first) nodes.forEach(n => { n.x *= w / W; n.y *= h / H; });
+    if (first) { cx = w / 2; cy = h / 2; }
+    else { nodes.forEach(n => { n.x *= w / W; n.y *= h / H; }); cx *= w / W; cy *= h / H; }
     W = w; H = h; size();
     if (first) {
       let best = Infinity, at;

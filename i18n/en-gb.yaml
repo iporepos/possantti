@@ -152,7 +152,13 @@
   translation: "Link"
 
 - id: "pagegraph.tag"
-  translation: "Shared tag"
+  translation: "Tag"
+
+- id: "pagegraph.zoom_in"
+  translation: "Zoom in"
+
+- id: "pagegraph.zoom_out"
+  translation: "Zoom out"
 
 - id: "sidebar.map"
   translation: "Connections"

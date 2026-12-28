@@ -92,7 +92,7 @@ $sidebar-from: 1240px; // narrowest window with room beside the 660px text
     gap: 0 8px;
     margin-top: 6px;
     font-size: $fs-xs;
-    span { gap: 4px; }
+    span, .pg-pick { gap: 4px; }
     svg[width="22"] { width: 13px; } // short samples, so the legend keeps to one line
   }
   .pagegraph { width: 100%; aspect-ratio: 1; box-sizing: border-box; border: 1px solid $bloquote-border; } // a framed window, on the charts' panel colour

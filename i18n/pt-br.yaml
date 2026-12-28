@@ -151,7 +151,13 @@
   translation: "Link"
 
 - id: "pagegraph.tag"
-  translation: "Tag em comum"
+  translation: "Tag"
+
+- id: "pagegraph.zoom_in"
+  translation: "Aproximar"
+
+- id: "pagegraph.zoom_out"
+  translation: "Afastar"
 
 - id: "sidebar.map"
   translation: "Conexões"

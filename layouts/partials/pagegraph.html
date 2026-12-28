@@ -9,5 +9,6 @@
 {{ end }}
 {{ $edges := slice }}
 {{ range $all.edges }}{{ $edges = $edges | append (dict "a" (index $at .a) "b" (index $at .b) "link" .link "score" .score) }}{{ end }}
-{{ $O := dict "nodes" $nodes "edges" $edges "tags" .tags "names" .names "steps" .steps "here" .page.RelPermalink }}
+{{ $O := dict "nodes" $nodes "edges" $edges "tags" .tags "names" .names "steps" .steps "here" .page.RelPermalink
+  "t" (dict "in" (T "pagegraph.zoom_in") "out" (T "pagegraph.zoom_out") "reset" (T "chart.reset") "larger" (T "lab.larger") "close" (T "lab.close")) }}
 <div class="pagegraph" role="group" aria-label="{{ T "pagegraph.label" }}" style="height:{{ .height | safeCSS }}"><script type="application/json">{{ $O | jsonify | safeJS }}</script></div>

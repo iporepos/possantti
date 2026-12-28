@@ -5,7 +5,7 @@ group: "Charts"
 weight: 75
 ---
 
-A map of the site's posts and projects: every page is a dot, every connection a line. Hover a dot to see its neighbours, drag it and the map follows, click it to open the page. On a phone, the first tap shows the name and the second opens the page. Hugo makes the map at every build, in the language of the page; pages with no connection are left out, except the one you are on. `layouts/shortcodes/pagegraph.html` → `static/js/pagegraph.js` (no library), with the connections from `layouts/partials/page-links.html`.
+A map of the site's posts and projects: every page is a dot, every connection a line. Hover a dot to see its neighbours, drag it and the map follows, click it to open the page. On a phone, the first tap shows the name and the second opens the page. Zoom with the wheel, the buttons in the corner, a double click or two fingers, and drag the background to move around; dots and names keep their size, so zooming in shows more names. The top button opens a larger view over the page (Esc closes it). Click Blog or Projects in the legend to keep only those in colour, the rest in pale grey; click again for all. Hugo makes the map at every build, in the language of the page; pages with no connection are left out, except the one you are on. `layouts/shortcodes/pagegraph.html` → `static/js/pagegraph.js` (no library), with the connections from `layouts/partials/page-links.html`.
 
 ## Two kinds of line
 
@@ -20,7 +20,7 @@ related: ["blog/the-wave", "projects/floods-2024"]
 
 ## In the sidebar
 
-Posts and projects have the same map in their sidebar, with the page being read as a square in the centre, and names on hover. It shows the whole site. If it gets crowded one day, `mapSteps` in `hugo.toml` limits it, on every page at once, to so many steps from the page being read.
+Posts and projects have the same map in their sidebar, with the page being read in the centre, and names on hover. It shows the whole site. If it gets crowded one day, `mapSteps` in `hugo.toml` limits it, on every page at once, to so many steps from the page being read.
 
 ## Parameters
 
@@ -28,7 +28,7 @@ Posts and projects have the same map in their sidebar, with the page being read 
 |---|---|---|
 | `tags` | `2` | Tag lines each page keeps. A page can show more when others choose it. `0` shows links only. |
 | `steps` | `0` | How far the map goes from the page it is on, counted in lines. `0` shows every connected page. On posts and projects only. |
-| `names` | `8` | Names always shown, for the most connected pages. The others appear on hover. |
+| `names` | `8` | Names always shown, for the most connected pages (more when zoomed in, and at least 12 in the larger view). The others appear on hover. |
 | `height` | `440px` | Height of the map. |
 | `title`, `caption`, `credit`, `width`, … | as `img` | [Common to every figure](/guide/#common-to-every-figure). |
 
