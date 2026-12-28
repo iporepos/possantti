@@ -1,0 +1,229 @@
+// The lists of Blog, Projects, Publications and the tags (layouts/partials/content-list.html): one set of items, three
+// looks, chosen by data-view on .clist.
+
+.clist { font-family: 'Source Sans 3', sans-serif; }
+
+// The line that closes the header, with the buttons in its middle: the switch between views, or a tag's
+// filters. It keeps the width of the header and the same height with or without buttons, so nothing moves
+// when the list changes.
+.cl-bar {
+  display: flex;
+  align-items: center;
+  max-width: 660px;
+  min-height: 2.5rem;
+  margin: 0 auto 1.25rem;
+
+  &::before,
+  &::after { content: ""; flex: 1 0 1rem; border-top: 1px solid $bloquote-border; }
+}
+html.dark .cl-bar::before,
+html.dark .cl-bar::after { border-color: $dark-bloquote-border; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .cl-bar::before,
+  html:not(.light) .cl-bar::after { border-color: $dark-bloquote-border; }
+}
+
+.cl-switch {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0.75rem;
+
+  &[hidden] { display: none; }
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: $gray;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-pressed="true"] { color: var(--accent); }
+    &[aria-pressed="true"] { border-color: currentColor; }
+  }
+}
+
+// Tag pages: the types of page found, in the line above the list, and the main tags, centred below it
+.cl-tags,
+.cl-types {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  max-width: 660px;
+  margin: 1.25rem auto;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: $fs-sm;
+
+  &[hidden] { display: none; }
+
+  a,
+  button {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-pressed="true"] { color: var(--accent); }
+    &[aria-pressed="true"] { border-color: currentColor; }
+  }
+  span { opacity: 0.75; }
+}
+.cl-types { margin: 0 0.75rem; }
+.cl-tags {
+  margin-top: 3rem;
+  p { flex-basis: 100%; margin: 0 0 0.25rem; font-weight: $bold-weight; text-align: center; }
+  a { border-color: $bloquote-border; }
+}
+html.dark .cl-tags a { border-color: $dark-bloquote-border; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .cl-tags a { border-color: $dark-bloquote-border; }
+}
+
+.cl-thumb,
+.cl-thumb img { display: block; }
+.cl-thumb img {
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.cl-title { margin: 0; }
+
+// What each view leaves out
+.clist:not([data-view="simple"]) .cl-year,
+.clist:not([data-view="rich"]) .cl-info,
+.clist[data-view="rich"] .cl-date,
+.clist[data-view="simple"] .cl-thumb,
+.clist[data-view="simple"] .cl-long,
+.clist[data-view="grid"] .cl-short { display: none; }
+
+// Simple: title and date on a line, as the lists on the home page (.post-item), under a heading for each year
+.clist[data-view="simple"] {
+  .cl-items { max-width: 660px; margin: 0 auto; }
+  .cl-year {
+    margin: 2rem 0 0.25rem;
+    font-size: $fs-md;
+    line-height: 1.3;
+    &:first-child { margin-top: 0; }
+    span { margin-left: 0.35rem; font-size: $fs-sm; font-weight: $normal-weight; opacity: 0.75; }
+  }
+  .cl-item + .cl-item { border-top: 1px solid $light; }
+  .cl-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 5px 0 6px;
+  }
+  .cl-title {
+    color: inherit;
+    font-size: $fs-base;
+    font-weight: normal;
+    letter-spacing: 0.1px;
+  }
+  .cl-date { flex-shrink: 0; white-space: nowrap; }
+
+  @include media-query($on-mobile) {
+    .cl-text { padding: 8px 0 9px; }
+    .cl-title { line-height: 1.3; }
+  }
+}
+html.dark .clist[data-view="simple"] .cl-item { border-color: $dark-light; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .clist[data-view="simple"] .cl-item { border-color: $dark-light; }
+}
+
+// Rich: picture and details, as the publications page. One upright frame for every picture
+.clist[data-view="rich"] {
+  .cl-items { max-width: 660px; margin: 0 auto; }
+  .cl-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .cl-thumb { flex: 0 0 90px; }
+  .cl-thumb img { aspect-ratio: 3 / 4; }
+  .cl-text { flex: 1; min-width: 0; }
+  .cl-title {
+    // Capitals level with the top of the picture: Source Sans 3 at line-height 1.3 has 0.302em above them
+    // (ascent 1.024, descent 0.4, capitals 0.66); redo the sum if the font or the line-height changes
+    margin: -0.302em 0 0.2rem;
+    font-size: $fs-base;
+    line-height: 1.3;
+  }
+  // What it is, in a list of several areas: it takes the title's place level with the top of the picture
+  .cl-type {
+    margin: -0.302em 0 0.15rem;
+    font-size: $fs-xs;
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    + .cl-title { margin-top: 0; }
+  }
+  .cl-item[hidden] { display: none; }
+  .cl-meta { font-size: $fs-sm; line-height: 1.4; }
+  .cl-line {
+    margin: 0.4rem 0 0;
+    font-size: $fs-sm;
+    line-height: 1.5;
+  }
+  .cl-voice { font-family: 'Source Serif 4', serif; } // the author talking to the reader
+
+  @include media-query($on-mobile) {
+    .cl-item { gap: 0.75rem; }
+    .cl-thumb { flex-basis: 72px; }
+  }
+}
+
+// Papers: covers whole, each with its own shape, in any list; long titles, on two or three lines
+.clist[data-view="rich"] .cl-item[data-area="publications"] .cl-thumb img { height: auto; aspect-ratio: auto; }
+.clist[data-area="publications"] {
+  &[data-view="simple"] {
+    .cl-text { padding: 8px 0 9px; }
+    .cl-title { line-height: 1.3; }
+  }
+
+  @include media-query($on-mobile) {
+    &[data-view="rich"] .cl-thumb { flex-basis: 55px; }
+  }
+}
+
+// Grid: large pictures, three to a row
+.clist[data-view="grid"] {
+  .cl-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding-bottom: 1rem;
+  }
+  .cl-thumb img { aspect-ratio: 40 / 25; }
+  .cl-text { padding-bottom: 0.5rem; }
+  .cl-title {
+    margin-top: 10px;
+    font-size: $fs-md;
+    line-height: 1.1;
+    a { text-decoration: underline; text-decoration-color: $smoke; }
+  }
+  .cl-date { display: block; margin-top: 2px; }
+
+  @include media-query($on-mobile) {
+    .cl-items { grid-template-columns: 1fr; padding: 0; }
+  }
+}
+html.dark .clist[data-view="grid"] .cl-title a { text-decoration-color: $dark-smoke; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .clist[data-view="grid"] .cl-title a { text-decoration-color: $dark-smoke; }
+}

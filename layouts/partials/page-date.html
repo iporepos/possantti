@@ -1,0 +1,5 @@
+{{/* The date of a page as text that sorts ("2026-12-17"). A paper has only a `year`: it counts as the first day of
+     it, so it comes after the posts and projects of the same year in a list with the newest first. */}}
+{{- $date := .Date.Format "2006-01-02" -}}
+{{- if .Date.IsZero }}{{ with .Params.year }}{{ $date = printf "%v-01-01" . }}{{ end }}{{ end -}}
+{{- return $date -}}

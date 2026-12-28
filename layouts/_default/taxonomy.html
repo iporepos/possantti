@@ -1,105 +1,31 @@
-
+{{/* A tag's page: everything that has the tag in one rich list, whatever its area, with its own filters on
+     top. /tags/ lists it all. Below the list, the main tags (`mainTags` of each language in hugo.toml): the same
+     on every page, the way to another topic. */}}
 {{ define "main" }}
 
+{{ $page := . }}
+{{ $all := eq .Kind "taxonomy" }}
+{{ $pages := where site.RegularPages "Section" "in" site.Params.linkedAreas }}
+{{ if not $all }}{{ $pages = where .Pages "Section" "in" site.Params.linkedAreas }}{{ end }}
+
 <div class="wrapper blog">
+  <div class="blog-container">
 
-  <div class="blog-container">  <!-- NEW wrapper -->
+    {{ partial "list-header.html" (dict "title" (cond $all (T "tags.all") (.Title | strings.FirstUpper)) "text" .Content) }}
 
-    <div class="blog-intro">
-      {{ if .IsNode }}
-        <p class="category-filter-info">
-          {{ i18n (printf "%s.intro_text" .Data.Plural) }}:
-          <strong>{{ .Title }}</strong>
-        </p>
-      {{ else }}
-        <p class="category-filter-info">
-          {{ i18n "categories.intro_text" }}:
-          <strong>Unknown</strong>
-        </p>
+    {{ partial "content-list.html" (dict "page" . "views" (slice "rich") "view" "rich" "mixed" $pages) }}
+
+    {{ $title := T (cond $all "tags.main" "tags.other") }}
+    <nav class="cl-tags" aria-label="{{ $title }}">
+      <p>{{ $title }}</p>
+      {{ if not $all }}{{ with site.GetPage "/tags" }}<a href="{{ .RelPermalink }}">{{ T "tags.all" }}</a>{{ end }}{{ end }}
+      {{ range site.Params.mainTags }}
+        {{ with site.GetPage (printf "/tags/%s" .) }}{{ if ne . $page }}<a href="{{ .RelPermalink }}">{{ .Title | strings.FirstUpper }}</a>{{ end }}
+        {{ else }}{{ warnf "mainTags in hugo.toml: no page has the tag %q" . }}{{ end }}
       {{ end }}
-    </div>
-
-    {{ $paginator := .Paginate .Pages.ByDate.Reverse 12 }} <!-- 3 posts per page -->
-
-    <div class="gallery">
-
-      {{ range $paginator.Pages }}
-
-        <div class="gallery-item">
-          <a href="{{ .RelPermalink }}">
-
-            {{ $img := "" }}
-            {{ $alt := "" }}
-
-            {{ $key := .Params.featured_image }}
-            {{ $lang := .Site.Language.Lang | default "en" }}
-
-            {{/* 1. Try data/images.yaml */}}
-            {{ if $key }}
-              {{ with index site.Data.images $key }}
-                {{ $img = .src | relURL }}
-                {{ with .alt }}
-                  {{ $alt = index . $lang | default (index . "en") }}
-                {{ end }}
-              {{ end }}
-            {{ end }}
-
-            {{/* 2. Fallback: direct path */}}
-            {{ if and (not $img) $key }}
-              {{ $img = $key | relURL }}
-            {{ end }}
-
-            {{/* 3. Fallback: page resource */}}
-            {{ if not $img }}
-              {{ with .Resources.GetMatch "cover.*" }}
-                {{ $img = .RelPermalink }}
-              {{ end }}
-            {{ end }}
-
-            {{/* 4. Global fallback */}}
-            {{ if not $img }}
-              {{ $img = "images/default.jpg" | relURL }}
-            {{ end }}
-
-            {{/* 5. Alt fallback */}}
-            {{ if not $alt }}
-              {{ $alt = .Title }}
-            {{ end }}
-
-            <img src="{{ $img }}" alt="{{ .Title }}">
-
-            <div class="gallery-meta">
-              <h3>{{ .Title }}</h3>
-              <small>{{ .Date | time.Format ":date_long" }}</small>
-            </div>
-
-          </a>
-        </div>
-
-      {{ end }}
-
-    </div>
+    </nav>
 
   </div>
-
-  <!-- Pagination links -->
-  <div class="pagination">
-    {{ if $paginator.HasPrev }}
-      <a href="{{ $paginator.Prev.URL }}">← Previous</a>
-    {{ end }}
-
-    {{ range $paginator.Pagers }}
-      {{ if eq . $paginator }}
-        <span class="current">{{ .PageNumber }}</span>
-      {{ else }}
-        <a href="{{ .URL }}">{{ .PageNumber }}</a>
-      {{ end }}
-    {{ end }}
-
-    {{ if $paginator.HasNext }}
-      <a href="{{ $paginator.Next.URL }}">Next →</a>
-    {{ end }}
-  </div>
-
 </div>
+
 {{ end }}

@@ -1,0 +1,13 @@
+{{/* URL of a page's cover for the lists: featured_image as a key of data/images.yaml, or a URL or path;
+     else a paper's `thumbnail` (journal cover); else a cover.* file beside the page; else images/default.jpg. */}}
+{{- $img := "" -}}
+{{- with .Params.featured_image -}}
+  {{- $img = . -}}
+  {{- with index site.Data.images . }}{{ $img = .src }}{{ end -}}
+  {{- $img = $img | relURL -}}
+{{- else with .Params.thumbnail -}}
+  {{- $img = . | relURL -}}
+{{- else -}}
+  {{- with .Resources.GetMatch "cover.*" }}{{ $img = .RelPermalink }}{{ end -}}
+{{- end -}}
+{{- return $img | default ("images/default.jpg" | relURL) -}}

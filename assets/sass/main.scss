@@ -105,6 +105,7 @@ $on-widescreen: 1152px;
 @import "listpage";
 @import "custom";
 @import "sidebar";
+@import "lists";
 
 {{ with .Site.Params.goToTop }}
 @import "goToTop";

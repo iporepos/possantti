@@ -1,0 +1,6 @@
+{{/* The opening of a list page (Blog, Projects, Publications, tags), the same on all: a large title and the
+     intro, both at the left of the text column. Args: title, text (HTML, optional). */}}
+<header class="pub-header">
+  <h1 class="pub-page-title">{{ .title }}</h1>
+  {{ with .text }}<div class="pub-intro">{{ . | safeHTML }}</div>{{ end }}
+</header>

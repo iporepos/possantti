@@ -1,0 +1,8 @@
+{{/* Rich list, details of a post: date, then its `description`, or else its opening paragraph, cut short. */}}
+{{ $line := .Params.description }}
+{{ if not $line }}
+  {{ $text := .Content | replaceRE `(?s)<blockquote.*?</blockquote>` "" }}{{/* a quote at the top is not the opening */}}
+  {{ with findRESubmatch `(?s)<p>(.*?)</p>` $text 1 }}{{ $line = index (index . 0) 1 | plainify | htmlUnescape | truncate 180 }}{{ end }}
+{{ end }}
+<div class="cl-meta">{{ partial "date-abbr.html" (time.Format (site.Params.dateFormat | default "2 Jan 2006") .Date) }}</div>
+{{ with $line }}<p class="cl-line cl-voice">{{ . }}</p>{{ end }}

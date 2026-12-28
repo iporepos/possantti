@@ -38,21 +38,19 @@
 - id: "home.read_more_about"
   translation: "More about me →"
 
-## CATEGORIES ##
-
-- id: "categories.title"
-  translation: "Filter by category"
-
-- id: "categories.intro_text"
-  translation: "Showing posts in the category"
-
 ## TAGS ##
 
 - id: "tags.title"
   translation: "Filter by tag"
 
-- id: "tags.intro_text"
-  translation: "Showing posts with the tag"
+- id: "tags.all"
+  translation: "All topics"
+
+- id: "tags.other"
+  translation: "Other topics"
+
+- id: "tags.main"
+  translation: "Main topics"
 
 ## PROJECTS ##
 
@@ -130,6 +128,34 @@
 
 - id: "pub.citation"
   translation: "Citation"
+
+## LISTS ##
+- id: "list.view"
+  translation: "View"
+
+- id: "list.simple"
+  translation: "Simple list"
+
+- id: "list.rich"
+  translation: "Detailed list"
+
+- id: "list.grid"
+  translation: "Grid"
+
+- id: "list.type"
+  translation: "Type of page"
+
+- id: "list.all"
+  translation: "All"
+
+- id: "type.blog"
+  translation: "Blog"
+
+- id: "type.projects"
+  translation: "Project"
+
+- id: "type.publications"
+  translation: "Publication"
 
 ## SINGLE ##
 - id: "single.table_of_contents"

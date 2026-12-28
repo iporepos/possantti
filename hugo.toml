@@ -45,6 +45,8 @@ enableRobotsTXT = true # layouts/robots.txt: allow all crawlers (incl. AI search
   # Map in the sidebar of posts and projects: 0 = the whole site, or how many steps it goes from the
   # page being read (2 to 4, once the site has so many pages that the map gets crowded).
   mapSteps = 0
+  # Areas whose pages go together on the tag pages and in the legend of the map of pages
+  linkedAreas = ['blog', 'projects']
 
 [taxonomies]
   tag = "tags"
@@ -126,6 +128,8 @@ enableRobotsTXT = true # layouts/robots.txt: allow all crawlers (incl. AI search
   # You can take a look at layouts/index.html for more information.
   description = "Hydrology and Environmental Planning, driven by data and scientific illustrations."
   mainSections = ['projects', 'blog']
+  # Tags shown first, as buttons, on the tag pages (layouts/_default/taxonomy.html), in this order
+  mainTags = ["floods", "water security", "ecosystem services", "environmental planning", "Guaíba Lake", "science communication"]
   toc = true # set to false to disable table of contents 'globally'
   tocOpen = false # set to true to open table of contents by default
   goToTop = true # set to false to disable 'go to top' button
@@ -210,6 +214,7 @@ description = "Hydrology and Environmental Planning powered by data analysis and
   # You can take a look at layouts/index.html for more information.
   description = "Hidrologia e Planejamento Ambiental, orientados por dados e ilustrações científicas."
   mainSections = ['projects', 'blog']
+  mainTags = ["enchentes", "segurança hídrica", "serviços ecossistêmicos", "planejamento ambiental", "Lago Guaíba", "comunicação científica"]
   toc = true # set to false to disable table of contents 'globally'
   tocOpen = false # set to true to open table of contents by default
   goToTop = true # set to false to disable 'go to top' button

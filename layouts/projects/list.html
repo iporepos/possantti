@@ -1,122 +1,15 @@
-
 {{ define "main" }}
 
 <link rel="stylesheet" href="{{ partial "static-url.html" "css/custom.css" }}">
 
 <div class="wrapper blog">
+  <div class="blog-container">
 
-  <div class="blog-container">  <!-- NEW wrapper -->
+    {{ partial "list-header.html" (dict "title" (T "projects.title") "text" (printf "<p>%s</p>" (T "projects.intro"))) }}
 
-    <div class="blog-intro">
-      <h2>{{ i18n "projects.title" }}</h2>
-      <p>{{ i18n "projects.intro" | safeHTML }}</p>
-    </div>
-
-  {{- $categories := .Site.Taxonomies.categories -}}
-
-  {{- if $categories }}
-    {{- $open := "" -}}
-    {{- if in .Permalink "/categories/" -}}
-      {{- $open = "open" -}}
-    {{- end -}}
-
-    <div class="category-toc-wrapper">
-      <details class="category-toc" {{ $open }}>
-        <summary><b>{{ i18n "categories.title" }}</b></summary>
-        <ul>
-          <!-- Categories -->
-          {{ range $name, $pages := $categories }}
-            <li>
-              <a href="{{ (printf "categories/%s/" ($name | urlize)) | relLangURL }}">{{ $name }}</a>
-            </li>
-          {{ end }}
-        </ul>
-      </details>
-    </div>
-  {{- end }}
-
-    {{ $paginator := .Paginate .Pages.ByDate.Reverse 12 }} <!-- 3 posts per page -->
-
-    <div class="gallery">
-
-      {{ range $paginator.Pages }}
-
-        <div class="gallery-item">
-          <a href="{{ .RelPermalink }}">
-
-            {{ $img := "" }}
-            {{ $alt := "" }}
-
-            {{ $key := .Params.featured_image }}
-            {{ $lang := .Site.Language.Lang | default "en" }}
-
-            {{/* 1. Try data/images.yaml */}}
-            {{ if $key }}
-              {{ with index site.Data.images $key }}
-                {{ $img = .src | relURL }}
-                {{ with .alt }}
-                  {{ $alt = index . $lang | default (index . "en") }}
-                {{ end }}
-              {{ end }}
-            {{ end }}
-
-            {{/* 2. Fallback: direct path */}}
-            {{ if and (not $img) $key }}
-              {{ $img = $key | relURL }}
-            {{ end }}
-
-            {{/* 3. Fallback: page resource */}}
-            {{ if not $img }}
-              {{ with .Resources.GetMatch "cover.*" }}
-                {{ $img = .RelPermalink }}
-              {{ end }}
-            {{ end }}
-
-            {{/* 4. Global fallback */}}
-            {{ if not $img }}
-              {{ $img = "images/default.jpg" | relURL }}
-            {{ end }}
-
-            {{/* 5. Alt fallback */}}
-            {{ if not $alt }}
-              {{ $alt = .Title }}
-            {{ end }}
-
-            <img src="{{ $img }}" alt="{{ .Title }}">
-
-            <div class="gallery-meta">
-              <h3>{{ .Title }}</h3>
-              <small>{{ .Date | time.Format ":date_long" }}</small>
-            </div>
-
-          </a>
-        </div>
-
-      {{ end }}
-
-    </div>
+    {{ partial "content-list.html" (dict "page" . "views" (slice "simple" "rich" "grid") "view" "grid") }}
 
   </div>
-
-  <!-- Pagination links -->
-  <div class="pagination">
-    {{ if $paginator.HasPrev }}
-      <a href="{{ $paginator.Prev.URL }}">← Previous</a>
-    {{ end }}
-
-    {{ range $paginator.Pagers }}
-      {{ if eq . $paginator }}
-        <span class="current">{{ .PageNumber }}</span>
-      {{ else }}
-        <a href="{{ .URL }}">{{ .PageNumber }}</a>
-      {{ end }}
-    {{ end }}
-
-    {{ if $paginator.HasNext }}
-      <a href="{{ $paginator.Next.URL }}">Next →</a>
-    {{ end }}
-  </div>
-
 </div>
 
 {{ end }}

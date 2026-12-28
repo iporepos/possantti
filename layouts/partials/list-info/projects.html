@@ -1,0 +1,8 @@
+{{/* Rich list, details of a project: client; domain, kind and date; the question it answers. */}}
+{{ $facts := slice }}
+{{ range slice .Params.project_domain .Params.project_category (partial "date-abbr.html" (time.Format "Jan 2006" .Date)) }}{{ with . }}{{ $facts = $facts | append . }}{{ end }}{{ end }}
+<div class="cl-meta">
+  {{ with .Params.project_client }}{{ . }}<br>{{ end }}
+  {{ delimit $facts " · " }}
+</div>
+{{ with .Params.project_motivation }}<p class="cl-line">{{ . }}</p>{{ end }}

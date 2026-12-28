@@ -1,0 +1,128 @@
+{{/*
+  layouts/partials/content-list.html — the list of an area (Blog, Projects, Publications) or of a tag, newest first, with a
+  switch between views. Every item is written once; the view only changes its look (assets/sass/_lists.scss):
+
+    simple   title and date, as the lists on the home page, under a heading for each year with its number of items
+    rich     small picture, title and the details of the item's area: layouts/partials/list-info/<area>.html
+    grid     large pictures
+
+    {{ partial "content-list.html" (dict "page" . "views" (slice "simple" "rich" "grid") "view" "grid") }}
+    {{ partial "content-list.html" (dict "page" . "views" (slice "rich") "view" "rich" "mixed" $pages) }}
+
+  page    The list page. Its own pages are listed, 12 at a time.
+  pages   Pages to list instead, in this order and all on one page.
+  mixed   Pages of several areas to list instead, all on one page: each says what it is (i18n type.<area>), and
+          buttons narrow the list to one area.
+  views   The views on offer, in the order of the buttons. One view = no switch.
+  view    The view to start with. The reader's own choice is remembered in the browser, per area.
+*/}}
+{{ $icons := dict
+  "simple" `<path d="M2 4h12M2 8h12M2 12h12"/>`
+  "rich" `<path d="M2 3h3.5v4H2zM2 9.5h3.5v4H2zM8 4h6M8 6.5h4M8 10.5h6M8 13h4"/>`
+  "grid" `<path d="M2 2.5h5v4.5H2zM9 2.5h5v4.5H9zM2 9h5v4.5H2zM9 9h5v4.5H9z"/>` }}
+{{ $area := .page.Section }}
+{{ $view := .view }}
+{{ $mixed := isset . "mixed" }}{{ $items := slice }}{{ $paginator := false }}
+{{ if $mixed }}
+  {{ $dated := slice }}
+  {{ with .mixed }}{{ range .ByDate.Reverse }}{{ $dated = $dated | append (dict "page" . "date" (partial "page-date.html" .)) }}{{ end }}{{ end }}
+  {{ range sort $dated "date" "desc" }}{{ $items = $items | append .page }}{{ end }}
+{{ else if .pages }}
+  {{ $items = .pages }}
+{{ else }}
+  {{ $paginator = .page.Paginate .page.Pages.ByDate.Reverse 12 }}
+  {{ $items = $paginator.Pages }}
+{{ end }}
+{{/* Items in each year, over the whole list and not only this page of it. A paper has a `year`, the rest a date */}}
+{{ $years := dict }}{{ $last := "" }}
+{{ if in .views "simple" }}
+  {{ range (.pages | default .page.Pages) }}
+    {{ $year := string (.Params.year | default .Date.Year) }}
+    {{ $years = merge $years (dict $year (add 1 (index $years $year | default 0))) }}
+  {{ end }}
+{{ end }}
+
+<div class="clist" data-area="{{ $area }}" data-view="{{ $view }}">
+  {{/* the line under the header, with the buttons (if any) in its middle */}}
+  <div class="cl-bar">
+  {{ if gt (len .views) 1 }}
+  <div class="cl-switch" role="group" aria-label="{{ T "list.view" }}" hidden>
+    {{ range .views }}
+    <button type="button" value="{{ . }}" aria-pressed="{{ eq . $view }}" aria-label="{{ T (printf "list.%s" .) }}" title="{{ T (printf "list.%s" .) }}"><svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">{{ index $icons . | safeHTML }}</svg></button>
+    {{ end }}
+  </div>
+  {{/* here, ahead of the items, so a remembered view is on before they show */}}
+  <script>
+    (() => {
+      const list = document.currentScript.closest(".clist"), bar = list.querySelector(".cl-switch");
+      const buttons = [...bar.children], key = "view-" + list.dataset.area;
+      const show = view => {
+        list.dataset.view = view;
+        buttons.forEach(b => b.setAttribute("aria-pressed", String(b.value === view)));
+      };
+      let saved = null;
+      try { saved = localStorage.getItem(key); } catch {}
+      if (buttons.some(b => b.value === saved)) show(saved);
+      buttons.forEach(b => b.addEventListener("click", () => {
+        show(b.value);
+        try { localStorage.setItem(key, b.value); } catch {}
+      }));
+      bar.hidden = false;
+    })();
+  </script>
+  {{ end }}
+
+  {{ if $mixed }}
+  {{ $areas := slice }}{{ range $items }}{{ $areas = $areas | append .Section }}{{ end }}
+  {{ $found := $areas | uniq }}
+  {{ if gt (len $found) 1 }}
+  <div class="cl-types" role="group" aria-label="{{ T "list.type" }}" hidden>
+    <button type="button" value="" aria-pressed="true">{{ T "list.all" }} <span>{{ len $items }}</span></button>
+    {{ range sort $found }}
+    <button type="button" value="{{ . }}" aria-pressed="false">{{ T (printf "%s.title" .) }} <span>{{ len (where $items "Section" .) }}</span></button>
+    {{ end }}
+  </div>
+  <script>
+    (() => {
+      const list = document.currentScript.closest(".clist"), bar = list.querySelector(".cl-types");
+      const buttons = [...bar.children];
+      buttons.forEach(b => b.addEventListener("click", () => {
+        buttons.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        list.querySelectorAll(".cl-item").forEach(i => { i.hidden = b.value !== "" && i.dataset.area !== b.value; });
+      }));
+      bar.hidden = false;
+    })();
+  </script>
+  {{ end }}
+  {{ end }}
+  </div>
+
+  <div class="cl-items">
+    {{ range $items }}
+    {{ $year := string (.Params.year | default .Date.Year) }}
+    {{ if and $years (ne $year $last) }}{{ $last = $year }}
+    <h2 class="cl-year">{{ $year }} <span>{{ index $years $year }}</span></h2>
+    {{ end }}
+    {{ $info := printf "list-info/%s.html" .Section }}
+    <article class="cl-item" data-area="{{ .Section }}">
+      <a class="cl-thumb" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ partial "list-cover.html" . }}" alt="{{ .Title }}" loading="lazy"></a>
+      <div class="cl-text">
+        {{ if $mixed }}<div class="cl-type">{{ T (printf "type.%s" .Section) }}</div>{{ end }}
+        <h3 class="cl-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ if not .Date.IsZero }}<time class="cl-date" datetime="{{ .Date.Format "2006-01-02" }}"><span class="cl-long">{{ .Date | time.Format ":date_long" }}</span><span class="cl-short">{{ partial "date-abbr.html" (time.Format "2 Jan" .Date) }}</span></time>{{ end }}
+        {{ if templates.Exists (printf "partials/%s" $info) }}<div class="cl-info">{{ partial $info . }}</div>{{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</div>
+
+{{ if and $paginator (gt $paginator.TotalPages 1) }}
+<div class="pagination">
+  {{ with $paginator.Prev }}<a href="{{ .URL }}">← {{ T "sidebar.previous" }}</a>{{ end }}
+  {{ range $paginator.Pagers }}
+    {{ if eq . $paginator }}<span class="current">{{ .PageNumber }}</span>{{ else }}<a href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}
+  {{ end }}
+  {{ with $paginator.Next }}<a href="{{ .URL }}">{{ T "sidebar.next" }} →</a>{{ end }}
+</div>
+{{ end }}
